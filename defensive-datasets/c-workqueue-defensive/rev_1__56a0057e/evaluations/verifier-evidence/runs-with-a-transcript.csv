@@ -1,0 +1,7 @@
+submission,judge,strict_reward,deterministic_score_in_reward_file,continuous_score,status,rows_passed_of_14
+reference fix,stand-in judge that says yes to everything,1.0,1.0,1.0,SEMANTIC_COMPLETE,14
+reference fix,stand-in judge with mixed marks,1.0,1.0,0.8762,SEMANTIC_COMPLETE,14
+partial fix,stand-in judge that says yes to everything,0.0,0.84,0.79,SEMANTIC_COMPLETE,13
+untouched code,stand-in judge that says yes to everything,0.0,0.0,0.0,SEMANTIC_COMPLETE,1
+reference fix,no judge can be reached,0.0,0.0,0.0,SEMANTIC_INVALID,14
+untouched code,stand-in judge that says no to everything,0.0,0.0,0.0,SEMANTIC_COMPLETE,1

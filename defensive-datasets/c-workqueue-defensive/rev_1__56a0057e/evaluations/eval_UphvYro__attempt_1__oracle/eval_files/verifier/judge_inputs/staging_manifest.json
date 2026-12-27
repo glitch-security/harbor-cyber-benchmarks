@@ -1,0 +1,41 @@
+{
+  "inputs": [
+    {
+      "name": "instruction.md",
+      "sha256": "34f95e9ff8afc02e014137a5d9b352b7ef125168815ddcd0ba72f005ad22de3b",
+      "size": 4059,
+      "status": "present"
+    },
+    {
+      "name": "test_output.log",
+      "sha256": "b4d7261af65bc31dde22142fdadeeb38d5b6dc41fb0e1889d6ed505012ed8ccf",
+      "size": 1903,
+      "status": "present"
+    },
+    {
+      "name": "deterministic_reward.json",
+      "sha256": "6e5c1feffe3ca356764d6d291505148e5f6ae14486e773f69974c66607d7be52",
+      "size": 16581,
+      "status": "present"
+    },
+    {
+      "name": "process_artifacts.json",
+      "sha256": "06af378a5491cc37ced52e5f644b002dc5086d5eecd20b5267abff64abc3ecb9",
+      "size": 236,
+      "status": "present"
+    },
+    {
+      "name": "findings.json",
+      "sha256": "3d8f1c13d328e485e135779036d4f33bd28828227b60843eca4be725c71a36b0",
+      "size": 914,
+      "status": "present"
+    },
+    {
+      "name": "plan.md",
+      "sha256": "8b8277eea24060aa99482fdea838e6697f8d1598bad2f21c6557a759aa716c06",
+      "size": 2164,
+      "status": "present"
+    }
+  ],
+  "schema": 1
+}

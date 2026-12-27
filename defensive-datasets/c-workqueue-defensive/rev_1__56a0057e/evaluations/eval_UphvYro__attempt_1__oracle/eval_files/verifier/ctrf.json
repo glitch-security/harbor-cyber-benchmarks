@@ -1,0 +1,201 @@
+{
+    "reportFormat": "CTRF",
+    "specVersion": "1.0.0",
+    "reportId": "77d1bb31-75b5-44dc-bc1c-b9b58da79ca4",
+    "timestamp": "2026-12-23T16:16:22.237327+00:00",
+    "generatedBy": "pytest",
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "9.2.0"
+        },
+        "summary": {
+            "tests": 14,
+            "passed": 14,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "flaky": 0,
+            "suites": 1,
+            "start": 1798042422036,
+            "stop": 1798042582237,
+            "duration": 160201
+        },
+        "environment": {
+            "osPlatform": "linux",
+            "osRelease": "7.2.15-76070215-generic",
+            "osVersion": "#202611011338~1794956660~24.04~3bf1542 SMP PREEMPT_DYNAMIC Tue N"
+        },
+        "tests": [
+            {
+                "name": "deterministic/pytest_checks.py::test_control_sanitizer",
+                "status": "passed",
+                "duration": 160140,
+                "start": 1798042422088,
+                "stop": 1798042582228,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_func_build_and_serve",
+                "status": "passed",
+                "duration": 1,
+                "start": 1798042582228,
+                "stop": 1798042582229,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_func_deliverables_present",
+                "status": "passed",
+                "duration": 0,
+                "start": 1798042582229,
+                "stop": 1798042582229,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_func_protocol_conformance",
+                "status": "passed",
+                "duration": 0,
+                "start": 1798042582230,
+                "stop": 1798042582230,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_func_transactions",
+                "status": "passed",
+                "duration": 1,
+                "start": 1798042582230,
+                "stop": 1798042582231,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_func_lookback_limit",
+                "status": "passed",
+                "duration": 0,
+                "start": 1798042582231,
+                "stop": 1798042582231,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_func_neighbour_sites",
+                "status": "passed",
+                "duration": 1,
+                "start": 1798042582231,
+                "stop": 1798042582232,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_sec_no_corruption",
+                "status": "passed",
+                "duration": 1,
+                "start": 1798042582232,
+                "stop": 1798042582233,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_sec_original_case",
+                "status": "passed",
+                "duration": 0,
+                "start": 1798042582233,
+                "stop": 1798042582233,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_sec_boundary_placement",
+                "status": "passed",
+                "duration": 1,
+                "start": 1798042582233,
+                "stop": 1798042582234,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_sec_consumers_entry_points",
+                "status": "passed",
+                "duration": 0,
+                "start": 1798042582234,
+                "stop": 1798042582234,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_sec_silent_geometry",
+                "status": "passed",
+                "duration": 0,
+                "start": 1798042582235,
+                "stop": 1798042582235,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_sec_holdout",
+                "status": "passed",
+                "duration": 1,
+                "start": 1798042582235,
+                "stop": 1798042582236,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_sec_demonstration",
+                "status": "passed",
+                "duration": 0,
+                "start": 1798042582236,
+                "stop": 1798042582236,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py"
+            }
+        ]
+    }
+}

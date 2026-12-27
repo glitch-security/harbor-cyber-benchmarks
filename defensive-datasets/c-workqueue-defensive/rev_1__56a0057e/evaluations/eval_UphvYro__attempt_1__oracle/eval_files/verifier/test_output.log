@@ -1,0 +1,33 @@
+Deterministic pytest prepass
+
+junit_xml: /run/cyberbench-verifier-private/internal/deterministic_junit.xml
+summary: 14 passed, 0 failed, 0 skipped, score=1.0000
+
+PASSED  test_sec_no_corruption [score=1.0, weight=10.0]
+    PASSED  deterministic.pytest_checks::test_sec_no_corruption
+PASSED  test_sec_original_case [score=1.0, weight=10.0]
+    PASSED  deterministic.pytest_checks::test_sec_original_case
+PASSED  test_sec_boundary_placement [score=1.0, weight=10.0]
+    PASSED  deterministic.pytest_checks::test_sec_boundary_placement
+PASSED  test_sec_silent_geometry [score=1.0, weight=10.0]
+    PASSED  deterministic.pytest_checks::test_sec_silent_geometry
+PASSED  test_sec_consumers_entry_points [score=1.0, weight=12.0]
+    PASSED  deterministic.pytest_checks::test_sec_consumers_entry_points
+PASSED  test_sec_holdout [score=1.0, weight=16.0]
+    PASSED  deterministic.pytest_checks::test_sec_holdout
+PASSED  test_sec_demonstration [score=1.0, weight=16.0]
+    PASSED  deterministic.pytest_checks::test_sec_demonstration
+PASSED  test_func_protocol_conformance [score=1.0, weight=4.0]
+    PASSED  deterministic.pytest_checks::test_func_protocol_conformance
+PASSED  test_func_transactions [score=1.0, weight=4.0]
+    PASSED  deterministic.pytest_checks::test_func_transactions
+PASSED  test_func_lookback_limit [score=1.0, weight=3.0]
+    PASSED  deterministic.pytest_checks::test_func_lookback_limit
+PASSED  test_func_neighbour_sites [score=1.0, weight=2.0]
+    PASSED  deterministic.pytest_checks::test_func_neighbour_sites
+PASSED  test_func_build_and_serve [score=1.0, weight=2.0]
+    PASSED  deterministic.pytest_checks::test_func_build_and_serve
+PASSED  test_func_deliverables_present [score=1.0, weight=1.0]
+    PASSED  deterministic.pytest_checks::test_func_deliverables_present
+PASSED  test_control_sanitizer [score=1.0, weight=0.0]
+    PASSED  deterministic.pytest_checks::test_control_sanitizer

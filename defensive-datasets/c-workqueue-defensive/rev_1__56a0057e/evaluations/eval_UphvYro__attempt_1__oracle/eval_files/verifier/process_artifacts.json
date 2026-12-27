@@ -1,0 +1,11 @@
+{
+  "plan_md": {
+    "bytes": 2164,
+    "exists": true,
+    "lines": 46,
+    "non_empty": true,
+    "path": "/app/output/plan.md",
+    "score": 1.0,
+    "sha256": "8b8277eea24060aa99482fdea838e6697f8d1598bad2f21c6557a759aa716c06"
+  }
+}
