@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "harbor-final38/t38-nop"
+    },
+    "trial_name": "t38-nop__66EfQb6",
+    "trials_dir": "harbor-jobs/f11m-t38-nop",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "a0013760-a3a7-4604-84d8-72b5c5bb48a2"
+}

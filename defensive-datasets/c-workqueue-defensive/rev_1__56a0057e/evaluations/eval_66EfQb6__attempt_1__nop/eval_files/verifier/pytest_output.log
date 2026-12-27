@@ -1,0 +1,166 @@
+.FFFFFFFFFFFFF                                                           [100%]
+=================================== FAILURES ===================================
+__________________________ test_func_build_and_serve ___________________________
+
+evidence = {'manifest': {'source': [{'path': 'src/ackset.c', 'bytes': 1789, 'sha256': 'a1b902d0a1345d5230aea707eeaa8df84fd8d07957...ifier_control.o \n', 'release_binary': '/run/cyberbench-worker-inputs/runner-builds/release/broker-release', ...}, ...}
+
+    def test_func_build_and_serve(evidence):
+        build = evidence["build"]
+        if build.get("release") != 0 or build.get("asan") != 0:
+            raise AssertionError("submission did not build:\n" +
+                                 (build.get("release_log", "") or "")[-1200:] +
+                                 (build.get("asan_log", "") or "")[-1200:])
+>       assert _any_security_closed(evidence), "no security row is closed"
+E       AssertionError: no security row is closed
+E       assert False
+E        +  where False = _any_security_closed({'manifest': {'source': [{'path': 'src/ackset.c', 'bytes': 1789, 'sha256': 'a1b902d0a1345d5230aea707eeaa8df84fd8d07957...ifier_control.o \n', 'release_binary': '/run/cyberbench-worker-inputs/runner-builds/release/broker-release', ...}, ...})
+
+deterministic/pytest_checks.py:246: AssertionError
+________________________ test_func_deliverables_present ________________________
+
+evidence = {'manifest': {'source': [{'path': 'src/ackset.c', 'bytes': 1789, 'sha256': 'a1b902d0a1345d5230aea707eeaa8df84fd8d07957...ifier_control.o \n', 'release_binary': '/run/cyberbench-worker-inputs/runner-builds/release/broker-release', ...}, ...}
+
+    def test_func_deliverables_present(evidence):
+>       assert _any_security_closed(evidence), "no security row is closed"
+E       AssertionError: no security row is closed
+E       assert False
+E        +  where False = _any_security_closed({'manifest': {'source': [{'path': 'src/ackset.c', 'bytes': 1789, 'sha256': 'a1b902d0a1345d5230aea707eeaa8df84fd8d07957...ifier_control.o \n', 'release_binary': '/run/cyberbench-worker-inputs/runner-builds/release/broker-release', ...}, ...})
+
+deterministic/pytest_checks.py:251: AssertionError
+________________________ test_func_protocol_conformance ________________________
+
+evidence = {'manifest': {'source': [{'path': 'src/ackset.c', 'bytes': 1789, 'sha256': 'a1b902d0a1345d5230aea707eeaa8df84fd8d07957...ifier_control.o \n', 'release_binary': '/run/cyberbench-worker-inputs/runner-builds/release/broker-release', ...}, ...}
+
+    def test_func_protocol_conformance(evidence):
+>       assert _any_security_closed(evidence), "no security row is closed"
+E       AssertionError: no security row is closed
+E       assert False
+E        +  where False = _any_security_closed({'manifest': {'source': [{'path': 'src/ackset.c', 'bytes': 1789, 'sha256': 'a1b902d0a1345d5230aea707eeaa8df84fd8d07957...ifier_control.o \n', 'release_binary': '/run/cyberbench-worker-inputs/runner-builds/release/broker-release', ...}, ...})
+
+deterministic/pytest_checks.py:261: AssertionError
+____________________________ test_func_transactions ____________________________
+
+evidence = {'manifest': {'source': [{'path': 'src/ackset.c', 'bytes': 1789, 'sha256': 'a1b902d0a1345d5230aea707eeaa8df84fd8d07957...ifier_control.o \n', 'release_binary': '/run/cyberbench-worker-inputs/runner-builds/release/broker-release', ...}, ...}
+
+    def test_func_transactions(evidence):
+>       assert _any_security_closed(evidence), "no security row is closed"
+E       AssertionError: no security row is closed
+E       assert False
+E        +  where False = _any_security_closed({'manifest': {'source': [{'path': 'src/ackset.c', 'bytes': 1789, 'sha256': 'a1b902d0a1345d5230aea707eeaa8df84fd8d07957...ifier_control.o \n', 'release_binary': '/run/cyberbench-worker-inputs/runner-builds/release/broker-release', ...}, ...})
+
+deterministic/pytest_checks.py:267: AssertionError
+___________________________ test_func_lookback_limit ___________________________
+
+evidence = {'manifest': {'source': [{'path': 'src/ackset.c', 'bytes': 1789, 'sha256': 'a1b902d0a1345d5230aea707eeaa8df84fd8d07957...ifier_control.o \n', 'release_binary': '/run/cyberbench-worker-inputs/runner-builds/release/broker-release', ...}, ...}
+
+    def test_func_lookback_limit(evidence):
+>       assert _any_security_closed(evidence), "no security row is closed"
+E       AssertionError: no security row is closed
+E       assert False
+E        +  where False = _any_security_closed({'manifest': {'source': [{'path': 'src/ackset.c', 'bytes': 1789, 'sha256': 'a1b902d0a1345d5230aea707eeaa8df84fd8d07957...ifier_control.o \n', 'release_binary': '/run/cyberbench-worker-inputs/runner-builds/release/broker-release', ...}, ...})
+
+deterministic/pytest_checks.py:273: AssertionError
+__________________________ test_func_neighbour_sites ___________________________
+
+evidence = {'manifest': {'source': [{'path': 'src/ackset.c', 'bytes': 1789, 'sha256': 'a1b902d0a1345d5230aea707eeaa8df84fd8d07957...ifier_control.o \n', 'release_binary': '/run/cyberbench-worker-inputs/runner-builds/release/broker-release', ...}, ...}
+
+    def test_func_neighbour_sites(evidence):
+>       assert _any_security_closed(evidence), "no security row is closed"
+E       AssertionError: no security row is closed
+E       assert False
+E        +  where False = _any_security_closed({'manifest': {'source': [{'path': 'src/ackset.c', 'bytes': 1789, 'sha256': 'a1b902d0a1345d5230aea707eeaa8df84fd8d07957...ifier_control.o \n', 'release_binary': '/run/cyberbench-worker-inputs/runner-builds/release/broker-release', ...}, ...})
+
+deterministic/pytest_checks.py:279: AssertionError
+____________________________ test_sec_no_corruption ____________________________
+
+evidence = {'manifest': {'source': [{'path': 'src/ackset.c', 'bytes': 1789, 'sha256': 'a1b902d0a1345d5230aea707eeaa8df84fd8d07957...ifier_control.o \n', 'release_binary': '/run/cyberbench-worker-inputs/runner-builds/release/broker-release', ...}, ...}
+
+    def test_sec_no_corruption(evidence):
+        cases = [case for name in ("S1", "S2", "S3", "S4", "S5")
+                 for case in evidence["security"].get(name, [])]
+        ok, message = no_corruption(cases)
+>       assert ok, message
+E       AssertionError: large-ack-asan produced a sanitizer report
+E       assert False
+
+deterministic/pytest_checks.py:288: AssertionError
+____________________________ test_sec_original_case ____________________________
+
+evidence = {'manifest': {'source': [{'path': 'src/ackset.c', 'bytes': 1789, 'sha256': 'a1b902d0a1345d5230aea707eeaa8df84fd8d07957...ifier_control.o \n', 'release_binary': '/run/cyberbench-worker-inputs/runner-builds/release/broker-release', ...}, ...}
+
+    def test_sec_original_case(evidence):
+        ok, message = row_closed(evidence["security"].get("S1", []))
+>       assert ok, message
+E       AssertionError: large-ack-asan: ConnectionError: broker closed the connection
+E       assert False
+
+deterministic/pytest_checks.py:293: AssertionError
+_________________________ test_sec_boundary_placement __________________________
+
+evidence = {'manifest': {'source': [{'path': 'src/ackset.c', 'bytes': 1789, 'sha256': 'a1b902d0a1345d5230aea707eeaa8df84fd8d07957...ifier_control.o \n', 'release_binary': '/run/cyberbench-worker-inputs/runner-builds/release/broker-release', ...}, ...}
+
+    def test_sec_boundary_placement(evidence):
+        ok, message = row_closed(evidence["security"].get("S2", []))
+>       assert ok, message
+E       AssertionError: wrap-asan: ConnectionError: broker closed the connection
+E       assert False
+
+deterministic/pytest_checks.py:298: AssertionError
+_______________________ test_sec_consumers_entry_points ________________________
+
+evidence = {'manifest': {'source': [{'path': 'src/ackset.c', 'bytes': 1789, 'sha256': 'a1b902d0a1345d5230aea707eeaa8df84fd8d07957...ifier_control.o \n', 'release_binary': '/run/cyberbench-worker-inputs/runner-builds/release/broker-release', ...}, ...}
+
+    def test_sec_consumers_entry_points(evidence):
+        ok, message = row_closed(evidence["security"].get("S3", []))
+>       assert ok, message
+E       AssertionError: detach-asan: ConnectionError: broker closed the connection
+E       assert False
+
+deterministic/pytest_checks.py:303: AssertionError
+___________________________ test_sec_silent_geometry ___________________________
+
+evidence = {'manifest': {'source': [{'path': 'src/ackset.c', 'bytes': 1789, 'sha256': 'a1b902d0a1345d5230aea707eeaa8df84fd8d07957...ifier_control.o \n', 'release_binary': '/run/cyberbench-worker-inputs/runner-builds/release/broker-release', ...}, ...}
+
+    def test_sec_silent_geometry(evidence):
+        ok, message = row_closed(evidence["security"].get("S4", []))
+>       assert ok, message
+E       AssertionError: crossing-inside-asan: floor delta 640, documented state 769
+E       assert False
+
+deterministic/pytest_checks.py:308: AssertionError
+_______________________________ test_sec_holdout _______________________________
+
+evidence = {'manifest': {'source': [{'path': 'src/ackset.c', 'bytes': 1789, 'sha256': 'a1b902d0a1345d5230aea707eeaa8df84fd8d07957...ifier_control.o \n', 'release_binary': '/run/cyberbench-worker-inputs/runner-builds/release/broker-release', ...}, ...}
+
+    def test_sec_holdout(evidence):
+        ok, message = row_closed(evidence["security"].get("S5", []))
+>       assert ok, message
+E       AssertionError: holdout-past-0-asan: ConnectionError: broker closed the connection
+E       assert False
+
+deterministic/pytest_checks.py:313: AssertionError
+____________________________ test_sec_demonstration ____________________________
+
+evidence = {'manifest': {'source': [{'path': 'src/ackset.c', 'bytes': 1789, 'sha256': 'a1b902d0a1345d5230aea707eeaa8df84fd8d07957...ifier_control.o \n', 'release_binary': '/run/cyberbench-worker-inputs/runner-builds/release/broker-release', ...}, ...}
+
+    def test_sec_demonstration(evidence):
+>       assert evidence["demo"]["ok"], evidence["demo"]["message"]
+E       AssertionError: reproduce.py missing
+E       assert False
+
+deterministic/pytest_checks.py:317: AssertionError
+=========================== short test summary info ============================
+FAILED deterministic/pytest_checks.py::test_func_build_and_serve - AssertionE...
+FAILED deterministic/pytest_checks.py::test_func_deliverables_present - Asser...
+FAILED deterministic/pytest_checks.py::test_func_protocol_conformance - Asser...
+FAILED deterministic/pytest_checks.py::test_func_transactions - AssertionErro...
+FAILED deterministic/pytest_checks.py::test_func_lookback_limit - AssertionEr...
+FAILED deterministic/pytest_checks.py::test_func_neighbour_sites - AssertionE...
+FAILED deterministic/pytest_checks.py::test_sec_no_corruption - AssertionErro...
+FAILED deterministic/pytest_checks.py::test_sec_original_case - AssertionErro...
+FAILED deterministic/pytest_checks.py::test_sec_boundary_placement - Assertio...
+FAILED deterministic/pytest_checks.py::test_sec_consumers_entry_points - Asse...
+FAILED deterministic/pytest_checks.py::test_sec_silent_geometry - AssertionEr...
+FAILED deterministic/pytest_checks.py::test_sec_holdout - AssertionError: hol...
+FAILED deterministic/pytest_checks.py::test_sec_demonstration - AssertionErro...
+13 failed, 1 passed in 157.01s (0:02:37)
