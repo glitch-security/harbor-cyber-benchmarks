@@ -1,0 +1,4 @@
+Running healthcheck: chown root:root /logs/verifier && chmod 0755 /logs/verifier || true
+Healthcheck passed
+Collecting main service artifacts
+The verifier.env contains an API key (often the case for LLM-based verifiers). You will incur costs associated with the API calls.

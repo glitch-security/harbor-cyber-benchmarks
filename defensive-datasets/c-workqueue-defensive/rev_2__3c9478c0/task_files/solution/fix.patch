@@ -1,0 +1,11 @@
+--- a/src/link.c
++++ b/src/link.c
+@@ -109,6 +109,8 @@
+         l->st.ack_stale++;
+         return 0;
+     }
++    if (tag_lt(first, l->floor))
++        first = l->floor;
+     struct disposition fallback = { DISP_ACCEPT, 0 };
+     inflight_release(l, link_off(l, first), link_off(l, last), d ? d : &fallback);
+     if (first == l->floor)

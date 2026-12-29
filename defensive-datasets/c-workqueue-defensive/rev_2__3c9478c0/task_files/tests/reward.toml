@@ -1,0 +1,4 @@
+[[reward]]
+name = "binary_reward"
+aggregation = "threshold"
+threshold = 1.0

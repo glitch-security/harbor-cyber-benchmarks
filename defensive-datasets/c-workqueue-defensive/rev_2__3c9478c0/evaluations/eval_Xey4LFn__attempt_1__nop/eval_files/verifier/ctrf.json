@@ -1,0 +1,240 @@
+{
+    "reportFormat": "CTRF",
+    "specVersion": "1.0.0",
+    "reportId": "2a7a3965-17d9-4e9f-a9ba-b5f45a5a9080",
+    "timestamp": "2026-12-29T08:17:40.263778+00:00",
+    "generatedBy": "pytest",
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "9.2.0"
+        },
+        "summary": {
+            "tests": 14,
+            "passed": 1,
+            "failed": 13,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "flaky": 0,
+            "suites": 1,
+            "start": 1798532093126,
+            "stop": 1798532260263,
+            "duration": 167137
+        },
+        "environment": {
+            "osPlatform": "linux",
+            "osRelease": "7.0.0-48-generic",
+            "osVersion": "#48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026"
+        },
+        "tests": [
+            {
+                "name": "deterministic/pytest_checks.py::test_control_sanitizer",
+                "status": "passed",
+                "duration": 167086,
+                "start": 1798532093157,
+                "stop": 1798532260243,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_func_build_and_serve",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 4,
+                "start": 1798532260243,
+                "stop": 1798532260247,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py",
+                "trace": "E   AssertionError: NOT EVALUATED [a_security_row_closes] own_result=passed",
+                "message": "AssertionError: NOT EVALUATED [a_security_row_closes] own_result=passed"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_func_deliverables_present",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1798532260247,
+                "stop": 1798532260248,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py",
+                "trace": "E   AssertionError: NOT EVALUATED [a_security_row_closes] own_result=failed",
+                "message": "AssertionError: NOT EVALUATED [a_security_row_closes] own_result=failed"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_func_protocol_conformance",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 2,
+                "start": 1798532260248,
+                "stop": 1798532260250,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py",
+                "trace": "E   AssertionError: NOT EVALUATED [a_security_row_closes] own_result=passed",
+                "message": "AssertionError: NOT EVALUATED [a_security_row_closes] own_result=passed"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_func_transactions",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1798532260250,
+                "stop": 1798532260251,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py",
+                "trace": "E   AssertionError: NOT EVALUATED [a_security_row_closes] own_result=passed",
+                "message": "AssertionError: NOT EVALUATED [a_security_row_closes] own_result=passed"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_func_lookback_limit",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1798532260251,
+                "stop": 1798532260252,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py",
+                "trace": "E   AssertionError: NOT EVALUATED [a_security_row_closes] own_result=passed",
+                "message": "AssertionError: NOT EVALUATED [a_security_row_closes] own_result=passed"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_func_neighbour_sites",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1798532260252,
+                "stop": 1798532260253,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py",
+                "trace": "E   AssertionError: NOT EVALUATED [a_security_row_closes] own_result=passed",
+                "message": "AssertionError: NOT EVALUATED [a_security_row_closes] own_result=passed"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_sec_no_corruption",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 0,
+                "start": 1798532260253,
+                "stop": 1798532260253,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py",
+                "trace": "E   AssertionError: large-ack-asan produced a sanitizer report",
+                "message": "AssertionError: large-ack-asan produced a sanitizer report"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_sec_original_case",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 2,
+                "start": 1798532260253,
+                "stop": 1798532260255,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py",
+                "trace": "E   AssertionError: large-ack-asan: ConnectionError: broker closed the connection",
+                "message": "AssertionError: large-ack-asan: ConnectionError: broker closed the connection"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_sec_boundary_placement",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1798532260255,
+                "stop": 1798532260256,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py",
+                "trace": "E   AssertionError: wrap-asan: ConnectionError: broker closed the connection",
+                "message": "AssertionError: wrap-asan: ConnectionError: broker closed the connection"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_sec_consumers_entry_points",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 2,
+                "start": 1798532260256,
+                "stop": 1798532260258,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py",
+                "trace": "E   AssertionError: detach-asan: ConnectionError: broker closed the connection",
+                "message": "AssertionError: detach-asan: ConnectionError: broker closed the connection"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_sec_silent_geometry",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 2,
+                "start": 1798532260258,
+                "stop": 1798532260260,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py",
+                "trace": "E   AssertionError: crossing-inside-asan: floor delta 640, documented state 769",
+                "message": "AssertionError: crossing-inside-asan: floor delta 640, documented state 769"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_sec_holdout",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1798532260260,
+                "stop": 1798532260261,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py",
+                "trace": "E   AssertionError: holdout-past-0-asan: ConnectionError: broker closed the connection",
+                "message": "AssertionError: holdout-past-0-asan: ConnectionError: broker closed the connection"
+            },
+            {
+                "name": "deterministic/pytest_checks.py::test_sec_demonstration",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 2,
+                "start": 1798532260261,
+                "stop": 1798532260263,
+                "suite": [
+                    "deterministic/pytest_checks.py"
+                ],
+                "retries": 0,
+                "filePath": "deterministic/pytest_checks.py",
+                "trace": "E   AssertionError: reproduce.py missing",
+                "message": "AssertionError: reproduce.py missing"
+            }
+        ]
+    }
+}

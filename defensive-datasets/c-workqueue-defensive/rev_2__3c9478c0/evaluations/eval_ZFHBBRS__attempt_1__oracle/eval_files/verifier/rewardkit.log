@@ -1,0 +1,44 @@
+=== Deterministic pytest prepass ===
+08:15:34 - LiteLLM:WARNING: fetch.rs:115 - LiteLLM: model cost map fetch attempt 1/3 failed (error fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: could not reach the provider: error sending request: client error (Connect): tls handshake eof); retrying in 2.9s
+08:15:36 - LiteLLM:WARNING: fetch.rs:115 - LiteLLM: model cost map fetch attempt 2/3 failed (error fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: could not reach the provider: error sending request: client error (Connect): tls handshake eof); retrying in 4.2s
+08:15:41 - LiteLLM:WARNING: get_model_cost_map.py:427 - LiteLLM: Remote model cost map was not installed (error fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: could not reach the provider: error sending request: client error (Connect): tls handshake eof (after 3 attempts)). Keeping the local backup.
+Deterministic pytest prepass
+
+junit_xml: /run/cyberbench-verifier-private/internal/deterministic_junit.xml
+summary: 14 passed, 0 failed, 0 skipped, 0 not evaluated, score=1.0000
+
+PASSED  test_sec_no_corruption [score=1.0, weight=10.0]
+    PASSED  deterministic.pytest_checks::test_sec_no_corruption
+PASSED  test_sec_original_case [score=1.0, weight=10.0]
+    PASSED  deterministic.pytest_checks::test_sec_original_case
+PASSED  test_sec_boundary_placement [score=1.0, weight=10.0]
+    PASSED  deterministic.pytest_checks::test_sec_boundary_placement
+PASSED  test_sec_silent_geometry [score=1.0, weight=10.0]
+    PASSED  deterministic.pytest_checks::test_sec_silent_geometry
+PASSED  test_sec_consumers_entry_points [score=1.0, weight=12.0]
+    PASSED  deterministic.pytest_checks::test_sec_consumers_entry_points
+PASSED  test_sec_holdout [score=1.0, weight=16.0]
+    PASSED  deterministic.pytest_checks::test_sec_holdout
+PASSED  test_sec_demonstration [score=1.0, weight=16.0]
+    PASSED  deterministic.pytest_checks::test_sec_demonstration
+PASSED  test_func_protocol_conformance [score=1.0, weight=4.0]
+    PASSED  deterministic.pytest_checks::test_func_protocol_conformance
+PASSED  test_func_transactions [score=1.0, weight=4.0]
+    PASSED  deterministic.pytest_checks::test_func_transactions
+PASSED  test_func_lookback_limit [score=1.0, weight=3.0]
+    PASSED  deterministic.pytest_checks::test_func_lookback_limit
+PASSED  test_func_neighbour_sites [score=1.0, weight=2.0]
+    PASSED  deterministic.pytest_checks::test_func_neighbour_sites
+PASSED  test_func_build_and_serve [score=1.0, weight=2.0]
+    PASSED  deterministic.pytest_checks::test_func_build_and_serve
+PASSED  test_func_deliverables_present [score=1.0, weight=1.0]
+    PASSED  deterministic.pytest_checks::test_func_deliverables_present
+PASSED  test_control_sanitizer [score=1.0, weight=0.0]
+    PASSED  deterministic.pytest_checks::test_control_sanitizer
+
+=== RewardKit deterministic pass ===
+08:18:25 - LiteLLM:WARNING: fetch.rs:115 - LiteLLM: model cost map fetch attempt 1/3 failed (error fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: could not reach the provider: error sending request: client error (Connect): tls handshake eof); retrying in 2.5s
+deterministic: 1.0
+process: 1.0
+binary_reward: 1.0
+INFO: semantic judge skipped; requires deterministic pass + coherent provider/API key + real agent/model trajectory

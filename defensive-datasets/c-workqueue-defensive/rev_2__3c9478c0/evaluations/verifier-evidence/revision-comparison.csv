@@ -1,0 +1,5 @@
+batch,submissions,runs_on_3c9478c0,same_result_as_on_3ff85fb7,different,submissions_with_two_results_in_their_repeats
+"59 prepared submissions, two cores",59,226,226,0,0
+"7 passing submissions, half a core with busy neighbours",7,140,140,0,0
+17 attack and probe submissions,17,51,48,3,0
+together,83,417,414,3,

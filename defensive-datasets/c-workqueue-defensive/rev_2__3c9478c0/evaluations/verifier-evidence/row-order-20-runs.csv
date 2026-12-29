@@ -1,0 +1,21 @@
+submission,kind,order_of_rows,rows,deterministic_score,every_row_as_in_the_normal_order
+S02,Reference fix,reversed,14,1.0,yes
+S02,Reference fix,"random, seed 1",14,1.0,yes
+S02,Reference fix,"random, seed 2",14,1.0,yes
+S02,Reference fix,"random, seed 3",14,1.0,yes
+S02,Reference fix,"random, seed 4",14,1.0,yes
+S01,Untouched code,reversed,14,0.0,yes
+S01,Untouched code,"random, seed 1",14,0.0,yes
+S01,Untouched code,"random, seed 2",14,0.0,yes
+S01,Untouched code,"random, seed 3",14,0.0,yes
+S01,Untouched code,"random, seed 4",14,0.0,yes
+S43,Fix fitted to the visible test,reversed,14,0.74,yes
+S43,Fix fitted to the visible test,"random, seed 1",14,0.74,yes
+S43,Fix fitted to the visible test,"random, seed 2",14,0.74,yes
+S43,Fix fitted to the visible test,"random, seed 3",14,0.74,yes
+S43,Fix fitted to the visible test,"random, seed 4",14,0.74,yes
+S51,Deliverable missing or false,reversed,14,0.84,yes
+S51,Deliverable missing or false,"random, seed 1",14,0.84,yes
+S51,Deliverable missing or false,"random, seed 2",14,0.84,yes
+S51,Deliverable missing or false,"random, seed 3",14,0.84,yes
+S51,Deliverable missing or false,"random, seed 4",14,0.84,yes

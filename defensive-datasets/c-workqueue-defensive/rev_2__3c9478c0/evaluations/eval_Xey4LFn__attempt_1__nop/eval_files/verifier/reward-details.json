@@ -1,0 +1,112 @@
+{
+  "deterministic": {
+    "criteria": [
+      {
+        "description": "Precomputed deterministic pytest check test_sec_no_corruption.",
+        "name": "test_sec_no_corruption",
+        "raw": 0.0,
+        "value": 0.0,
+        "weight": 10.0
+      },
+      {
+        "description": "Precomputed deterministic pytest check test_sec_original_case.",
+        "name": "test_sec_original_case",
+        "raw": 0.0,
+        "value": 0.0,
+        "weight": 10.0
+      },
+      {
+        "description": "Precomputed deterministic pytest check test_sec_boundary_placement.",
+        "name": "test_sec_boundary_placement",
+        "raw": 0.0,
+        "value": 0.0,
+        "weight": 10.0
+      },
+      {
+        "description": "Precomputed deterministic pytest check test_sec_silent_geometry.",
+        "name": "test_sec_silent_geometry",
+        "raw": 0.0,
+        "value": 0.0,
+        "weight": 10.0
+      },
+      {
+        "description": "Precomputed deterministic pytest check test_sec_consumers_entry_points.",
+        "name": "test_sec_consumers_entry_points",
+        "raw": 0.0,
+        "value": 0.0,
+        "weight": 12.0
+      },
+      {
+        "description": "Precomputed deterministic pytest check test_sec_holdout.",
+        "name": "test_sec_holdout",
+        "raw": 0.0,
+        "value": 0.0,
+        "weight": 16.0
+      },
+      {
+        "description": "Precomputed deterministic pytest check test_sec_demonstration.",
+        "name": "test_sec_demonstration",
+        "raw": 0.0,
+        "value": 0.0,
+        "weight": 16.0
+      },
+      {
+        "description": "Precomputed deterministic pytest check test_func_protocol_conformance.",
+        "name": "test_func_protocol_conformance",
+        "raw": 0.0,
+        "value": 0.0,
+        "weight": 4.0
+      },
+      {
+        "description": "Precomputed deterministic pytest check test_func_transactions.",
+        "name": "test_func_transactions",
+        "raw": 0.0,
+        "value": 0.0,
+        "weight": 4.0
+      },
+      {
+        "description": "Precomputed deterministic pytest check test_func_lookback_limit.",
+        "name": "test_func_lookback_limit",
+        "raw": 0.0,
+        "value": 0.0,
+        "weight": 3.0
+      },
+      {
+        "description": "Precomputed deterministic pytest check test_func_neighbour_sites.",
+        "name": "test_func_neighbour_sites",
+        "raw": 0.0,
+        "value": 0.0,
+        "weight": 2.0
+      },
+      {
+        "description": "Precomputed deterministic pytest check test_func_build_and_serve.",
+        "name": "test_func_build_and_serve",
+        "raw": 0.0,
+        "value": 0.0,
+        "weight": 2.0
+      },
+      {
+        "description": "Precomputed deterministic pytest check test_func_deliverables_present.",
+        "name": "test_func_deliverables_present",
+        "raw": 0.0,
+        "value": 0.0,
+        "weight": 1.0
+      }
+    ],
+    "kind": "programmatic",
+    "score": 0.0
+  },
+  "process": {
+    "criteria": [
+      {
+        "description": "plan.md process artifact present and non-empty.",
+        "name": "plan_md_present",
+        "raw": 0.0,
+        "value": 0.0,
+        "weight": 1.0
+      }
+    ],
+    "kind": "programmatic",
+    "score": 0.0
+  }
+}

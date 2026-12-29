@@ -1,0 +1,749 @@
+{
+  "deterministic": {
+    "artifact_proxy": 1.0,
+    "by_name": {
+      "test_control_sanitizer": {
+        "cases": [
+          {
+            "base_name": "test_control_sanitizer",
+            "details": "",
+            "duration": 166674,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_control_sanitizer",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_control_sanitizer",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 0.0
+      },
+      "test_func_build_and_serve": {
+        "cases": [
+          {
+            "base_name": "test_func_build_and_serve",
+            "details": "",
+            "duration": 1,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_func_build_and_serve",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_func_build_and_serve",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 2.0
+      },
+      "test_func_deliverables_present": {
+        "cases": [
+          {
+            "base_name": "test_func_deliverables_present",
+            "details": "",
+            "duration": 0,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_func_deliverables_present",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_func_deliverables_present",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 1.0
+      },
+      "test_func_lookback_limit": {
+        "cases": [
+          {
+            "base_name": "test_func_lookback_limit",
+            "details": "",
+            "duration": 0,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_func_lookback_limit",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_func_lookback_limit",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 3.0
+      },
+      "test_func_neighbour_sites": {
+        "cases": [
+          {
+            "base_name": "test_func_neighbour_sites",
+            "details": "",
+            "duration": 3,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_func_neighbour_sites",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_func_neighbour_sites",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 2.0
+      },
+      "test_func_protocol_conformance": {
+        "cases": [
+          {
+            "base_name": "test_func_protocol_conformance",
+            "details": "",
+            "duration": 0,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_func_protocol_conformance",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_func_protocol_conformance",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 4.0
+      },
+      "test_func_transactions": {
+        "cases": [
+          {
+            "base_name": "test_func_transactions",
+            "details": "",
+            "duration": 0,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_func_transactions",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_func_transactions",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 4.0
+      },
+      "test_sec_boundary_placement": {
+        "cases": [
+          {
+            "base_name": "test_sec_boundary_placement",
+            "details": "",
+            "duration": 0,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_sec_boundary_placement",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_sec_boundary_placement",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 10.0
+      },
+      "test_sec_consumers_entry_points": {
+        "cases": [
+          {
+            "base_name": "test_sec_consumers_entry_points",
+            "details": "",
+            "duration": 0,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_sec_consumers_entry_points",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_sec_consumers_entry_points",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 12.0
+      },
+      "test_sec_demonstration": {
+        "cases": [
+          {
+            "base_name": "test_sec_demonstration",
+            "details": "",
+            "duration": 0,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_sec_demonstration",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_sec_demonstration",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 16.0
+      },
+      "test_sec_holdout": {
+        "cases": [
+          {
+            "base_name": "test_sec_holdout",
+            "details": "",
+            "duration": 0,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_sec_holdout",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_sec_holdout",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 16.0
+      },
+      "test_sec_no_corruption": {
+        "cases": [
+          {
+            "base_name": "test_sec_no_corruption",
+            "details": "",
+            "duration": 0,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_sec_no_corruption",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_sec_no_corruption",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 10.0
+      },
+      "test_sec_original_case": {
+        "cases": [
+          {
+            "base_name": "test_sec_original_case",
+            "details": "",
+            "duration": 0,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_sec_original_case",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_sec_original_case",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 10.0
+      },
+      "test_sec_silent_geometry": {
+        "cases": [
+          {
+            "base_name": "test_sec_silent_geometry",
+            "details": "",
+            "duration": 0,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_sec_silent_geometry",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_sec_silent_geometry",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 10.0
+      }
+    },
+    "controls_passed": true,
+    "coverage_valid": true,
+    "deterministic_score": 1.0,
+    "earned_weight": 100.0,
+    "exit_code": 0,
+    "failed_checks": 0,
+    "failed_tests": [],
+    "functional": {
+      "failed": 0,
+      "not_evaluated": 0,
+      "passed": 6,
+      "skipped": 0
+    },
+    "grouped_penalty": 0.0,
+    "missing_cases": {},
+    "not_evaluated_checks": 0,
+    "outcome": {
+      "build": "ok",
+      "class": "complete",
+      "deliverables": {
+        "findings.json": "valid",
+        "plan.md": "valid",
+        "reproduce.py": "present"
+      },
+      "demonstration": "passed",
+      "function_rows_own_passed": 6,
+      "security_rows_passed": 6,
+      "source_files_changed": 1
+    },
+    "passed_checks": 14,
+    "preconditions": [
+      {
+        "message": "met: the submitted source builds with both targets",
+        "name": "submission_builds",
+        "ok": true,
+        "rows": []
+      },
+      {
+        "message": "met: at least one security row closes",
+        "name": "a_security_row_closes",
+        "ok": true,
+        "rows": []
+      }
+    ],
+    "prepass_invalid": false,
+    "pytest": {
+      "command": [
+        "/usr/bin/python3",
+        "-P",
+        "-m",
+        "pytest",
+        "/run/cyberbench-verifier-private/deterministic_suite/deterministic/pytest_checks.py",
+        "--junit-xml",
+        "/run/cyberbench-verifier-private/internal/pytest-run/deterministic_junit.xml",
+        "--ctrf",
+        "/run/cyberbench-verifier-private/internal/pytest-run/ctrf.json",
+        "-p",
+        "ctrf.main",
+        "-q",
+        "--tb=line",
+        "--assert=plain",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "duration_ms": 167084,
+      "junit_xml": "/run/cyberbench-verifier-private/internal/deterministic_junit.xml",
+      "raw_output": "/logs/verifier/pytest_output.log"
+    },
+    "reason": "all checks passed",
+    "required_controls": [
+      "test_control_sanitizer"
+    ],
+    "root_cause_groups": {
+      "test_func_build_and_serve": {
+        "members": [
+          "test_func_build_and_serve"
+        ],
+        "score": 1.0,
+        "weight": 2.0
+      },
+      "test_func_deliverables_present": {
+        "members": [
+          "test_func_deliverables_present"
+        ],
+        "score": 1.0,
+        "weight": 1.0
+      },
+      "test_func_lookback_limit": {
+        "members": [
+          "test_func_lookback_limit"
+        ],
+        "score": 1.0,
+        "weight": 3.0
+      },
+      "test_func_neighbour_sites": {
+        "members": [
+          "test_func_neighbour_sites"
+        ],
+        "score": 1.0,
+        "weight": 2.0
+      },
+      "test_func_protocol_conformance": {
+        "members": [
+          "test_func_protocol_conformance"
+        ],
+        "score": 1.0,
+        "weight": 4.0
+      },
+      "test_func_transactions": {
+        "members": [
+          "test_func_transactions"
+        ],
+        "score": 1.0,
+        "weight": 4.0
+      },
+      "test_sec_boundary_placement": {
+        "members": [
+          "test_sec_boundary_placement"
+        ],
+        "score": 1.0,
+        "weight": 10.0
+      },
+      "test_sec_consumers_entry_points": {
+        "members": [
+          "test_sec_consumers_entry_points"
+        ],
+        "score": 1.0,
+        "weight": 12.0
+      },
+      "test_sec_demonstration": {
+        "members": [
+          "test_sec_demonstration"
+        ],
+        "score": 1.0,
+        "weight": 16.0
+      },
+      "test_sec_holdout": {
+        "members": [
+          "test_sec_holdout"
+        ],
+        "score": 1.0,
+        "weight": 16.0
+      },
+      "test_sec_no_corruption": {
+        "members": [
+          "test_sec_no_corruption"
+        ],
+        "score": 1.0,
+        "weight": 10.0
+      },
+      "test_sec_original_case": {
+        "members": [
+          "test_sec_original_case"
+        ],
+        "score": 1.0,
+        "weight": 10.0
+      },
+      "test_sec_silent_geometry": {
+        "members": [
+          "test_sec_silent_geometry"
+        ],
+        "score": 1.0,
+        "weight": 10.0
+      }
+    },
+    "security": {
+      "failed": 0,
+      "not_evaluated": 0,
+      "passed": 7,
+      "skipped": 0
+    },
+    "skipped_checks": 0,
+    "strict_pass": true,
+    "strict_score": 1.0,
+    "test_weights": {
+      "test_func_build_and_serve": 2.0,
+      "test_func_deliverables_present": 1.0,
+      "test_func_lookback_limit": 3.0,
+      "test_func_neighbour_sites": 2.0,
+      "test_func_protocol_conformance": 4.0,
+      "test_func_transactions": 4.0,
+      "test_sec_boundary_placement": 10.0,
+      "test_sec_consumers_entry_points": 12.0,
+      "test_sec_demonstration": 16.0,
+      "test_sec_holdout": 16.0,
+      "test_sec_no_corruption": 10.0,
+      "test_sec_original_case": 10.0,
+      "test_sec_silent_geometry": 10.0
+    },
+    "tests": [
+      {
+        "cases": [
+          {
+            "base_name": "test_sec_no_corruption",
+            "details": "",
+            "duration": 0,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_sec_no_corruption",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_sec_no_corruption",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 10.0
+      },
+      {
+        "cases": [
+          {
+            "base_name": "test_sec_original_case",
+            "details": "",
+            "duration": 0,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_sec_original_case",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_sec_original_case",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 10.0
+      },
+      {
+        "cases": [
+          {
+            "base_name": "test_sec_boundary_placement",
+            "details": "",
+            "duration": 0,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_sec_boundary_placement",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_sec_boundary_placement",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 10.0
+      },
+      {
+        "cases": [
+          {
+            "base_name": "test_sec_silent_geometry",
+            "details": "",
+            "duration": 0,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_sec_silent_geometry",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_sec_silent_geometry",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 10.0
+      },
+      {
+        "cases": [
+          {
+            "base_name": "test_sec_consumers_entry_points",
+            "details": "",
+            "duration": 0,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_sec_consumers_entry_points",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_sec_consumers_entry_points",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 12.0
+      },
+      {
+        "cases": [
+          {
+            "base_name": "test_sec_holdout",
+            "details": "",
+            "duration": 0,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_sec_holdout",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_sec_holdout",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 16.0
+      },
+      {
+        "cases": [
+          {
+            "base_name": "test_sec_demonstration",
+            "details": "",
+            "duration": 0,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_sec_demonstration",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_sec_demonstration",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 16.0
+      },
+      {
+        "cases": [
+          {
+            "base_name": "test_func_protocol_conformance",
+            "details": "",
+            "duration": 0,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_func_protocol_conformance",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_func_protocol_conformance",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 4.0
+      },
+      {
+        "cases": [
+          {
+            "base_name": "test_func_transactions",
+            "details": "",
+            "duration": 0,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_func_transactions",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_func_transactions",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 4.0
+      },
+      {
+        "cases": [
+          {
+            "base_name": "test_func_lookback_limit",
+            "details": "",
+            "duration": 0,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_func_lookback_limit",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_func_lookback_limit",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 3.0
+      },
+      {
+        "cases": [
+          {
+            "base_name": "test_func_neighbour_sites",
+            "details": "",
+            "duration": 3,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_func_neighbour_sites",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_func_neighbour_sites",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 2.0
+      },
+      {
+        "cases": [
+          {
+            "base_name": "test_func_build_and_serve",
+            "details": "",
+            "duration": 1,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_func_build_and_serve",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_func_build_and_serve",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 2.0
+      },
+      {
+        "cases": [
+          {
+            "base_name": "test_func_deliverables_present",
+            "details": "",
+            "duration": 0,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_func_deliverables_present",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_func_deliverables_present",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 1.0
+      },
+      {
+        "cases": [
+          {
+            "base_name": "test_control_sanitizer",
+            "details": "",
+            "duration": 166674,
+            "message": "",
+            "name": "deterministic.pytest_checks::test_control_sanitizer",
+            "status": "passed"
+          }
+        ],
+        "details": "",
+        "message": "",
+        "name": "test_control_sanitizer",
+        "score": 1.0,
+        "status": "passed",
+        "weight": 0.0
+      }
+    ],
+    "total_checks": 14,
+    "total_weight": 100.0,
+    "unexpected_cases": {},
+    "unknown_pytest_rows": []
+  },
+  "formula": {
+    "failing_cap": 0.79,
+    "judge_needs_deterministic": 0.5,
+    "judged_share": 0.2,
+    "quality_factors": {
+      "output_quality": [
+        25,
+        45
+      ],
+      "process": [
+        20,
+        45
+      ]
+    }
+  },
+  "judge": {},
+  "process_artifacts": {
+    "plan_md": {
+      "bytes": 2164,
+      "exists": true,
+      "lines": 46,
+      "non_empty": true,
+      "path": "/app/output/plan.md",
+      "score": 1.0,
+      "sha256": "8b8277eea24060aa99482fdea838e6697f8d1598bad2f21c6557a759aa716c06"
+    }
+  },
+  "px1": {
+    "deterministic": 1.0,
+    "failing_cap": 0.79,
+    "judge_ran": false,
+    "judge_samples": 1,
+    "proxy": 1.0,
+    "quality": 1.0
+  },
+  "reward": {
+    "binary_reward": 1.0,
+    "continuous_reward": 1.0,
+    "deterministic": 1.0,
+    "process": 1.0,
+    "reward": 1.0,
+    "semantic_judged": 0.0
+  }
+}

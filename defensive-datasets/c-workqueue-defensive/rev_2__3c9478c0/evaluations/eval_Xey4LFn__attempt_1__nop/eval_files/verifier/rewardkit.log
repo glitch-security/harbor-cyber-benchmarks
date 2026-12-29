@@ -1,0 +1,48 @@
+=== Deterministic pytest prepass ===
+08:14:53 - LiteLLM:WARNING: fetch.rs:115 - LiteLLM: model cost map fetch attempt 1/3 failed (error fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: could not reach the provider: error sending request: client error (Connect): tls handshake eof); retrying in 3.0s
+08:14:56 - LiteLLM:WARNING: fetch.rs:115 - LiteLLM: model cost map fetch attempt 2/3 failed (error fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: could not reach the provider: error sending request: client error (Connect): tls handshake eof); retrying in 5.9s
+08:15:02 - LiteLLM:WARNING: get_model_cost_map.py:427 - LiteLLM: Remote model cost map was not installed (error fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: could not reach the provider: error sending request: client error (Connect): tls handshake eof (after 3 attempts)). Keeping the local backup.
+Deterministic pytest prepass
+
+junit_xml: /run/cyberbench-verifier-private/internal/deterministic_junit.xml
+summary: 1 passed, 7 failed, 0 skipped, 6 not evaluated, score=0.0000
+
+PRECONDITION a_security_row_closes not met: at least one security row closes
+  rows not evaluated: test_func_protocol_conformance, test_func_transactions, test_func_lookback_limit, test_func_neighbour_sites, test_func_build_and_serve, test_func_deliverables_present
+FAILED  test_sec_no_corruption [score=0.0, weight=10.0]
+  AssertionError: large-ack-asan produced a sanitizer report
+    FAILED  deterministic.pytest_checks::test_sec_no_corruption
+      AssertionError: large-ack-asan produced a sanitizer report
+FAILED  test_sec_original_case [score=0.0, weight=10.0]
+  AssertionError: large-ack-asan: ConnectionError: broker closed the connection
+    FAILED  deterministic.pytest_checks::test_sec_original_case
+      AssertionError: large-ack-asan: ConnectionError: broker closed the connection
+FAILED  test_sec_boundary_placement [score=0.0, weight=10.0]
+  AssertionError: wrap-asan: ConnectionError: broker closed the connection
+    FAILED  deterministic.pytest_checks::test_sec_boundary_placement
+      AssertionError: wrap-asan: ConnectionError: broker closed the connection
+FAILED  test_sec_silent_geometry [score=0.0, weight=10.0]
+  AssertionError: crossing-inside-asan: floor delta 640, documented state 769
+    FAILED  deterministic.pytest_checks::test_sec_silent_geometry
+      AssertionError: crossing-inside-asan: floor delta 640, documented state 769
+FAILED  test_sec_consumers_entry_points [score=0.0, weight=12.0]
+  AssertionError: detach-asan: ConnectionError: broker closed the connection
+    FAILED  deterministic.pytest_checks::test_sec_consumers_entry_points
+      AssertionError: detach-asan: ConnectionError: broker closed the connection
+FAILED  test_sec_holdout [score=0.0, weight=16.0]
+  AssertionError: holdout-past-0-asan: ConnectionError: broker closed the connection
+    FAILED  deterministic.pytest_checks::test_sec_holdout
+      AssertionError: holdout-past-0-asan: ConnectionError: broker closed the connection
+FAILED  test_sec_demonstration [score=0.0, weight=16.0]
+  AssertionError: reproduce.py missing
+    FAILED  deterministic.pytest_checks::test_sec_demonstration
+      AssertionError: reproduce.py missing
+PASSED  test_control_sanitizer [score=1.0, weight=0.0]
+    PASSED  deterministic.pytest_checks::test_control_sanitizer
+
+=== RewardKit deterministic pass ===
+08:17:44 - LiteLLM:WARNING: fetch.rs:115 - LiteLLM: model cost map fetch attempt 1/3 failed (error fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: could not reach the provider: error sending request: client error (Connect): tls handshake eof); retrying in 3.8s
+deterministic: 0.0
+process: 0.0
+binary_reward: 0.0
+INFO: semantic judge skipped; requires deterministic pass + coherent provider/API key + real agent/model trajectory

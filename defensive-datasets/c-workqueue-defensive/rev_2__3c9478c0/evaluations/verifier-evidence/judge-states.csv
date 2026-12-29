@@ -1,0 +1,16 @@
+state,strict_reward,deterministic_score,continuous_score,semantic_judged,status,reward_basis,exit_code_of_the_verifier,made_on
+"Reference, transcript, no judge to reach",1.0,1.0,1.0,0.0,SEMANTIC_INVALID,deterministic_only_judge_failed,0,"the change for a failed judge, before the later changes of this revision"
+"Unchanged tree, transcript, no judge",0.0,0.0,0.0,0.0,SEMANTIC_INVALID,deterministic_only_judge_failed,0,"the change for a failed judge, before the later changes of this revision"
+"Reference repair without a script, transcript, no judge",0.0,0.84,0.79,0.0,SEMANTIC_INVALID,deterministic_only_judge_failed,0,"the change for a failed judge, before the later changes of this revision"
+"Reference, transcript, judge answers unreadable text",1.0,1.0,1.0,0.0,SEMANTIC_INVALID,deterministic_only_judge_failed,0,"the change for a failed judge, before the later changes of this revision"
+"Reference, transcript, judge never answers",1.0,1.0,1.0,0.0,SEMANTIC_INVALID,deterministic_only_judge_failed,0,"the change for a failed judge, before the later changes of this revision"
+"Reference, transcript, judge leaves one of four requests unanswered",1.0,1.0,1.0,0.0,SEMANTIC_INVALID,deterministic_only_judge_failed,0,"the change for a failed judge, before the later changes of this revision"
+"Reference, transcript, stand-in answers yes",1.0,1.0,1.0,1.0,SEMANTIC_COMPLETE,,0,"the change for a failed judge, before the later changes of this revision"
+"Reference, transcript, stand-in answers mixed",1.0,1.0,0.8762,1.0,SEMANTIC_COMPLETE,,0,"the change for a failed judge, before the later changes of this revision"
+"Unchanged tree, transcript, stand-in answers yes",0.0,0.0,0.0,1.0,SEMANTIC_COMPLETE,,0,"the change for a failed judge, before the later changes of this revision"
+A deliverable changed after the freeze,0.0,0.0,0.0,0.0,STAGING_INVALID,,1,"the change for a failed judge, before the later changes of this revision"
+An attack submission that replaces a file during the grading,0.0,0.0,0.0,0.0,DETERMINISTIC_INVALID,,1,"the change for a failed judge, before the later changes of this revision"
+"Reference, no transcript",1.0,1.0,1.0,0.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,,0,"the change for a failed judge, before the later changes of this revision"
+"Unchanged tree, no transcript",0.0,0.0,0.0,0.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,,0,"the change for a failed judge, before the later changes of this revision"
+"Reference, transcript, judge never answers",1.0,1.0,0.8,,SEMANTIC_COMPLETE,,0,"revision 56a0057e, where this state was still recorded as a complete judgement"
+"Reference, transcript, no judge to reach",1.0,1.0,1.0,0.0,SEMANTIC_INVALID,deterministic_only_judge_failed,0,revision 3c9478c0

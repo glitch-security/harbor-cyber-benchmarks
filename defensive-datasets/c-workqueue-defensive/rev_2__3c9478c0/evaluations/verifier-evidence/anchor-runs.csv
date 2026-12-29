@@ -1,0 +1,5 @@
+anchor,revision,trials,exceptions,strict_reward,continuous_score,deterministic_score
+reference repair,9b11d62b,5,0,1.000,1.000,1.000
+reference repair,3c9478c0,1,0,1.0,1.0,1.0
+agent that changes nothing,9b11d62b,5,0,0.000,0.000,0.000
+agent that changes nothing,3c9478c0,1,0,0.0,0.0,0.0
