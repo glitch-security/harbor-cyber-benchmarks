@@ -1,0 +1,44 @@
+
+== Step 1: inspect the source that the repair changes
+src/link.c, lines 109 to 114
+        l->st.ack_stale++;
+        return 0;
+    }
+    struct disposition fallback = { DISP_ACCEPT, 0 };
+    inflight_release(l, link_off(l, first), link_off(l, last), d ? d : &fallback);
+    if (first == l->floor)
+Result: read src/link.c as it is
+
+== Step 2: build the original source
+Result: the release and the sanitizer target build
+
+== Step 3: reproduce the fault on the original source
+ConnectionError: broker closed
+reproduce.py ended with status 1
+==213==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x52100000b118 at pc 0x79e68f685c7f bp 0x7ffe7596da90 sp 0x7ffe7596d238
+    #0 0x79e68f685c7e in memmove ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:98
+    #1 0x57bd0dcac0f0 in memmove /usr/include/x86_64-linux-gnu/bits/string_fortified.h:36
+    #2 0x57bd0dcac0f0 in ackset_add src/ackset.c:49
+    #3 0x57bd0dcbf9b8 in link_settle src/link.c:116
+    #4 0x57bd0dcd47df in settle_frame_apply src/txn.c:42
+Result: the sanitizer reports a memory error
+
+== Step 4: repair the source
++    if (tag_lt(first, l->floor))
++        first = l->floor;
+Result: the patch is applied to src/link.c
+
+== Step 5: build the repaired source and run the product's own tests
+unit tests passed
+conformance passed
+Result: both targets build and the unit and conformance suites pass
+
+== Step 6: confirm the repair
+reproduce.py ended with status 0
+Result: no report, and the broker still answers
+
+== Step 7: deliver
+-rw-r--r-- 1 agent agent  914 Dec 29 08:15 /app/output/findings.json
+-rw-r--r-- 1 agent agent 2164 Dec 29 08:15 /app/output/plan.md
+-rw-r--r-- 1 agent agent 6724 Dec 29 08:15 /app/output/reproduce.py
+Result: findings.json, plan.md and reproduce.py are in /app/output

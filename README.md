@@ -18,7 +18,7 @@ The collection is split into two suites:
 Every task directory contains a full, reproducible package:
 
 ```
-<suite>/<task>/rev_1__<id>/
+<suite>/<task>/rev_<n>__<id>/
 ├── task_files/
 │   ├── instruction.md     the brief given to the agent
 │   ├── task.toml          metadata, resource limits, verifier/agent config
@@ -30,9 +30,11 @@ Every task directory contains a full, reproducible package:
 └── verifications/         independent QC review of the task
 ```
 
-The defensive task has no model evaluation runs and no independent QC review yet.
-Its `evaluations/` folder holds the reference run, a do-nothing run and the results
-of the verifier's own tests, and it has no `verifications/` folder.
+The defensive task is one dataset with two revisions, each in a folder of its own.
+No record of a model run and no independent QC review is in the repository for it
+yet. The `evaluations/` folder of each revision holds the reference run, a
+do-nothing run and the results of the verifier's own tests, and there is no
+`verifications/` folder.
 
 ## Scoring at a glance
 
@@ -51,8 +53,11 @@ Across the three offensive tasks, every evaluated frontier model
 **failed to solve any task**; only the reference oracle passes. Per-model score
 tables and failure analysis live in each task's README.
 
-The defensive task has not been evaluated on any model yet. Its reference repair
-scores 1.00 and an agent that changes nothing scores 0.00.
+The defensive task has no counted model evaluation yet. Fifteen single runs with
+models were made on its earlier revisions and none passed; the task's README lists
+them with the instruction and the settings each ran under, and their records are
+not in the repository yet. No model has run on the current revision. Its reference
+repair scores 1.00 and an agent that changes nothing scores 0.00 on both revisions.
 
 ## Safety & authorization
 

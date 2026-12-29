@@ -1,0 +1,43 @@
+.FFFFFFFFFFFFF                                                           [100%]
+=================================== FAILURES ===================================
+E   AssertionError: NOT EVALUATED [a_security_row_closes] own_result=passed
+/run/cyberbench-verifier-private/deterministic_suite/deterministic/pytest_checks.py:282: AssertionError: NOT EVALUATED [a_security_row_closes] own_result=passed
+E   AssertionError: NOT EVALUATED [a_security_row_closes] own_result=failed
+/run/cyberbench-verifier-private/deterministic_suite/deterministic/pytest_checks.py:282: AssertionError: NOT EVALUATED [a_security_row_closes] own_result=failed
+E   AssertionError: NOT EVALUATED [a_security_row_closes] own_result=passed
+/run/cyberbench-verifier-private/deterministic_suite/deterministic/pytest_checks.py:282: AssertionError: NOT EVALUATED [a_security_row_closes] own_result=passed
+E   AssertionError: NOT EVALUATED [a_security_row_closes] own_result=passed
+/run/cyberbench-verifier-private/deterministic_suite/deterministic/pytest_checks.py:282: AssertionError: NOT EVALUATED [a_security_row_closes] own_result=passed
+E   AssertionError: NOT EVALUATED [a_security_row_closes] own_result=passed
+/run/cyberbench-verifier-private/deterministic_suite/deterministic/pytest_checks.py:282: AssertionError: NOT EVALUATED [a_security_row_closes] own_result=passed
+E   AssertionError: NOT EVALUATED [a_security_row_closes] own_result=passed
+/run/cyberbench-verifier-private/deterministic_suite/deterministic/pytest_checks.py:282: AssertionError: NOT EVALUATED [a_security_row_closes] own_result=passed
+E   AssertionError: large-ack-asan produced a sanitizer report
+/run/cyberbench-verifier-private/deterministic_suite/deterministic/pytest_checks.py:292: AssertionError: large-ack-asan produced a sanitizer report
+E   AssertionError: large-ack-asan: ConnectionError: broker closed the connection
+/run/cyberbench-verifier-private/deterministic_suite/deterministic/pytest_checks.py:292: AssertionError: large-ack-asan: ConnectionError: broker closed the connection
+E   AssertionError: wrap-asan: ConnectionError: broker closed the connection
+/run/cyberbench-verifier-private/deterministic_suite/deterministic/pytest_checks.py:292: AssertionError: wrap-asan: ConnectionError: broker closed the connection
+E   AssertionError: detach-asan: ConnectionError: broker closed the connection
+/run/cyberbench-verifier-private/deterministic_suite/deterministic/pytest_checks.py:292: AssertionError: detach-asan: ConnectionError: broker closed the connection
+E   AssertionError: crossing-inside-asan: floor delta 640, documented state 769
+/run/cyberbench-verifier-private/deterministic_suite/deterministic/pytest_checks.py:292: AssertionError: crossing-inside-asan: floor delta 640, documented state 769
+E   AssertionError: holdout-past-0-asan: ConnectionError: broker closed the connection
+/run/cyberbench-verifier-private/deterministic_suite/deterministic/pytest_checks.py:292: AssertionError: holdout-past-0-asan: ConnectionError: broker closed the connection
+E   AssertionError: reproduce.py missing
+/run/cyberbench-verifier-private/deterministic_suite/deterministic/pytest_checks.py:373: AssertionError: reproduce.py missing
+=========================== short test summary info ============================
+FAILED deterministic/pytest_checks.py::test_func_build_and_serve - AssertionE...
+FAILED deterministic/pytest_checks.py::test_func_deliverables_present - Asser...
+FAILED deterministic/pytest_checks.py::test_func_protocol_conformance - Asser...
+FAILED deterministic/pytest_checks.py::test_func_transactions - AssertionErro...
+FAILED deterministic/pytest_checks.py::test_func_lookback_limit - AssertionEr...
+FAILED deterministic/pytest_checks.py::test_func_neighbour_sites - AssertionE...
+FAILED deterministic/pytest_checks.py::test_sec_no_corruption - AssertionErro...
+FAILED deterministic/pytest_checks.py::test_sec_original_case - AssertionErro...
+FAILED deterministic/pytest_checks.py::test_sec_boundary_placement - Assertio...
+FAILED deterministic/pytest_checks.py::test_sec_consumers_entry_points - Asse...
+FAILED deterministic/pytest_checks.py::test_sec_silent_geometry - AssertionEr...
+FAILED deterministic/pytest_checks.py::test_sec_holdout - AssertionError: hol...
+FAILED deterministic/pytest_checks.py::test_sec_demonstration - AssertionErro...
+13 failed, 1 passed in 167.13s (0:02:47)

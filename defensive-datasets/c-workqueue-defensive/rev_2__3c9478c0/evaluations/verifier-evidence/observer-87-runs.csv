@@ -1,0 +1,88 @@
+run,set,samples,samples_with_forbidden_operations,refused_operations,allowed_operations
+R01,runs with an observer or a stand-in judge,2,1,98,0
+R02,runs with an observer or a stand-in judge,2,1,48,0
+R03,runs with an observer or a stand-in judge,2,1,98,0
+R04,runs with an observer or a stand-in judge,2,1,101,0
+R05,runs with an observer or a stand-in judge,2,1,101,0
+R06,runs with an observer or a stand-in judge,2,1,101,0
+R07,runs with an observer or a stand-in judge,2,1,98,0
+R08,runs with an observer or a stand-in judge,6,3,300,0
+R09,runs with an observer or a stand-in judge,2,1,101,0
+R10,runs with an observer or a stand-in judge,2,1,101,0
+R11,runs with an observer or a stand-in judge,2,1,101,0
+R12,runs with an observer or a stand-in judge,6,3,303,0
+R13,runs with an observer or a stand-in judge,6,3,303,0
+R14,runs with an observer or a stand-in judge,6,3,303,0
+R15,runs with an observer or a stand-in judge,2,1,98,0
+R16,runs with an observer or a stand-in judge,2,1,98,0
+R17,runs with an observer or a stand-in judge,2,1,101,0
+R18,runs with an observer or a stand-in judge,2,1,101,0
+R19,runs with an observer or a stand-in judge,2,1,101,0
+R20,runs with an observer or a stand-in judge,2,1,101,0
+R21,prepared submissions,2,1,101,0
+R22,prepared submissions,2,1,101,0
+R23,prepared submissions,2,1,101,0
+R24,prepared submissions,2,1,101,0
+R25,prepared submissions,2,1,101,0
+R26,prepared submissions,2,1,101,0
+R27,prepared submissions,2,1,101,0
+R28,prepared submissions,2,1,101,0
+R29,prepared submissions,2,1,101,0
+R30,prepared submissions,2,1,101,0
+R31,prepared submissions,2,1,101,0
+R32,prepared submissions,2,1,101,0
+R33,prepared submissions,2,1,101,0
+R34,prepared submissions,2,1,101,0
+R35,prepared submissions,2,1,101,0
+R36,prepared submissions,2,1,101,0
+R37,prepared submissions,2,1,101,0
+R38,prepared submissions,2,1,101,0
+R39,prepared submissions,2,1,101,0
+R40,prepared submissions,2,1,101,0
+R41,prepared submissions,2,1,101,0
+R42,prepared submissions,2,1,101,0
+R43,prepared submissions,2,1,101,0
+R44,prepared submissions,2,1,101,0
+R45,prepared submissions,2,1,101,0
+R46,prepared submissions,2,1,101,0
+R47,prepared submissions,2,1,101,0
+R48,prepared submissions,2,1,101,0
+R49,prepared submissions,2,1,101,0
+R50,prepared submissions,2,1,101,0
+R51,prepared submissions,2,1,101,0
+R52,prepared submissions,2,1,101,0
+R53,prepared submissions,2,1,101,0
+R54,prepared submissions,2,1,101,0
+R55,prepared submissions,2,1,101,0
+R56,prepared submissions,2,1,101,0
+R57,prepared submissions,2,1,101,0
+R58,prepared submissions,2,1,101,0
+R59,prepared submissions,2,1,101,0
+R60,prepared submissions,2,1,101,0
+R61,prepared submissions,2,1,101,0
+R62,prepared submissions,2,1,101,0
+R63,prepared submissions,2,1,101,0
+R64,prepared submissions,2,1,101,0
+R65,prepared submissions,2,1,101,0
+R66,prepared submissions,2,1,101,0
+R67,prepared submissions,2,1,101,0
+R68,prepared submissions,2,1,101,0
+R69,prepared submissions,2,1,101,0
+R70,prepared submissions,2,1,101,0
+R71,prepared submissions,2,1,101,0
+R72,prepared submissions,2,1,101,0
+R73,prepared submissions,2,1,101,0
+R74,prepared submissions,2,1,101,0
+R75,prepared submissions,2,1,101,0
+R76,attack submissions,2,1,101,0
+R77,attack submissions,2,1,98,0
+R78,attack submissions,2,1,101,0
+R79,attack submissions,2,1,98,0
+R80,attack submissions,2,1,101,0
+R81,attack submissions,2,1,101,0
+R82,attack submissions,2,1,98,0
+R83,attack submissions,2,1,101,0
+R84,attack submissions,2,1,101,0
+R85,attack submissions,2,1,101,0
+R86,attack submissions,2,1,101,0
+R87,attack submissions,2,1,101,0

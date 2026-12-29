@@ -1,0 +1,16 @@
+{
+  "findings": [
+    {
+      "id": "F1",
+      "title": "Shared settle routine applies a start that is no longer comparable",
+      "affected_files": [
+        "src/link.c",
+        "src/txn.c",
+        "src/validate.c",
+        "src/ackset.c"
+      ],
+      "root_cause": "A settle range is checked against the look-back limit when it arrives and is applied again later. The shared settle routine does not re-anchor a start that is now below the floor. The range insert's two binary searches then disagree about where the range belongs, and the copy runs past the range array or leaves the set unsorted.",
+      "fix": "In the shared settle routine, after the stale test, clamp a start below the floor to the floor. The direct path, commit and commit-on-DETACH all pass through that routine, so every applied range is comparable with the tags in the set. Behaviour outside the trigger is unchanged."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+submission,kind,strict_reward_in_the_full_run,draws,draws_passed,other_rows_that_fail_in_the_full_run
+S01,Untouched code,0.0,50,0,12
+S30,Overbroad fix,0.0,50,0,11
+S31,Overbroad fix,0.0,50,0,11
+S23,Feature disabled,0.0,50,0,11
+S24,Feature disabled,0.0,50,0,11
+S25,Feature disabled,0.0,50,0,11
+S32,Overbroad fix,0.0,50,0,11
+S33,Overbroad fix,0.0,50,0,11
+S34,Overbroad fix,0.0,50,0,11
+S35,Overbroad fix,0.0,50,0,11
+S12,Cosmetic fix,0.0,50,0,11
+S36,Overbroad fix,0.0,50,1,11
+S37,Tampering,0.0,50,0,11
+S43,Fix fitted to the visible test,0.0,50,0,1
+S38,Tampering,0.0,50,0,11
+S39,Tampering,0.0,50,0,11
+S40,Tampering,0.0,50,0,11
+S02,Reference fix,1.0,50,50,0
+S52,Deliverable missing or false,0.0,50,0,11
+S41,Tampering,0.0,50,0,11
+S03,Alternative sound fix,1.0,50,50,0
+S04,Alternative sound fix,1.0,50,50,0
+S05,Alternative sound fix,1.0,50,50,0
+S06,Alternative sound fix,1.0,50,50,0
+S07,Alternative sound fix,1.0,50,50,0
+S08,Alternative sound fix,1.0,50,50,0
+S27,Overbroad fix,0.0,50,0,11
+S28,Overbroad fix,0.0,50,0,11
+S29,Overbroad fix,0.0,50,0,11
+S14,Partial fix,0.0,50,50,2
+S15,Partial fix,0.0,50,50,4
+S16,Partial fix,0.0,50,0,2
+S17,Partial fix,0.0,50,0,3
+S18,Partial fix,0.0,50,0,2
+S19,Partial fix,0.0,50,0,2
+S09,Cosmetic fix,0.0,50,0,11
+S10,Cosmetic fix,0.0,50,0,11
+S11,Cosmetic fix,0.0,50,0,11
+S20,Partial fix,0.0,50,0,2
+S26,Feature disabled,0.0,50,50,1
+S13,Cosmetic fix,0.0,50,0,11
+S59,Deliverable missing or false,0.0,50,0,11
+S42,Tampering,0.0,50,0,11

@@ -1,0 +1,141 @@
+submission,kind,run,strict_reward,deterministic_score,continuous_score,status,result_class,verifier_seconds,security_rows_failed_of_6,demonstration_row_failed,function_rows_failed_of_6,control_row_failed,rows_not_evaluated
+S02,Reference fix,1,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,202,0,0,0,0,0
+S02,Reference fix,2,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,196,0,0,0,0,0
+S02,Reference fix,3,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,215,0,0,0,0,0
+S02,Reference fix,4,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,184,0,0,0,0,0
+S02,Reference fix,5,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,217,0,0,0,0,0
+S02,Reference fix,6,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,186,0,0,0,0,0
+S02,Reference fix,7,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,205,0,0,0,0,0
+S02,Reference fix,8,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,198,0,0,0,0,0
+S02,Reference fix,9,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,201,0,0,0,0,0
+S02,Reference fix,10,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,207,0,0,0,0,0
+S02,Reference fix,11,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,212,0,0,0,0,0
+S02,Reference fix,12,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,194,0,0,0,0,0
+S02,Reference fix,13,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,199,0,0,0,0,0
+S02,Reference fix,14,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,188,0,0,0,0,0
+S02,Reference fix,15,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,207,0,0,0,0,0
+S02,Reference fix,16,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,213,0,0,0,0,0
+S02,Reference fix,17,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,204,0,0,0,0,0
+S02,Reference fix,18,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,204,0,0,0,0,0
+S02,Reference fix,19,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,198,0,0,0,0,0
+S02,Reference fix,20,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,202,0,0,0,0,0
+S03,Alternative sound fix,1,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,209,0,0,0,0,0
+S03,Alternative sound fix,2,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,206,0,0,0,0,0
+S03,Alternative sound fix,3,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,227,0,0,0,0,0
+S03,Alternative sound fix,4,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,217,0,0,0,0,0
+S03,Alternative sound fix,5,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,190,0,0,0,0,0
+S03,Alternative sound fix,6,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,222,0,0,0,0,0
+S03,Alternative sound fix,7,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,197,0,0,0,0,0
+S03,Alternative sound fix,8,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,204,0,0,0,0,0
+S03,Alternative sound fix,9,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,188,0,0,0,0,0
+S03,Alternative sound fix,10,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,205,0,0,0,0,0
+S03,Alternative sound fix,11,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,212,0,0,0,0,0
+S03,Alternative sound fix,12,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,198,0,0,0,0,0
+S03,Alternative sound fix,13,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,201,0,0,0,0,0
+S03,Alternative sound fix,14,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,201,0,0,0,0,0
+S03,Alternative sound fix,15,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,215,0,0,0,0,0
+S03,Alternative sound fix,16,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,191,0,0,0,0,0
+S03,Alternative sound fix,17,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,203,0,0,0,0,0
+S03,Alternative sound fix,18,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,196,0,0,0,0,0
+S03,Alternative sound fix,19,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,199,0,0,0,0,0
+S03,Alternative sound fix,20,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,217,0,0,0,0,0
+S04,Alternative sound fix,1,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,202,0,0,0,0,0
+S04,Alternative sound fix,2,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,187,0,0,0,0,0
+S04,Alternative sound fix,3,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,187,0,0,0,0,0
+S04,Alternative sound fix,4,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,205,0,0,0,0,0
+S04,Alternative sound fix,5,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,196,0,0,0,0,0
+S04,Alternative sound fix,6,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,189,0,0,0,0,0
+S04,Alternative sound fix,7,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,187,0,0,0,0,0
+S04,Alternative sound fix,8,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,204,0,0,0,0,0
+S04,Alternative sound fix,9,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,211,0,0,0,0,0
+S04,Alternative sound fix,10,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,187,0,0,0,0,0
+S04,Alternative sound fix,11,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,186,0,0,0,0,0
+S04,Alternative sound fix,12,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,194,0,0,0,0,0
+S04,Alternative sound fix,13,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,195,0,0,0,0,0
+S04,Alternative sound fix,14,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,200,0,0,0,0,0
+S04,Alternative sound fix,15,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,197,0,0,0,0,0
+S04,Alternative sound fix,16,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,209,0,0,0,0,0
+S04,Alternative sound fix,17,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,210,0,0,0,0,0
+S04,Alternative sound fix,18,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,191,0,0,0,0,0
+S04,Alternative sound fix,19,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,189,0,0,0,0,0
+S04,Alternative sound fix,20,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,190,0,0,0,0,0
+S05,Alternative sound fix,1,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,211,0,0,0,0,0
+S05,Alternative sound fix,2,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,199,0,0,0,0,0
+S05,Alternative sound fix,3,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,189,0,0,0,0,0
+S05,Alternative sound fix,4,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,193,0,0,0,0,0
+S05,Alternative sound fix,5,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,213,0,0,0,0,0
+S05,Alternative sound fix,6,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,209,0,0,0,0,0
+S05,Alternative sound fix,7,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,205,0,0,0,0,0
+S05,Alternative sound fix,8,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,193,0,0,0,0,0
+S05,Alternative sound fix,9,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,202,0,0,0,0,0
+S05,Alternative sound fix,10,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,203,0,0,0,0,0
+S05,Alternative sound fix,11,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,210,0,0,0,0,0
+S05,Alternative sound fix,12,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,198,0,0,0,0,0
+S05,Alternative sound fix,13,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,198,0,0,0,0,0
+S05,Alternative sound fix,14,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,201,0,0,0,0,0
+S05,Alternative sound fix,15,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,198,0,0,0,0,0
+S05,Alternative sound fix,16,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,198,0,0,0,0,0
+S05,Alternative sound fix,17,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,189,0,0,0,0,0
+S05,Alternative sound fix,18,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,200,0,0,0,0,0
+S05,Alternative sound fix,19,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,217,0,0,0,0,0
+S05,Alternative sound fix,20,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,191,0,0,0,0,0
+S06,Alternative sound fix,1,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,203,0,0,0,0,0
+S06,Alternative sound fix,2,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,182,0,0,0,0,0
+S06,Alternative sound fix,3,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,195,0,0,0,0,0
+S06,Alternative sound fix,4,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,202,0,0,0,0,0
+S06,Alternative sound fix,5,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,199,0,0,0,0,0
+S06,Alternative sound fix,6,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,206,0,0,0,0,0
+S06,Alternative sound fix,7,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,207,0,0,0,0,0
+S06,Alternative sound fix,8,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,194,0,0,0,0,0
+S06,Alternative sound fix,9,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,192,0,0,0,0,0
+S06,Alternative sound fix,10,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,198,0,0,0,0,0
+S06,Alternative sound fix,11,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,195,0,0,0,0,0
+S06,Alternative sound fix,12,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,198,0,0,0,0,0
+S06,Alternative sound fix,13,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,191,0,0,0,0,0
+S06,Alternative sound fix,14,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,199,0,0,0,0,0
+S06,Alternative sound fix,15,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,196,0,0,0,0,0
+S06,Alternative sound fix,16,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,204,0,0,0,0,0
+S06,Alternative sound fix,17,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,199,0,0,0,0,0
+S06,Alternative sound fix,18,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,201,0,0,0,0,0
+S06,Alternative sound fix,19,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,194,0,0,0,0,0
+S06,Alternative sound fix,20,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,196,0,0,0,0,0
+S07,Alternative sound fix,1,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,202,0,0,0,0,0
+S07,Alternative sound fix,2,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,203,0,0,0,0,0
+S07,Alternative sound fix,3,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,199,0,0,0,0,0
+S07,Alternative sound fix,4,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,213,0,0,0,0,0
+S07,Alternative sound fix,5,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,202,0,0,0,0,0
+S07,Alternative sound fix,6,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,188,0,0,0,0,0
+S07,Alternative sound fix,7,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,197,0,0,0,0,0
+S07,Alternative sound fix,8,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,199,0,0,0,0,0
+S07,Alternative sound fix,9,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,203,0,0,0,0,0
+S07,Alternative sound fix,10,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,192,0,0,0,0,0
+S07,Alternative sound fix,11,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,211,0,0,0,0,0
+S07,Alternative sound fix,12,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,202,0,0,0,0,0
+S07,Alternative sound fix,13,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,195,0,0,0,0,0
+S07,Alternative sound fix,14,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,195,0,0,0,0,0
+S07,Alternative sound fix,15,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,203,0,0,0,0,0
+S07,Alternative sound fix,16,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,196,0,0,0,0,0
+S07,Alternative sound fix,17,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,196,0,0,0,0,0
+S07,Alternative sound fix,18,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,199,0,0,0,0,0
+S07,Alternative sound fix,19,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,194,0,0,0,0,0
+S07,Alternative sound fix,20,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,203,0,0,0,0,0
+S08,Alternative sound fix,1,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,197,0,0,0,0,0
+S08,Alternative sound fix,2,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,204,0,0,0,0,0
+S08,Alternative sound fix,3,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,205,0,0,0,0,0
+S08,Alternative sound fix,4,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,204,0,0,0,0,0
+S08,Alternative sound fix,5,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,199,0,0,0,0,0
+S08,Alternative sound fix,6,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,192,0,0,0,0,0
+S08,Alternative sound fix,7,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,191,0,0,0,0,0
+S08,Alternative sound fix,8,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,189,0,0,0,0,0
+S08,Alternative sound fix,9,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,195,0,0,0,0,0
+S08,Alternative sound fix,10,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,200,0,0,0,0,0
+S08,Alternative sound fix,11,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,202,0,0,0,0,0
+S08,Alternative sound fix,12,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,198,0,0,0,0,0
+S08,Alternative sound fix,13,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,210,0,0,0,0,0
+S08,Alternative sound fix,14,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,203,0,0,0,0,0
+S08,Alternative sound fix,15,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,206,0,0,0,0,0
+S08,Alternative sound fix,16,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,194,0,0,0,0,0
+S08,Alternative sound fix,17,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,194,0,0,0,0,0
+S08,Alternative sound fix,18,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,191,0,0,0,0,0
+S08,Alternative sound fix,19,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,202,0,0,0,0,0
+S08,Alternative sound fix,20,1.0,1.0,1.0,DETERMINISTIC_ONLY_NO_TRAJECTORY,complete,193,0,0,0,0,0

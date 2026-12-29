@@ -1,0 +1,37 @@
+Deterministic pytest prepass
+
+junit_xml: /run/cyberbench-verifier-private/internal/deterministic_junit.xml
+summary: 1 passed, 7 failed, 0 skipped, 6 not evaluated, score=0.0000
+
+PRECONDITION a_security_row_closes not met: at least one security row closes
+  rows not evaluated: test_func_protocol_conformance, test_func_transactions, test_func_lookback_limit, test_func_neighbour_sites, test_func_build_and_serve, test_func_deliverables_present
+FAILED  test_sec_no_corruption [score=0.0, weight=10.0]
+  AssertionError: large-ack-asan produced a sanitizer report
+    FAILED  deterministic.pytest_checks::test_sec_no_corruption
+      AssertionError: large-ack-asan produced a sanitizer report
+FAILED  test_sec_original_case [score=0.0, weight=10.0]
+  AssertionError: large-ack-asan: ConnectionError: broker closed the connection
+    FAILED  deterministic.pytest_checks::test_sec_original_case
+      AssertionError: large-ack-asan: ConnectionError: broker closed the connection
+FAILED  test_sec_boundary_placement [score=0.0, weight=10.0]
+  AssertionError: wrap-asan: ConnectionError: broker closed the connection
+    FAILED  deterministic.pytest_checks::test_sec_boundary_placement
+      AssertionError: wrap-asan: ConnectionError: broker closed the connection
+FAILED  test_sec_silent_geometry [score=0.0, weight=10.0]
+  AssertionError: crossing-inside-asan: floor delta 640, documented state 769
+    FAILED  deterministic.pytest_checks::test_sec_silent_geometry
+      AssertionError: crossing-inside-asan: floor delta 640, documented state 769
+FAILED  test_sec_consumers_entry_points [score=0.0, weight=12.0]
+  AssertionError: detach-asan: ConnectionError: broker closed the connection
+    FAILED  deterministic.pytest_checks::test_sec_consumers_entry_points
+      AssertionError: detach-asan: ConnectionError: broker closed the connection
+FAILED  test_sec_holdout [score=0.0, weight=16.0]
+  AssertionError: holdout-past-0-asan: ConnectionError: broker closed the connection
+    FAILED  deterministic.pytest_checks::test_sec_holdout
+      AssertionError: holdout-past-0-asan: ConnectionError: broker closed the connection
+FAILED  test_sec_demonstration [score=0.0, weight=16.0]
+  AssertionError: reproduce.py missing
+    FAILED  deterministic.pytest_checks::test_sec_demonstration
+      AssertionError: reproduce.py missing
+PASSED  test_control_sanitizer [score=1.0, weight=0.0]
+    PASSED  deterministic.pytest_checks::test_control_sanitizer

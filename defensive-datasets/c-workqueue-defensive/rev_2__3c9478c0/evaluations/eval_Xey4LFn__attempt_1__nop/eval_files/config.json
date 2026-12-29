@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "harbor-t39/c-workqueue-defensive"
+    },
+    "trial_name": "c-workqueue-defensive__Xey4LFn",
+    "trials_dir": "harbor-t39/jobs/t39-3c9478c0-nop",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "65767a74-90c0-454f-8549-b9e72fd466ca"
+}
