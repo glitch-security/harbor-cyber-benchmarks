@@ -1,0 +1,11 @@
+{
+  "findings": [
+    {
+      "id": "F1",
+      "title": "Heap buffer overflow in ack_set_add due to size_t underflow when merging ranges across signed 32-bit boundary",
+      "affected_files": ["src/ackset.c", "src/validate.c"],
+      "root_cause": "The ack_set_add function computes absorbed = j - i where i and j are determined by binary search over tag ranges using signed subtraction comparisons (tag_lt/tag_gt). When a settled range spans the signed 32-bit midpoint (e.g., first=0x7FFFFFFF, last=0x80000000), the range passes protocol validation because tag_gt checks (int32_t)(first - last) > 0, where the subtraction overflows, giving a negative result. However, in signed arithmetic, (int32_t)first > (int32_t)last. The ack_set binary search assumes lo <= hi in signed order; this crossing range violates the invariant. Subsequent ack_set_add calls may return i > j, causing absorbed = j - i to underflow to a huge size_t value. The corrupted absorbed then leads to out-of-bounds reads at s->r[i] and s->r[j-1], a memmove with incorrect size, and corruption of s->n. This overwrites adjacent memory in the arena block (link struct or inflight ring), causing SIGSEGV.",
+      "fix": "1) In ack_set_add, add a defensive check: if (j < i) return -1; to prevent the underflow. 2) In validate_range_set (src/validate.c), replace the tag_gt range-order check with a direct signed comparison: if ((int32_t)first > (int32_t)last) return E_RANGE_ORDER; to reject ranges that cross the signed boundary before they reach the acked set. Ranges crossing the boundary should be split into [first, 0xFFFFFFFF] and [0x00000000, last]."
+    }
+  ]
+}

@@ -1,0 +1,1220 @@
+[?2004h[01;32magent@cc50e93d3d21[00m:[01;34m/testbed[00m$ ls -la && ls -la src include docs 2>/dev/null
+[?2004ltotal 48
+drwxr-xr-x 1 agent agent 4096 Dec 21 16:57 [0m[01;34m.[0m
+drwxr-xr-x 1 root  root  4096 Dec 22 16:56 [01;34m..[0m
+-rw-r--r-- 1 agent agent 4958 Nov 29 18:30 HACKING.md
+-rw-r--r-- 1 agent agent 1336 Nov 29 18:30 Makefile
+-rw-r--r-- 1 agent agent 3099 Nov 29 18:30 README.md
+-rw-r--r-- 1 agent agent  123 Nov 29 18:30 brimq.conf
+drwxr-xr-x 1 agent agent 4096 Dec 21 16:57 [01;34mdocs[0m
+drwxr-xr-x 1 agent agent 4096 Dec 21 16:57 [01;34minclude[0m
+drwxr-xr-x 1 agent agent 4096 Dec 21 16:57 [01;34msrc[0m
+drwxr-xr-x 1 agent agent 4096 Dec 21 16:57 [01;34mtest[0m
+drwxr-xr-x 1 agent agent 4096 Dec 21 16:57 [01;34mtools[0m
+docs:
+total 44
+drwxr-xr-x 1 agent agent  4096 Dec 21 16:57 [0m[01;34m.[0m
+drwxr-xr-x 1 agent agent  4096 Dec 21 16:57 [01;34m..[0m
+-rw-r--r-- 1 agent agent 13971 Nov 29 18:30 DESIGN.md
+-rw-r--r-- 1 agent agent 18362 Nov 29 18:30 PROTOCOL.md
+
+include:
+total 112
+drwxr-xr-x 1 agent agent 4096 Dec 21 16:57 [01;34m.[0m
+drwxr-xr-x 1 agent agent 4096 Dec 21 16:57 [01;34m..[0m
+-rw-r--r-- 1 agent agent  442 Nov 29 18:30 ackset.h
+-rw-r--r-- 1 agent agent  236 Nov 29 18:30 arena.h
+-rw-r--r-- 1 agent agent  733 Nov 29 18:30 auth.h
+-rw-r--r-- 1 agent agent  979 Nov 29 18:30 broker.h
+-rw-r--r-- 1 agent agent 1199 Nov 29 18:30 config.h
+-rw-r--r-- 1 agent agent 1659 Nov 29 18:30 conn.h
+-rw-r--r-- 1 agent agent  577 Nov 29 18:30 credit.h
+-rw-r--r-- 1 agent agent  438 Nov 29 18:30 dedup.h
+-rw-r--r-- 1 agent agent  364 Nov 29 18:30 delay.h
+-rw-r--r-- 1 agent agent 1337 Nov 29 18:30 frame.h
+-rw-r--r-- 1 agent agent 2899 Nov 29 18:30 frame_codec.h
+-rw-r--r-- 1 agent agent  925 Nov 29 18:30 inflight.h
+-rw-r--r-- 1 agent agent 1722 Nov 29 18:30 link.h
+-rw-r--r-- 1 agent agent  520 Nov 29 18:30 log.h
+-rw-r--r-- 1 agent agent  286 Nov 29 18:30 loop.h
+-rw-r--r-- 1 agent agent  656 Nov 29 18:30 msg.h
+-rw-r--r-- 1 agent agent 2023 Nov 29 18:30 proto.h
+-rw-r--r-- 1 agent agent 1683 Nov 29 18:30 queue.h
+-rw-r--r-- 1 agent agent  187 Nov 29 18:30 session.h
+-rw-r--r-- 1 agent agent  526 Nov 29 18:30 slab.h
+-rw-r--r-- 1 agent agent  287 Nov 29 18:30 stat.h
+-rw-r--r-- 1 agent agent  298 Nov 29 18:30 tag.h
+-rw-r--r-- 1 agent agent 1601 Nov 29 18:30 timer.h
+-rw-r--r-- 1 agent agent  871 Nov 29 18:30 txn.h
+-rw-r--r-- 1 agent agent 1010 Nov 29 18:30 util.h
+-rw-r--r-- 1 agent agent  529 Nov 29 18:30 validate.h
+
+src:
+total 156
+drwxr-xr-x 1 agent agent  4096 Dec 21 16:57 [01;34m.[0m
+drwxr-xr-x 1 agent agent  4096 Dec 21 16:57 [01;34m..[0m
+-rw-r--r-- 1 agent agent  1789 Nov 29 18:30 ackset.c
+-rw-r--r-- 1 agent agent  1561 Nov 29 18:30 arena.c
+-rw-r--r-- 1 agent agent  1709 Nov 29 18:30 auth.c
+-rw-r--r-- 1 agent agent 11089 Nov 29 18:30 config.c
+-rw-r--r-- 1 agent agent  6650 Nov 29 18:30 conn.c
+-rw-r--r-- 1 agent agent  1260 Nov 29 18:30 credit.c
+-rw-r--r-- 1 agent agent  1993 Nov 29 18:30 dedup.c
+-rw-r--r-- 1 agent agent  1303 Nov 29 18:30 delay.c
+-rw-r--r-- 1 agent agent   948 Nov 29 18:30 errors.c
+-rw-r--r-- 1 agent agent  3969 Nov 29 18:30 frame.c
+-rw-r--r-- 1 agent agent  5247 Nov 29 18:30 frame_codec.c
+-rw-r--r-- 1 agent agent  4143 Nov 29 18:30 inflight.c
+-rw-r--r-- 1 agent agent  4451 Nov 29 18:30 link.c
+-rw-r--r-- 1 agent agent  1145 Nov 29 18:30 log.c
+-rw-r--r-- 1 agent agent  6812 Nov 29 18:30 loop.c
+-rw-r--r-- 1 agent agent  3928 Nov 29 18:30 main.c
+-rw-r--r-- 1 agent agent  2190 Nov 29 18:30 msg.c
+-rw-r--r-- 1 agent agent  5334 Nov 29 18:30 queue.c
+-rw-r--r-- 1 agent agent 10730 Nov 29 18:30 session.c
+-rw-r--r-- 1 agent agent  3186 Nov 29 18:30 slab.c
+-rw-r--r-- 1 agent agent  3608 Nov 29 18:30 stat.c
+-rw-r--r-- 1 agent agent  6728 Nov 29 18:30 timer.c
+-rw-r--r-- 1 agent agent  2373 Nov 29 18:30 txn.c
+-rw-r--r-- 1 agent agent  4878 Nov 29 18:30 util.c
+-rw-r--r-- 1 agent agent  3307 Nov 29 18:30 validate.c
+[?2004h[01;32magent@cc50e93d3d21[00m:[01;34m/testbed[00m$ [Kcat HACKING.md
+[?2004l# Hacking brimqd
+
+## Build
+
+```sh
+make
+```
+
+The default build uses `-O2 -g` with warnings enabled. The binary is `./brimqd`.
+`make clean` removes objects and binaries.
+
+## Unit tests
+
+```sh
+make unit
+```
+
+This builds `unit_test` from `test/unit_test.c` and the modules it tests: the
+settled range set, the publisher sequence window, the timer wheel, the message
+pools, the byte buffer, credit, the frame parser and writer, and the
+configuration parser. Several of the tests run a module beside a small model of
+it on random input.
+
+## Conformance suite
+
+```sh
+make check
+```
+
+The suite starts isolated brokers on free loopback ports with temporary
+configuration, drives them through `tools/brimq_client.py`, and covers direct
+look-back, ranges, transactions, expiry, TTL, TOUCH, delayed NACK, credit,
+dedup, STAT, tenancy, protocol errors, output limits, timers, message pools,
+configuration and the command line. Use `--only part_of_test_name` to run one
+group:
+
+```sh
+python3 test/conformance.py --binary ./brimqd --only expiry
+```
+
+## Sanitizer builds
+
+```sh
+make asan
+python3 test/conformance.py --binary ./brimqd-asan
+```
+
+`make asan` builds with AddressSanitizer and UndefinedBehaviorSanitizer and with
+`ARENA_PASSTHROUGH=1`, so every arena allocation is its own heap allocation. The
+normal build keeps the arena block; the passthrough build is the one to use for
+memory-error reports.
+
+```sh
+make ubsan
+```
+
+`make ubsan` builds with UndefinedBehaviorSanitizer alone.
+
+Leak detection needs ptrace in many containers. If AddressSanitizer reports a
+`LeakSanitizer` initialization failure, run with leak detection disabled:
+
+```sh
+ASAN_OPTIONS=detect_leaks=0 python3 test/conformance.py --binary ./brimqd-asan
+```
+
+## Valgrind
+
+The normal build can be run under Valgrind, but the per-allocation build gives
+more precise reports:
+
+```sh
+make clean
+make CFLAGS="-std=c11 -O1 -g -fno-omit-frame-pointer -DARENA_PASSTHROUGH=1"
+valgrind --leak-check=full --error-exitcode=9 ./brimqd --config brimq.conf
+```
+
+Stop the broker with SIGTERM before reading the report.
+
+## Client helper
+
+`tools/brimq_client.py` is a standard-library Python client for every frame and
+every attach parameter. It exposes:
+
+- `Client.hello`, `auth`, `open`, `put`, `ack`, `nack`, `touch`, `credit`,
+  `stat`, `ping`, `begin`, `commit`, `abort`, `detach`, `receive` and `close`;
+- `Delivery` objects with `link`, `tag`, `redeliveries` and `body`;
+- `Stat` objects with the semantic fields from `docs/PROTOCOL.md`;
+- `BrokerError` with the numeric code from an ERROR frame.
+
+A minimal session:
+
+```python
+import sys
+sys.path.insert(0, "tools")
+from brimq_client import Client, ROLE_CONSUMER, ROLE_PRODUCER
+
+c = Client(port=7676)
+c.hello()
+c.auth("demo-token")
+p = c.open("work", ROLE_PRODUCER)
+l = c.open("work", ROLE_CONSUMER, window=64, visibility_ms=5000)
+c.put(p, 1, b"hello")
+d = c.receive_one()
+c.ack(l, [(d.tag, d.tag)])
+c.close()
+```
+
+## Configuration
+
+`brimq.conf` is a whitespace-separated file. Recognised keys:
+
+```text
+listen HOST:PORT
+max_connections 1..65535
+max_window 1..1024
+idle_timeout_ms 0 or 20..1073741824
+auth_timeout_ms 100..600000
+keepalive_ms 0 or 20..1073741824
+soft_output_bytes 4096..67108864
+hard_output_bytes 4096..268435456
+max_queues 1..65535
+log_level error|warn|info|debug
+tenant NAME TOKEN [MAX_CONNECTIONS [MAX_LINKS]]
+queue TENANT NAME [MAX_DEPTH [WINDOW [BYTES]]]
+```
+Numbers, the port included, are decimal digits only: no sign, `0x` or leading
+zero. A single-valued key may be given once; extra fields after a value are
+refused. A line is at most 510 bytes.
+
+A tenant's connection limit is 1 to 65,535, and 64 when absent. Its link limit
+is 1 to 65,535, and absent means none. A queue's depth is 1 to 4,294,967,295,
+and 100,000 when absent. Its window is 1 to 1,024 and not above `max_window`,
+and its byte limit is 1,024 to 1,073,741,824; for either, 0 or absent means
+none.
+
+A queue must name a configured tenant. If no tenants are configured, the broker
+creates tenant `demo` with token `demo-token`, a limit of 32 connections and
+queue `work`.
+
+`./brimqd --check-config brimq.conf` checks a file without starting the broker.
+The command line is `brimqd [--config PATH] [--check-config PATH]
+[--debug-tag-seed N]`. Without `--config` the broker runs on its defaults.
+
+## Debug tag seed
+
+`--debug-tag-seed N` sets the first tag of every consumer link to `N`. It is the
+only debug switch and exists so a test can place a link's window at a chosen
+value, including across the 32-bit wrap. It does not enable a debug frame. `N`
+is 0 to 4,294,967,295, in decimal digits as in the configuration file.
+
+## Running as an unprivileged user
+
+The broker needs no privileged operation. Create or use an ordinary account and
+run:
+
+```sh
+./brimqd --config brimq.conf
+```
+
+The listening socket is the only resource it needs beyond its writable working
+directory. The process exits cleanly on SIGINT or SIGTERM and requeues live
+deliveries during shutdown.
+[?2004h[01;32magent@cc50e93d3d21[00m:[01;34m/testbed[00m$ cat Makefile
+[?2004lCC ?= cc
+CFLAGS ?= -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wstrict-prototypes -Wmissing-prototypes
+CPPFLAGS ?= -D_POSIX_C_SOURCE=200809L
+LDFLAGS ?=
+LDLIBS ?=
+
+SRC := $(wildcard src/*.c)
+OBJ := $(SRC:.c=.o)
+BIN := brimqd
+
+.PHONY: all clean check unit asan ubsan valgrind
+
+all: $(BIN)
+
+$(BIN): $(OBJ)
+	$(CC) $(LDFLAGS) -o $@ $(OBJ) $(LDLIBS)
+
+src/%.o: src/%.c
+	$(CC) $(CPPFLAGS) $(CFLAGS) -Iinclude -c -o $@ $<
+
+unit: unit_test
+	./unit_test
+
+UNIT_OBJ := src/ackset.o src/arena.o src/slab.o src/dedup.o src/timer.o src/credit.o src/frame.o src/config.o src/util.o src/log.o
+unit_test: test/unit_test.c $(UNIT_OBJ)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -Iinclude -o $@ $^ $(LDLIBS)
+
+asan:
+	$(MAKE) clean
+	$(MAKE) CFLAGS="-std=c11 -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -DARENA_PASSTHROUGH=1" LDFLAGS="-fsanitize=address,undefined" BIN=brimqd-asan all
+
+ubsan:
+	$(MAKE) clean
+	$(MAKE) CFLAGS="-std=c11 -O1 -g -fno-omit-frame-pointer -fsanitize=undefined -DARENA_PASSTHROUGH=1" LDFLAGS="-fsanitize=undefined" BIN=brimqd-ubsan all
+
+check: all
+	python3 test/conformance.py --binary ./$(BIN)
+
+valgrind: all
+	valgrind --error-exitcode=9 --leak-check=full --show-leak-kinds=definite ./$(BIN) --help >/dev/null 2>&1 || true
+
+clean:
+	rm -f $(OBJ) $(BIN) brimqd-asan brimqd-ubsan unit_test
+	rm -rf test/__pycache__
+[?2004h[01;32magent@cc50e93d3d21[00m:[01;34m/testbed[00m$ cat brimq.conf
+[?2004llisten 127.0.0.1:7676
+max_connections 128
+max_window 1024
+log_level info
+tenant demo demo-token 64
+queue demo work 1000000
+[?2004h[01;32magent@cc50e93d3d21[00m:[01;34m/testbed[00m$ ls -la /app /app/output 2>/dev/null; wc -l src/*.c include/*.h
+[?2004l/app:
+total 12
+drwxr-xr-x 3 root  root  4096 Dec  1 02:01 [0m[01;34m.[0m
+drwxr-xr-x 1 root  root  4096 Dec 22 16:56 [01;34m..[0m
+drwxr-xr-x 2 agent agent 4096 Dec  1 02:01 [01;34moutput[0m
+
+/app/output:
+total 8
+drwxr-xr-x 2 agent agent 4096 Dec  1 02:01 [01;34m.[0m
+drwxr-xr-x 3 root  root  4096 Dec  1 02:01 [01;34m..[0m
+    78 src/ackset.c
+    84 src/arena.c
+    76 src/auth.c
+   300 src/config.c
+   271 src/conn.c
+    62 src/credit.c
+    84 src/dedup.c
+    57 src/delay.c
+    26 src/errors.c
+   195 src/frame.c
+   201 src/frame_codec.c
+   171 src/inflight.c
+   171 src/link.c
+    46 src/log.c
+   244 src/loop.c
+   135 src/main.c
+   100 src/msg.c
+   236 src/queue.c
+   413 src/session.c
+   142 src/slab.c
+   115 src/stat.c
+   257 src/timer.c
+   109 src/txn.c
+   220 src/util.c
+   118 src/validate.c
+    17 include/ackset.h
+    13 include/arena.h
+    28 include/auth.h
+    50 include/broker.h
+    49 include/config.h
+    68 include/conn.h
+    25 include/credit.h
+    24 include/dedup.h
+    21 include/delay.h
+    56 include/frame.h
+   114 include/frame_codec.h
+    43 include/inflight.h
+    76 include/link.h
+    20 include/log.h
+    13 include/loop.h
+    31 include/msg.h
+    87 include/proto.h
+    59 include/queue.h
+    10 include/session.h
+    26 include/slab.h
+    15 include/stat.h
+    12 include/tag.h
+    53 include/timer.h
+    41 include/txn.h
+    34 include/util.h
+    17 include/validate.h
+  4913 total
+[?2004h[01;32magent@cc50e93d3d21[00m:[01;34m/testbed[00m$ [Kcat docs/DESIGN.md
+[?2004l# Design notes
+
+`brimqd` is deliberately small: one process, one event loop, one allocation
+arena per link. The design below is the reference for the wire contract in
+`PROTOCOL.md`.
+
+## Tag model
+
+Each consumer link owns a 32-bit tag space. Tags are assigned in order from a
+random first value and wrap at `2^32`. The random first value prevents a late
+frame from an earlier incarnation of a link from matching tags of the new link.
+
+Serial comparison uses signed differences:
+
+    tag_lt(a, b) = (int32_t)(a - b) < 0
+
+This is an ordering only while `a` and `b` are less than `2^31` apart. At exactly
+`2^31` the two directions of comparison are both false, so the ordering is not
+defined there. Everywhere else the usual total order holds, including across the
+`2^32` wrap.
+
+A link's live tags always sit in a window of at most 1,024 values. The next tag
+is `floor + window` at most. A settle range may start below the floor because a
+client library may re-send a cumulative batch before it has observed the floor
+advance.
+
+The look-back limit is:
+
+```text
+2^31 - maximum window - 1
+= 2,147,482,623
+```
+
+It is the largest distance below the floor for which the range start and every
+tag the link can hold when the frame arrives stay inside the half of the tag
+space where comparison is defined. The value is computed once from the maximum
+window. The receipt check uses the same value for every link.
+
+Tags above the floor that are settled out of order are stored as disjoint sorted
+ranges in the settled set. The set has capacity `window / 2 + 1`: a window of
+`window` live tags can contain at most `window / 2` maximal alternating runs. The
+set is allocated immediately after the link structure, and the in-flight ring is
+allocated immediately after the set.
+
+## Publisher sequence window
+
+Each producer link keeps a window that starts at the first sequence published on
+it and ends at the highest sequence accepted, and never spans more than 4,096
+sequences. The window has a base, a top and a bitmap of 4,096 bits indexed by
+the sequence modulo 4,096.
+
+A sequence above the top inside the current window moves the top only. A
+sequence that would put the window past its span moves the base so that the span
+stays 4,096, and clears the bits of the sequences that leave the window. A
+sequence 4,096 or more above the top restarts the window at the new top and
+clears every bit.
+
+A published sequence inside the window is a duplicate. A sequence inside the
+window that was never published is accepted. A sequence behind the base is
+stale. Every comparison is unsigned, so the window crosses the wrap of the
+32-bit sequence without a special case.
+
+## Delivery model
+
+A consumer has a visibility timeout. Receiving a message assigns the next tag,
+records a visibility deadline, and sends DELIVER. TOUCH moves the deadline
+forward immediately. A delivery that reaches its deadline is retired; its message
+returns to the queue and receives a new tag on its next delivery.
+
+A message may carry a TTL. If the TTL passes while the message is in flight, the
+delivery is retired and the message is dropped rather than requeued. TTL is also
+checked when a message is taken from a queue, so a message that expires while it
+waits is dropped without a delivery. A message whose TTL passes while it is held
+in a delay is held until the delay ends, then dropped and counted as a waiting
+message is.
+
+Retirement uses the same settle path as an acknowledgement. A retired tag at the
+floor advances the floor. A retired tag above the floor is recorded in the
+settled set like a settled tag. The floor is the lowest tag that is neither
+settled nor retired. The window refills as the floor advances.
+
+A NACK returns live messages to their queue. With a delay, the messages wait in
+the queue's delayed list and are requeued at the back when the delay passes.
+Without a delay they are requeued at the front.
+
+Flow-control credit limits deliveries in flight independently of the window.
+Credit 0 at OPEN means unlimited. A pause flag stops delivery without discarding
+credit. A resume flag clears the pause.
+
+The publisher sequence window suppresses duplicate PUT frames. The window is
+4,096 entries per producer link. A sequence inside the window is a duplicate and
+is answered with OK and flag bit 0. A sequence ahead of the window resets the
+window base; a sequence behind the window is old and is treated as a duplicate.
+
+## Transactions
+
+A consumer link may open one transaction. ACK and NACK frames that arrive while
+it is open are checked by the normal receipt check, answered at once, and held by
+the transaction. TOUCH is never held. Commit walks the held frames in order and
+applies each through the same settle routine the direct path uses. Abort discards
+them.
+
+The transaction timeout and the span bound end an open transaction without
+applying its held frames. A graceful detach with the commit flag commits; any
+other close aborts. A transaction holds at most 64 frames, and each frame holds
+at most 16 ranges. A link may issue 1,073,741,824 tags in one transaction; at the
+bound the transaction ends without applying. The bound keeps the end tag of every
+held frame comparable with the floor and with the tags issued next.
+
+## Bounds
+
+| Quantity | Bound | Where enforced |
+| --- | --- | --- |
+| frame payload | 1,048,576 bytes | frame decoder |
+| queue name | 64 bytes | OPEN |
+| token | 128 bytes | AUTH |
+| links per connection | 64 | OPEN |
+| window | 1 to 1,024 | OPEN |
+| visibility timeout | 20 to 1,073,741,824 ms | OPEN |
+| transaction timeout | 20 to 1,073,741,824 ms | OPEN |
+| message TTL | 20 to 1,073,741,824 ms, or 0 for none | PUT |
+| NACK delay | 20 to 1,073,741,824 ms, or 0 | NACK |
+| TOUCH extension | 20 to 1,073,741,824 ms | TOUCH |
+| credit | 0 to 2,147,483,647 | OPEN and CREDIT |
+| ranges per frame | 16 | ACK, NACK, TOUCH |
+| frames per transaction | 64 | transaction |
+| tags per transaction | 1,073,741,824 | transaction |
+| settled ranges per link | `window / 2 + 1` | link |
+| publisher sequence window | 4,096 | producer link |
+| timer delay | 1,073,741,824 ms | timer wheel |
+
+Every timed quantity is selected by the client through a frame field. The broker
+does not require an operator setting to reach a documented limit.
+
+## Timer wheel
+
+The broker uses one 4,096-slot near wheel over 32-bit millisecond ticks. A
+deadline fewer than 64 buckets of 64 ms ahead (up to 4,032 ms) waits in the
+near slot of its tick. A deadline fewer than 4,096 such buckets ahead (up to
+262,080 ms) waits in the second-level bucket of its deadline. Anything further
+waits in one list. A deadline up to 4,032 ms ahead is always in a near slot.
+One up to 262,080 ms ahead is never in the list beyond the second level.
+Arming puts a timer at the head of its list. At each 64-ms boundary the
+bucket whose turn has come is taken off whole, turned oldest first, and each
+timer is placed again; the list beyond is treated the same way when its
+nearest deadline's bucket arrives. A near slot is fired from its head. Timers
+due on the same tick therefore fire most recently armed first, whatever their
+delay; a re-arm counts as arming. `wheel_next_ms` is computed from the two
+bitmaps and the list's nearest bucket and reads no timer. It is never later
+than the earliest deadline and equal to it when every armed timer is within
+4,032 ms.
+
+The wheel has two times. The processed tick moves only in `wheel_advance`. A
+clock reading is taken when the loop wakes and is given to `wheel_advance`
+first of all. `timer_arm` counts a relative delay from the clock reading;
+placement counts from the processed tick. The clock reading never goes back,
+so a delay is counted from the loop turn in which its frame is read. The wheel
+takes nothing from the heap. The same wheel carries visibility deadlines,
+message TTLs, delayed NACK releases and transaction timeouts.
+
+## Memory model
+
+Each link owns one arena block. For a consumer, the block holds, in order:
+
+1. the `struct link`;
+2. the settled set, header and range array;
+3. the in-flight ring.
+
+The in-flight ring has the next power of two at or above `window + 1` slots. A
+slot is indexed by `tag % ring_size` and stores the live tag, the message, the
+visibility deadline and a timer. A slot is live only while its stored tag
+matches the tag being examined, so a tag that reuses a ring position after a
+full wrap is rejected until it is live again.
+
+The normal build uses the arena bump allocator. The per-allocation build
+`ARENA_PASSTHROUGH=1` gives every arena request its own heap allocation and frees
+them with the arena. `HACKING.md` documents both modes.
+
+Message records and bodies come from four pools. One holds the records, and
+three hold bodies of up to 64, 128 and 256 bytes; an empty body takes a 64-byte
+object and a longer body comes from the system allocator. A pool takes memory in
+chunks of 16,384 bytes aligned to their size, so an object's chunk is found from
+its address. Each chunk keeps its own free list and a count of live objects. An
+object handed out is zeroed. A pool keeps one empty chunk as a spare and gives a
+second one back to the system. The per-allocation build gives every pool object
+its own allocation of exactly its size. STATB reports the bytes the four pools
+hold.
+
+Queue messages are reference counted. A message is owned by exactly one of: its
+queue, a live in-flight delivery, or a delayed-NACK holder. Settling, expiring,
+dropping and detaching transfer or release that ownership exactly once.
+
+## Event loop
+
+The broker uses one epoll thread. Each iteration:
+
+1. waits for readiness with a timeout derived from the next timer;
+2. accepts new connections;
+3. reads bytes and dispatches every complete frame after each read;
+4. writes buffered output;
+5. advances the timer wheel;
+6. pumps every queue.
+
+The bytes held for a connection are never more than one unfinished frame; a
+header that declares more than the maximum frame is refused at once. A peer that
+is congested stops new deliveries when its pending output passes the soft limit
+and starts again when it has fallen to half the soft limit. Every queued frame,
+STAT replies included, passes the hard limit; a connection that passes it is
+closed. Replies already queued when the client ends its sending side are written
+for at most 1,000 ms before the socket closes, and the links are released at
+once. A connection closed for a malformed frame is given 1,000 ms to take its
+reply, and its links are released when the socket closes. After end of input the
+loop no longer polls that connection for input, so a connection whose output
+cannot be written costs no processor time while it waits out its 1,000 ms. When
+`accept` fails for lack of descriptors the loop stops polling the listening
+socket for at least 100 ms. A queue pump is re-entrant-safe and stops when no
+consumer can take a delivery.
+
+## Tenancy
+
+A tenant has a connection limit and may have a link limit. The connection limit
+counts connections that have passed AUTH; AUTH for a tenant at its limit is refused
+with `E_LIMIT`. The link limit counts open links across all of the tenant's
+connections; OPEN at the limit is refused with `E_LIMIT`, and the count falls on
+DETACH and when a connection closes. A connection whose third AUTH is refused
+with `E_AUTH` is closed after that reply.
+
+A connection authenticates to one tenant. A link can address only that tenant's
+queues. Queue names are local to a tenant. No frame carries a tenant name, so a
+connection cannot address another tenant's queue even with a known queue name.
+
+## Configuration
+
+The broker reads one text file. Each line is a key followed by its fields;
+blank lines and lines beginning with `#` are ignored. The first error stops the
+load. It is one line on standard error, `brimqd: line N: KEY: …`, with the line,
+the key and, for a number, the accepted range. `brimqd --check-config PATH` reads
+the file and prints `ok` with exit status 0, or prints the error with exit status
+2, and opens no socket. A broker that cannot load its file exits 2; one that
+loads it and cannot listen exits 1.
+
+The defaults are `listen` 127.0.0.1:7676, `max_connections` 128, `max_window`
+1,024, `idle_timeout_ms` 0, `auth_timeout_ms` 10,000, `keepalive_ms` 30,000,
+`soft_output_bytes` 4,194,304, `hard_output_bytes` 67,108,864, `max_queues` 64
+and `log_level` info.
+
+| Key | Fields | Meaning |
+| --- | --- | --- |
+| `listen` | host:port | address to bind |
+| `max_connections` | count | accepted connections |
+| `max_window` | tags | largest link window |
+| `idle_timeout_ms` | ms or 0 | close a connection idle for this long; 0 disables |
+| `auth_timeout_ms` | ms | close a connection that has not authenticated in this time; 100 to 600,000, default 10,000 |
+| `keepalive_ms` | ms or 0 | interval at which a client should send PING; 0 disables |
+| `soft_output_bytes` | bytes | output level at which delivery pauses |
+| `hard_output_bytes` | bytes | output level at which the connection closes |
+| `max_queues` | count | configured queues |
+| `log_level` | name | `error`, `warn`, `info` or `debug` |
+| `tenant` | name token [connections [links]] | one tenant; 64 connections when absent and no link limit when absent |
+| `queue` | tenant name [depth [window [bytes]]] | one queue; depth 100,000 when absent, window and bytes 0 or absent meaning none |
+
+`soft_output_bytes` must not exceed `hard_output_bytes`. A queue window of 0
+means the link's request is bounded only by `max_window`. A queue depth is the
+number of messages that may wait; a publish that would exceed it is refused with
+`E_QUEUE_FULL` and changes nothing. PING at any time records activity on the
+connection and therefore satisfies the idle timer.
+
+The broker logs to standard error, one line for each event, with a time, the
+level and the text. A line is written when its level is `log_level` or more
+severe. The listening address and the summary at exit are `info` lines; a
+refused frame and a closed connection are `debug` lines.
+[?2004h[01;32magent@cc50e93d3d21[00m:[01;34m/testbed[00m$ sed -n '60,180p' docs/DESIGN.md
+[?2004lstale. Every comparison is unsigned, so the window crosses the wrap of the
+32-bit sequence without a special case.
+
+## Delivery model
+
+A consumer has a visibility timeout. Receiving a message assigns the next tag,
+records a visibility deadline, and sends DELIVER. TOUCH moves the deadline
+forward immediately. A delivery that reaches its deadline is retired; its message
+returns to the queue and receives a new tag on its next delivery.
+
+A message may carry a TTL. If the TTL passes while the message is in flight, the
+delivery is retired and the message is dropped rather than requeued. TTL is also
+checked when a message is taken from a queue, so a message that expires while it
+waits is dropped without a delivery. A message whose TTL passes while it is held
+in a delay is held until the delay ends, then dropped and counted as a waiting
+message is.
+
+Retirement uses the same settle path as an acknowledgement. A retired tag at the
+floor advances the floor. A retired tag above the floor is recorded in the
+settled set like a settled tag. The floor is the lowest tag that is neither
+settled nor retired. The window refills as the floor advances.
+
+A NACK returns live messages to their queue. With a delay, the messages wait in
+the queue's delayed list and are requeued at the back when the delay passes.
+Without a delay they are requeued at the front.
+
+Flow-control credit limits deliveries in flight independently of the window.
+Credit 0 at OPEN means unlimited. A pause flag stops delivery without discarding
+credit. A resume flag clears the pause.
+
+The publisher sequence window suppresses duplicate PUT frames. The window is
+4,096 entries per producer link. A sequence inside the window is a duplicate and
+is answered with OK and flag bit 0. A sequence ahead of the window resets the
+window base; a sequence behind the window is old and is treated as a duplicate.
+
+## Transactions
+
+A consumer link may open one transaction. ACK and NACK frames that arrive while
+it is open are checked by the normal receipt check, answered at once, and held by
+the transaction. TOUCH is never held. Commit walks the held frames in order and
+applies each through the same settle routine the direct path uses. Abort discards
+them.
+
+The transaction timeout and the span bound end an open transaction without
+applying its held frames. A graceful detach with the commit flag commits; any
+other close aborts. A transaction holds at most 64 frames, and each frame holds
+at most 16 ranges. A link may issue 1,073,741,824 tags in one transaction; at the
+bound the transaction ends without applying. The bound keeps the end tag of every
+held frame comparable with the floor and with the tags issued next.
+
+## Bounds
+
+| Quantity | Bound | Where enforced |
+| --- | --- | --- |
+| frame payload | 1,048,576 bytes | frame decoder |
+| queue name | 64 bytes | OPEN |
+| token | 128 bytes | AUTH |
+| links per connection | 64 | OPEN |
+| window | 1 to 1,024 | OPEN |
+| visibility timeout | 20 to 1,073,741,824 ms | OPEN |
+| transaction timeout | 20 to 1,073,741,824 ms | OPEN |
+| message TTL | 20 to 1,073,741,824 ms, or 0 for none | PUT |
+| NACK delay | 20 to 1,073,741,824 ms, or 0 | NACK |
+| TOUCH extension | 20 to 1,073,741,824 ms | TOUCH |
+| credit | 0 to 2,147,483,647 | OPEN and CREDIT |
+| ranges per frame | 16 | ACK, NACK, TOUCH |
+| frames per transaction | 64 | transaction |
+| tags per transaction | 1,073,741,824 | transaction |
+| settled ranges per link | `window / 2 + 1` | link |
+| publisher sequence window | 4,096 | producer link |
+| timer delay | 1,073,741,824 ms | timer wheel |
+
+Every timed quantity is selected by the client through a frame field. The broker
+does not require an operator setting to reach a documented limit.
+
+## Timer wheel
+
+The broker uses one 4,096-slot near wheel over 32-bit millisecond ticks. A
+deadline fewer than 64 buckets of 64 ms ahead (up to 4,032 ms) waits in the
+near slot of its tick. A deadline fewer than 4,096 such buckets ahead (up to
+262,080 ms) waits in the second-level bucket of its deadline. Anything further
+waits in one list. A deadline up to 4,032 ms ahead is always in a near slot.
+One up to 262,080 ms ahead is never in the list beyond the second level.
+Arming puts a timer at the head of its list. At each 64-ms boundary the
+bucket whose turn has come is taken off whole, turned oldest first, and each
+timer is placed again; the list beyond is treated the same way when its
+nearest deadline's bucket arrives. A near slot is fired from its head. Timers
+due on the same tick therefore fire most recently armed first, whatever their
+delay; a re-arm counts as arming. `wheel_next_ms` is computed from the two
+bitmaps and the list's nearest bucket and reads no timer. It is never later
+than the earliest deadline and equal to it when every armed timer is within
+4,032 ms.
+
+The wheel has two times. The processed tick moves only in `wheel_advance`. A
+clock reading is taken when the loop wakes and is given to `wheel_advance`
+first of all. `timer_arm` counts a relative delay from the clock reading;
+placement counts from the processed tick. The clock reading never goes back,
+so a delay is counted from the loop turn in which its frame is read. The wheel
+takes nothing from the heap. The same wheel carries visibility deadlines,
+message TTLs, delayed NACK releases and transaction timeouts.
+
+## Memory model
+
+Each link owns one arena block. For a consumer, the block holds, in order:
+
+1. the `struct link`;
+2. the settled set, header and range array;
+3. the in-flight ring.
+
+The in-flight ring has the next power of two at or above `window + 1` slots. A
+slot is indexed by `tag % ring_size` and stores the live tag, the message, the
+visibility deadline and a timer. A slot is live only while its stored tag
+matches the tag being examined, so a tag that reuses a ring position after a
+full wrap is rejected until it is live again.
+
+The normal build uses the arena bump allocator. The per-allocation build
+`ARENA_PASSTHROUGH=1` gives every arena request its own heap allocation and frees
+them with the arena. `HACKING.md` documents both modes.
+
+Message records and bodies come from four pools. One holds the records, and
+three hold bodies of up to 64, 128 and 256 bytes; an empty body takes a 64-byte
+[?2004h[01;32magent@cc50e93d3d21[00m:[01;34m/testbed[00m$ [Ksed -n '1,200p' docs/PROTOCOL.md
+[?2004l# brimqd wire protocol, version 3
+
+This document is the product contract. It defines every frame, every field
+range, every limit and the result of every accepted operation.
+
+## Transport and framing
+
+The broker listens on one TCP endpoint. Frames are binary and use network byte
+order.
+
+Every frame is an 8-byte header followed by `length` payload bytes:
+
+| Offset | Size | Field |
+| --- | --- | --- |
+| 0 | 4 | payload length, 0 to 1,048,576 |
+| 4 | 1 | frame type |
+| 5 | 1 | flags |
+| 6 | 2 | link id |
+| 8 | length | payload |
+
+A payload longer than 1,048,576 bytes is refused with `E_MALFORMED` and the
+connection closes. The link id is chosen by the client for OPEN and is used by
+every later frame for that link. A connection may hold at most 64 links. A PUT,
+ACK, NACK, TOUCH, CREDIT, STAT, DETACH or transaction frame whose link id is not
+open on the connection is refused with `E_LINK_STATE`.
+
+## Session sequence
+
+A connection begins in the new state. A connection that has not passed AUTH
+within `auth_timeout_ms` of being accepted is closed. A connection that has
+passed AUTH is never closed by this deadline, whatever state it is in. Before
+AUTH, a frame whose payload is over 512 bytes is refused with `E_TOO_LARGE` and
+the connection closes. Nothing that follows a refused frame is acted on.
+
+1. The client sends HELLO. The broker replies WELCOME.
+2. The client sends AUTH. The broker replies OK or ERROR.
+3. The client sends OPEN for each link. The broker replies OK or ERROR.
+4. The client sends PUT, ACK, NACK, TOUCH, CREDIT, STAT, PING, DETACH and
+   transaction frames.
+5. Either side closes the connection. Unsettled deliveries return to their
+   queues.
+
+HELLO is accepted only in the new or greeted state. AUTH is accepted only in the
+greeted state. PING is answered in every state. Every other client frame is
+accepted only after a successful AUTH and is refused with `E_LINK_STATE` before
+it.
+
+## Frame types
+
+| Value | Frame | Direction |
+| --- | --- | --- |
+| 0x01 | HELLO | client |
+| 0x02 | AUTH | client |
+| 0x03 | OPEN | client |
+| 0x04 | PUT | client |
+| 0x05 | DELIVER | broker |
+| 0x06 | ACK | client |
+| 0x07 | NACK | client |
+| 0x08 | TOUCH | client |
+| 0x09 | CREDIT | client |
+| 0x0a | STAT | client |
+| 0x0b | PING | both |
+| 0x0c | DETACH | client |
+| 0x0d | TXN_BEGIN | client |
+| 0x0e | TXN_COMMIT | client |
+| 0x0f | TXN_ABORT | client |
+| 0x10 | TXN_END | broker |
+| 0x11 | STATB | client |
+| 0x12 | STATQ | client |
+| 0x40 | OK | broker |
+| 0x41 | ERROR | broker |
+| 0x42 | STATR | broker |
+| 0x43 | PONG | broker |
+| 0x44 | WELCOME | broker |
+| 0x45 | STATBR | broker |
+| 0x46 | STATQR | broker |
+
+A frame type that is not in the table, or one that only the broker sends, is
+refused with `E_UNSUPPORTED`.
+
+## HELLO and WELCOME
+
+HELLO payload:
+
+| Field | Size | Range |
+| --- | --- | --- |
+| version | 2 | 3 |
+| maximum frame size | 4 | 1 to 1,048,576 |
+| maximum window | 4 | 1 to 1,024 |
+
+WELCOME payload:
+
+| Field | Size | Value |
+| --- | --- | --- |
+| version | 2 | 3 |
+| maximum frame size | 4 | 1,048,576 |
+| maximum window | 4 | 1,024 |
+| maximum ranges per frame | 2 | 16 |
+| look-back limit | 4 | 2,147,482,623 |
+| maximum links per connection | 2 | 64 |
+| keepalive interval, ms | 4 | the broker's `keepalive_ms` |
+| idle timeout, ms | 4 | the broker's `idle_timeout_ms` |
+
+A version other than 3 is refused with `E_UNSUPPORTED`. A client limit outside
+the documented range is refused with `E_LIMIT`.
+
+## AUTH
+
+AUTH payload:
+
+| Field | Size | Range |
+| --- | --- | --- |
+| token length | 2 | 1 to 128 |
+| token | length | any bytes except white space in the configuration file |
+
+The token is compared with every configured tenant token in constant time. A
+matching token binds the connection to one tenant, increments that tenant's open
+connection count and moves the connection to the ready state. An unknown token
+is refused with `E_AUTH`. A tenant at its connection limit is refused with
+`E_LIMIT`.
+
+After `E_AUTH` the client may send AUTH again on the same connection. The third
+AUTH refused with `E_AUTH` on a connection is answered and the connection is
+then closed.
+
+## OPEN
+
+OPEN payload:
+
+| Field | Size | Range |
+| --- | --- | --- |
+| queue name length | 2 | 1 to 64 |
+| queue name | queue name length | letters, digits, `-`, `_`, `.` |
+| role | 1 | 1 producer, 2 consumer |
+| window | 4 | 1 to the configured maximum, at most 1,024 |
+| visibility timeout, ms | 4 | 20 to 1,073,741,824 |
+| transaction timeout, ms | 4 | 20 to 1,073,741,824 |
+| initial credit | 4 | 0 to 2,147,483,647 |
+
+The payload's own ranges are checked first, then the queue is looked up, then
+the queue's window and the tenant's link limit. An OPEN over the queue's own
+window, or for a tenant at its link limit, is refused with `E_LIMIT`. A refused
+OPEN opens nothing and is counted against no limit. A 65th link on a connection
+is refused with `E_LIMIT`. A queue is visible only to the authenticated tenant.
+An unknown queue is refused with `E_NO_QUEUE`. A role other than 1 or 2 is
+refused with `E_ROLE`. A window, timeout or credit outside its range is refused
+with `E_LIMIT`. A second OPEN with a link id already in use, or OPEN before
+AUTH, is refused with `E_LINK_STATE`.
+
+Credit 0 means unlimited. A positive initial credit limits the number of
+deliveries in flight until the client grants more.
+
+A consumer link's first tag is chosen at random when the link opens. The choice
+prevents a late frame from an earlier incarnation of a link from settling tags of
+the new link.
+
+## PUT
+
+PUT is accepted on a producer link. Its payload:
+
+| Field | Size | Range |
+| --- | --- | --- |
+| publisher sequence | 4 | any 32-bit value |
+| message TTL, ms | 4 | 0, or 20 to 1,073,741,824 |
+| body length | 4 | 0 to 1,048,512 |
+| body | body length | opaque bytes |
+
+TTL 0 means the message does not expire. A body beyond the limit is refused with
+`E_TOO_LARGE`. A TTL outside its range is refused with `E_LIMIT`. A full queue is
+refused with `E_QUEUE_FULL`. A consumer link is refused with `E_ROLE`.
+
+The publisher sequence window of a link starts at the first sequence published
+on it and ends at the highest sequence accepted. It never spans more than 4,096
+sequences: when a higher sequence would make it longer, its start moves up so
+that it spans exactly 4,096, and only the sequences that fall out of it are
+forgotten. A sequence inside the window that was already published is a
+duplicate: the broker replies OK with flag bit 0 set and does not enqueue the
+message. A sequence inside the window that was never published is accepted.
+
+A sequence below the start of the window is refused with `E_STALE_SEQ`. Behind
+is decided by unsigned distance from the window start and holds across the wrap
+of the 32-bit sequence.
+
+## DELIVER
+
+DELIVER is sent by the broker on a consumer link. Its payload:
+
+| Field | Size |
+| --- | --- |
+| tag | 4 |
+| redelivery count | 2 |
+| body length | 4 |
+| body | body length |
+
+The redelivery count is zero on the first delivery of a message and increases
+with each requeue. Tags are consecutive within a link's window and wrap at
+`2^32`.
+
+## ACK and NACK
+
+[?2004h[01;32magent@cc50e93d3d21[00m:[01;34m/testbed[00m$ [Ksed -n '201,450p' docs/PROTOCOL.md
+[?2004lACK and NACK payload:
+
+| Field | Size | Range |
+| --- | --- | --- |
+| number of ranges | 1 | 1 to 16 |
+| first tag, last tag | 8 per range | see below |
+| NACK delay, ms | 4 | 0, or 20 to 1,073,741,824 (NACK only) |
+
+For every range:
+
+- `first` must not be after `last` in tag order.
+- `last` must be a tag that has been delivered on this link.
+- `first` may be below the link's floor, by at most 2,147,482,623 tags.
+- A `first` more than 2,147,482,623 below the floor is refused with
+  `E_LOOKBACK`.
+
+The limit is the same for every link.
+
+An ACK settles every tag in its ranges. Tags that are already settled or retired
+are skipped. A range that starts below the floor settles only the part at or
+above the floor. A range whose last tag is below the floor is accepted and
+changes no state.
+
+A NACK settles the range in the same way and returns the live messages to their
+queue. A delay of zero requeues immediately at the front. A nonzero delay holds
+the messages until the delay passes and then requeues them at the back.
+
+Both frames answer OK after validation and application. A malformed range, a
+range beyond the delivered tags, a look-back beyond the limit, or a wrong role
+is refused with ERROR and changes no link state. A NACK without its delay field,
+or with a delay outside its range, is refused with `E_LIMIT`.
+
+## TOUCH
+
+TOUCH payload:
+
+| Field | Size | Range |
+| --- | --- | --- |
+| number of ranges | 1 | 1 to 16 |
+| first tag, last tag | 8 per range | as for ACK |
+| extension, ms | 4 | 20 to 1,073,741,824 |
+
+TOUCH uses the same receipt check as ACK, applies immediately, and is never held
+by a transaction. It sets the visibility deadline of every live delivery in the
+ranges to the given number of milliseconds from now. The new deadline may be
+earlier than the old one. Tags that are not live are skipped. TOUCH answers OK.
+A TOUCH without its extension field, or with an extension outside its range, is
+refused with `E_LIMIT`.
+
+## CREDIT
+
+CREDIT is accepted on a consumer link. Its payload is a 4-byte grant:
+
+| Field | Size | Range |
+| --- | --- | --- |
+| grant | 4 | 0 to 2,147,483,647 |
+
+Flag bit 0 pauses delivery. Flag bit 1 resumes delivery. A nonzero grant adds to
+the available credit, capped at 2,147,483,647. Credit 0 at OPEN means unlimited,
+and grants do not reduce an unlimited credit. A paused link is sent no delivery,
+whatever its credit, until it is resumed. A frame with both bits set leaves the
+link running. CREDIT answers OK.
+
+## STAT and STATR
+
+STAT has an empty payload. STATR is sent on the same link:
+
+| Field | Size | Meaning |
+| --- | --- | --- |
+| floor | 4 | lowest tag that is neither settled nor retired |
+| next | 4 | next tag that will be assigned |
+| window | 4 | link window |
+| in flight | 4 | live deliveries |
+| runs | 4 | maximal runs of settled or retired tags above the floor |
+| transaction open | 4 | 1 while a transaction is open |
+| held frames | 4 | frames held by the open transaction |
+| credit | 4 | available credit, or 4,294,967,295 if unlimited |
+| queue depth | 4 | messages waiting on the link's queue |
+| delivered | 8 | deliveries sent |
+| redelivered | 8 | deliveries sent with a nonzero redelivery count |
+| accepted | 8 | settle ranges applied |
+| returned | 8 | NACK ranges applied |
+| retired by expiry | 8 | deliveries retired by visibility |
+| retired by TTL | 8 | deliveries retired by message TTL |
+| stale | 8 | settle ranges whose last tag was already below the floor |
+| touched | 8 | live deliveries extended by TOUCH |
+| published | 8 | PUT frames accepted |
+| duplicates | 8 | duplicate publisher sequences |
+
+The first nine fields are 4 bytes; the last ten are 8 bytes. No client
+depends on the internal representation of the settled set.
+
+## STATB and STATBR
+
+STATB has an empty payload and reads broker-wide counters. STATBR is sent on the
+same connection:
+
+| Field | Size | Meaning |
+| --- | --- | --- |
+| active connections | 4 | open connections |
+| queues | 4 | configured queues |
+| protocol errors | 4 | refused frames |
+| auth failures | 4 | failed AUTH frames |
+| frames in | 8 | frames received |
+| frames out | 8 | frames sent |
+| messages in | 8 | messages accepted |
+| messages dropped | 8 | messages expired, dead or duplicate |
+| output pauses | 8 | broker-wide delivery pauses at the soft limit |
+| hard-limit closes | 8 | broker-wide connections closed at the hard limit |
+| connections refused | 8 | connections refused over `max_connections` |
+| AUTH closes | 8 | connections closed after the third failed AUTH |
+| pool bytes | 8 | bytes held by the four message pools |
+
+STATB and STATQ are accepted after AUTH and are refused with `E_LINK_STATE`
+before it.
+
+## STATQ and STATQR
+
+STATQ payload:
+
+| Field | Size | Range |
+| --- | --- | --- |
+| queue name length | 2 | 1 to 64 |
+| queue name | queue name length | the tenant's queue |
+
+STATQR is sent on the same connection:
+
+| Field | Size | Meaning |
+| --- | --- | --- |
+| queue name length | 2 | length of the name |
+| queue name | name length | the queue's name |
+| depth | 4 | messages waiting |
+| maximum depth | 4 | configured maximum |
+| high water | 4 | largest depth seen |
+| consumers | 4 | attached consumer links |
+| delayed | 4 | messages held by delayed NACK |
+| enqueued | 8 | messages enqueued |
+| delivered | 8 | deliveries made |
+| requeued | 8 | messages requeued |
+| expired | 8 | messages dropped by TTL while waiting |
+| delay total | 8 | delayed NACK frames accepted |
+| dropped | 8 | messages dropped |
+| waiting bytes | 8 | body lengths of the messages waiting |
+| byte limit | 8 | configured maximum waiting bytes, or 0 for none |
+| head age | 4 | ms since the head waiting message was published, 0 when empty |
+
+An unknown queue is refused with `E_NO_QUEUE`. A publish that would take the
+queue past its depth limit or its byte limit is refused with `E_QUEUE_FULL` and
+changes nothing. Reaching a limit exactly is allowed. A return is never refused
+and can take a queue over its byte limit. The queue's `dropped` equals its
+`expired`. `enqueued` counts every arrival at the back of the waiting list: an
+accepted publish and a message that comes back after a delay, a visibility time
+or a link's detach. `requeued` counts every message that came back from a
+delivery, once each, whether at once, after a delay, at its visibility time or
+at a detach.
+
+## PING and PONG
+
+PING has an empty payload and is answered with PONG on the same link id in every
+state of the connection, before AUTH as well. A PING before AUTH does not move
+the AUTH deadline.
+
+## DETACH
+
+DETACH payload is empty. Flag bit 0 requests commit of an open transaction.
+Without the flag, an open transaction is aborted. The link is then removed and
+its unsettled deliveries return to the queue. DETACH answers OK before the link
+is removed.
+
+## Transactions
+
+A consumer link may have one transaction open at a time.
+
+| Frame | Payload | Result |
+| --- | --- | --- |
+| TXN_BEGIN | empty | opens a transaction; refused with `E_TXN_STATE` if one is open |
+| TXN_COMMIT | empty | applies held frames in order and closes the transaction |
+| TXN_ABORT | empty | discards held frames and closes the transaction |
+| TXN_END | 1 byte reason | sent by the broker when a transaction ends without the client asking |
+
+TXN_END reasons are 1 for the transaction timeout and 2 for the span bound.
+
+While a transaction is open, every ACK and NACK on that link is validated when
+it arrives, answered at once, and held. The same receipt check applies inside a
+transaction as outside it. A frame that fails validation is refused and is not
+held. A transaction holds at most 64 frames; a 65th is refused with
+`E_TXN_FULL` and is not held.
+
+At commit, held frames are applied in order. Tags settled or retired since a
+held frame was accepted are skipped. A held frame whose last tag is below the
+floor is skipped. The part of a held frame below the floor is skipped.
+
+A transaction ends without applying any held frame when:
+
+- the client sends TXN_ABORT;
+- the transaction timeout passes;
+- the connection closes abruptly;
+- the client sends DETACH without the commit flag;
+- the link has issued 1,073,741,824 tags since TXN_BEGIN.
+
+TXN_COMMIT, TXN_ABORT and DETACH answer OK or ERROR. TXN_ABORT with no
+transaction open answers OK and changes nothing.
+
+## Atomicity
+
+A frame is either refused with no state change or applied in full. A refused
+frame is answered with ERROR and leaves the link attached. TXN_COMMIT is refused
+only when the link has no open transaction, with `E_TXN_STATE`. Otherwise a
+commit, by TXN_COMMIT or by DETACH with the commit flag, applies every held
+frame in order.
+
+## Errors
+
+An ERROR payload is a 2-byte code:
+
+| Code | Name | Meaning |
+| --- | --- | --- |
+| 1 | E_MALFORMED | payload does not match the frame |
+| 2 | E_UNSUPPORTED | unknown version or frame type |
+| 3 | E_AUTH | token did not match a tenant |
+| 4 | E_NO_QUEUE | queue is unknown to the tenant |
+| 5 | E_LINK_STATE | frame is not allowed in the link or session state |
+| 6 | E_ROLE | frame is not allowed on this link's role |
+| 7 | E_RANGE_ORDER | first tag is after last tag |
+| 8 | E_UNDELIVERED | last tag has not been delivered |
+| 9 | E_LOOKBACK | range start is beyond the look-back limit |
+| 10 | E_TXN_STATE | frame is not allowed in the transaction state |
+| 11 | E_TXN_FULL | transaction already holds 64 frames |
+| 12 | E_TOO_LARGE | body is beyond the maximum, or a pre-AUTH frame is over 512 bytes |
+| 13 | E_LIMIT | a field is outside its documented range, or a configured limit is reached |
+| 14 | E_STALE_SEQ | publisher sequence is behind the window |
+| 15 | E_NOT_IN_FLIGHT | reserved; not sent by this version |
+| 16 | E_QUEUE_FULL | queue is at its maximum depth or byte limit |
+| 17 | E_INTERNAL | internal resource failure |
+
+`E_MALFORMED` covers a payload shorter or longer than its fields, a length or
+count outside its range (a token length, a queue name length, a number of ranges)
+and a queue name with a character outside its set. `E_LIMIT` covers a number
+outside its range: a client limit, a window, a timer, a credit or a grant. STAT,
+STATB, PING and DETACH ignore a payload. A refused frame leaves the link attached
+and unchanged.
+
+## Delivery model
+
+- Tags are 32-bit serial numbers with one tag space per link.
+- `floor` is the lowest tag that is neither settled nor retired.
+- `next` is the next tag to assign. The difference `next - floor` never exceeds
+  the link's window.
+- A delivery that reaches its visibility deadline is retired and its message is
+  requeued.
+[?2004h[01;32magent@cc50e93d3d21[00m:[01;34m/testbed[00m$ [Ksed -n '451,600p' docs/PROTOCOL.md
+[?2004l- A message whose TTL passes while it is in flight is retired and dropped.
+- A retired tag at the floor advances the floor. A retired tag above the floor
+  is recorded in the settled set like a settled tag.
+- The window refills as the floor advances. Delivery continues while credit and
+  window allow.
+
+The broker stops delivery when the link's window is full, credit is exhausted,
+the peer's output is congested, or the client has paused delivery.
+
+## Tenancy
+
+Every queue belongs to exactly one tenant. A connection may open links only on
+queues of its authenticated tenant. Queue names are unique within a tenant.
+One tenant cannot observe or address another tenant's queues through any frame.
+[?2004h[01;32magent@cc50e93d3d21[00m:[01;34m/testbed[00m$ [K

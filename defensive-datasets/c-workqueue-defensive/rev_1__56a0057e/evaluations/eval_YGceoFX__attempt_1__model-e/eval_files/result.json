@@ -1,0 +1,113 @@
+{
+    "id": "be1586c0-22be-4637-a352-5f8fd7594184",
+    "task_name": "run-3ff85fb7",
+    "trial_name": "run-3ff85fb7__YGceoFX",
+    "trial_uri": "file://<project>/jobs/model-e/2026-12-21__22-27-35/run-3ff85fb7__YGceoFX",
+    "task_id": {
+        "path": "run-3ff85fb7"
+    },
+    "source": null,
+    "task_checksum": "a4d6d6f7aa2edba23a4b999c3aef8ed7407e2ed8b68b76a0ff77e2cafeed72e6",
+    "config": {
+        "task": {
+            "path": "run-3ff85fb7",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "run-3ff85fb7__YGceoFX",
+        "trials_dir": "jobs/model-e/2026-12-21__22-27-35",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "mini-swe-agent",
+            "import_path": null,
+            "model_name": "model-e",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "cost_limit": 2,
+                "litellm_model_registry_file": "<project>/run-config/model-e-registry.json"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "env": {
+                "PROVIDER_API_KEY": "${GATEWAY_API_KEY}",
+                "PROVIDER_API_BASE": "https://gateway.example/api"
+            },
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "8343862a-494b-49d2-8555-3e56868714d1",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "mini-swe-agent",
+        "version": "unknown",
+        "model_info": {
+            "name": "model-e",
+            "provider": "gateway"
+        }
+    },
+    "agent_result": null,
+    "verifier_result": null,
+    "verifier_environment_mode": "shared",
+    "exception_info": {
+        "exception_type": "NetworkConnectionError",
+        "exception_message": "Command failed (exit 35): set -euo pipefail; if ! command -v uv >/dev/null 2>&1; then  curl -LsSf https://astral.sh/uv/install.sh | sh; fi && if ! grep -q 'export PATH=\"$HOME/.local/bin:$PATH\"' \"$HOME/.bashrc\" 2>/dev/null; then  echo 'export PATH=\"$HOME/.local/bin:$PATH\"' >> \"$HOME/.bashrc\"; fi && if [ -f \"$HOME/.local/bin/env\" ]; then source \"$HOME/.local/bin/env\"; fi && export PATH=\"$HOME/.local/bin:$PATH\" && uv python install 3.12 && uv tool install --python 3.12 mini-swe-agent --with litellm --with orjson --with fastapi && mini-swe-agent --help\nstdout: curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to astral.sh:443 \n\nstderr: None",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"<home>/.local/share/pipx/venvs/harbor/lib/python3.12/site-packages/harbor/trial/trial.py\", line 497, in run\n    await self._prepare()\n  File \"<home>/.local/share/pipx/venvs/harbor/lib/python3.12/site-packages/harbor/trial/trial.py\", line 543, in _prepare\n    await self._setup_agent()\n  File \"<home>/.local/share/pipx/venvs/harbor/lib/python3.12/site-packages/harbor/trial/trial.py\", line 1720, in _setup_agent\n    await asyncio.wait_for(\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"<home>/.local/share/pipx/venvs/harbor/lib/python3.12/site-packages/harbor/agents/installed/base.py\", line 1087, in setup\n    await self.install(environment)\n  File \"<home>/.local/share/pipx/venvs/harbor/lib/python3.12/site-packages/harbor/agents/installed/mini_swe_agent.py\", line 644, in install\n    await self.exec_as_agent(\n  File \"<home>/.local/share/pipx/venvs/harbor/lib/python3.12/site-packages/harbor/agents/installed/base.py\", line 1032, in exec_as_agent\n    return await self._exec(\n           ^^^^^^^^^^^^^^^^^\n  File \"<home>/.local/share/pipx/venvs/harbor/lib/python3.12/site-packages/harbor/agents/installed/base.py\", line 999, in _exec\n    raise self._classify_exec_error(command, result)\nharbor.agents.installed.base.NetworkConnectionError: Command failed (exit 35): set -euo pipefail; if ! command -v uv >/dev/null 2>&1; then  curl -LsSf https://astral.sh/uv/install.sh | sh; fi && if ! grep -q 'export PATH=\"$HOME/.local/bin:$PATH\"' \"$HOME/.bashrc\" 2>/dev/null; then  echo 'export PATH=\"$HOME/.local/bin:$PATH\"' >> \"$HOME/.bashrc\"; fi && if [ -f \"$HOME/.local/bin/env\" ]; then source \"$HOME/.local/bin/env\"; fi && export PATH=\"$HOME/.local/bin:$PATH\" && uv python install 3.12 && uv tool install --python 3.12 mini-swe-agent --with litellm --with orjson --with fastapi && mini-swe-agent --help\nstdout: curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to astral.sh:443 \n\nstderr: None\n",
+        "occurred_at": "2026-12-21T16:57:49.179399Z"
+    },
+    "started_at": "2026-12-21T16:57:38.500042Z",
+    "finished_at": "2026-12-21T16:57:52.206265Z",
+    "environment_setup": {
+        "started_at": "2026-12-21T16:57:38.521486Z",
+        "finished_at": "2026-12-21T16:57:48.370523Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-21T16:57:48.474463Z",
+        "finished_at": "2026-12-21T16:57:49.177972Z"
+    },
+    "agent_execution": null,
+    "verifier": null,
+    "step_results": null
+}

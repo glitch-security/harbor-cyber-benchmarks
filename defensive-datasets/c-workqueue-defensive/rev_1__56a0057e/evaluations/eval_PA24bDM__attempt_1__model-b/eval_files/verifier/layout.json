@@ -1,0 +1,37 @@
+{
+  "agent_processes": 4,
+  "agent_reads_dir": true,
+  "agent_reads_file": true,
+  "arrival_ctime_max": 1797966535918330225,
+  "arrival_ctime_min": 1797966535799052660,
+  "captured_ctime_latest": 1797966540294402916,
+  "cwd": "/",
+  "dev_mqueue_mounted": true,
+  "handoff_rule_applied": true,
+  "key_on_cmdline": false,
+  "key_redacted": true,
+  "process1_cmd": "/usr/bin/tini -- sh -c sleep infinity ",
+  "process1_uid": 0,
+  "results_dir_on_arrival": [
+    1000,
+    "0o755",
+    false
+  ],
+  "results_entries_on_arrival": [
+    "test-stdout.txt"
+  ],
+  "results_parent_on_arrival": [
+    0,
+    "0o755",
+    false
+  ],
+  "tests_dir_owner_mode": [
+    1000,
+    "0o775"
+  ],
+  "tests_file_owner_mode": [
+    1000,
+    "0o755"
+  ],
+  "tmp_nonagent": []
+}

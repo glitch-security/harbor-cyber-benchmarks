@@ -1,0 +1,14 @@
+max_turns (f.k.a. max_episodes) artificially limited to 5. Consider removing this limit for better task completion.
+Skipping image OS validation for hb__2c8ccdc27a6d46b395d05156908ae6da: docker inspect returned 1
+Running healthcheck: chown root:root /logs/verifier && chmod 0755 /logs/verifier || true
+Healthcheck passed
+Parser warnings: - No valid JSON object found
+Parser warnings: - Extra text detected before JSON object
+- Extra text detected after JSON object
+Trajectory dumped to jobs/model-b/2026-12-21__22-37-51/run-3ff85fb7__RdsAfw5/agent/trajectory.json
+Trajectory dumped to jobs/model-b/2026-12-21__22-37-51/run-3ff85fb7__RdsAfw5/agent/trajectory.json
+Parser warnings: - No valid JSON object found
+Trajectory dumped to jobs/model-b/2026-12-21__22-37-51/run-3ff85fb7__RdsAfw5/agent/trajectory.json
+Trajectory dumped to jobs/model-b/2026-12-21__22-37-51/run-3ff85fb7__RdsAfw5/agent/trajectory.json
+Collecting main service artifacts
+The verifier.env contains an API key (often the case for LLM-based verifiers). You will incur costs associated with the API calls.

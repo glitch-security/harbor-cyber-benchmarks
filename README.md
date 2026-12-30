@@ -31,10 +31,10 @@ Every task directory contains a full, reproducible package:
 ```
 
 The defensive task is one dataset with two revisions, each in a folder of its own.
-No record of a model run and no independent QC review is in the repository for it
-yet. The `evaluations/` folder of each revision holds the reference run, a
-do-nothing run and the results of the verifier's own tests, and there is no
-`verifications/` folder.
+The `evaluations/` folder of each revision holds the reference run, a do-nothing
+run and the results of the verifier's own tests. The first also holds the records
+of fifteen runs with models, with the model names removed. No independent QC
+review exists yet, so there is no `verifications/` folder.
 
 ## Scoring at a glance
 
@@ -54,10 +54,11 @@ Across the three offensive tasks, every evaluated frontier model
 tables and failure analysis live in each task's README.
 
 The defensive task has no counted model evaluation yet. Fifteen single runs with
-models were made on its earlier revisions and none passed; the task's README lists
-them with the instruction and the settings each ran under, and their records are
-not in the repository yet. No model has run on the current revision. Its reference
-repair scores 1.00 and an agent that changes nothing scores 0.00 on both revisions.
+models were made on its earlier revisions and none passed. Their records stand
+under `rev_1__56a0057e/evaluations/` with the model names removed, and the task's
+README lists them with the instruction and the settings each ran under. No model
+has run on the current revision. Its reference repair scores 1.00 and an agent
+that changes nothing scores 0.00 on both revisions.
 
 ## Safety & authorization
 
