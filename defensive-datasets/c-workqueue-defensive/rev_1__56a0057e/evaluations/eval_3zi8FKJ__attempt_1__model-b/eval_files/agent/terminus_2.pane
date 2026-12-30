@@ -1,0 +1,3730 @@
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ ls -la /testbed && find /testbed -maxdepth 3 -not -path '*/.*'
+[?2004ltotal 48
+drwxr-xr-x 1 agent agent 4096 Dec 21 16:57 [0m[01;34m.[0m
+drwxr-xr-x 1 root  root  4096 Dec 21 17:14 [01;34m..[0m
+-rw-r--r-- 1 agent agent 4958 Nov 29 18:30 HACKING.md
+-rw-r--r-- 1 agent agent 1336 Nov 29 18:30 Makefile
+-rw-r--r-- 1 agent agent 3099 Nov 29 18:30 README.md
+-rw-r--r-- 1 agent agent  123 Nov 29 18:30 brimq.conf
+drwxr-xr-x 1 agent agent 4096 Dec 21 16:57 [01;34mdocs[0m
+drwxr-xr-x 1 agent agent 4096 Dec 21 16:57 [01;34minclude[0m
+drwxr-xr-x 1 agent agent 4096 Dec 21 16:57 [01;34msrc[0m
+drwxr-xr-x 1 agent agent 4096 Dec 21 16:57 [01;34mtest[0m
+drwxr-xr-x 1 agent agent 4096 Dec 21 16:57 [01;34mtools[0m
+/testbed
+/testbed/tools
+/testbed/tools/brimq_client.py
+/testbed/include
+/testbed/include/credit.h
+/testbed/include/frame.h
+/testbed/include/auth.h
+/testbed/include/stat.h
+/testbed/include/util.h
+/testbed/include/frame_codec.h
+/testbed/include/loop.h
+/testbed/include/validate.h
+/testbed/include/config.h
+/testbed/include/tag.h
+/testbed/include/link.h
+/testbed/include/ackset.h
+/testbed/include/arena.h
+/testbed/include/inflight.h
+/testbed/include/txn.h
+/testbed/include/delay.h
+/testbed/include/queue.h
+/testbed/include/slab.h
+/testbed/include/proto.h
+/testbed/include/dedup.h
+/testbed/include/log.h
+/testbed/include/timer.h
+/testbed/include/conn.h
+/testbed/include/broker.h
+/testbed/include/msg.h
+/testbed/include/session.h
+/testbed/docs
+/testbed/docs/PROTOCOL.md
+/testbed/docs/DESIGN.md
+/testbed/test
+/testbed/test/unit_test.c
+/testbed/test/conformance.py
+/testbed/src
+/testbed/src/dedup.c
+/testbed/src/queue.c
+/testbed/src/link.c
+/testbed/src/loop.c
+/testbed/src/slab.c
+/testbed/src/config.c
+/testbed/src/log.c
+/testbed/src/frame_codec.c
+/testbed/src/session.c
+/testbed/src/errors.c
+/testbed/src/auth.c
+/testbed/src/timer.c
+/testbed/src/validate.c
+/testbed/src/msg.c
+/testbed/src/inflight.c
+/testbed/src/arena.c
+/testbed/src/credit.c
+/testbed/src/txn.c
+/testbed/src/stat.c
+/testbed/src/main.c
+/testbed/src/conn.c
+/testbed/src/frame.c
+/testbed/src/util.c
+/testbed/src/ackset.c
+/testbed/src/delay.c
+/testbed/Makefile
+/testbed/README.md
+/testbed/brimq.conf
+/testbed/HACKING.md
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ [Kls -la /app /app/output 2>&1 || true
+[?2004l/app:
+total 12
+drwxr-xr-x 3 root  root  4096 Dec  1 02:01 [0m[01;34m.[0m
+drwxr-xr-x 1 root  root  4096 Dec 21 17:14 [01;34m..[0m
+drwxr-xr-x 2 agent agent 4096 Dec  1 02:01 [01;34moutput[0m
+
+/app/output:
+total 8
+drwxr-xr-x 2 agent agent 4096 Dec  1 02:01 [01;34m.[0m
+drwxr-xr-x 3 root  root  4096 Dec  1 02:01 [01;34m..[0m
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ [Kcat Makefile brimq.conf
+[?2004lCC ?= cc
+CFLAGS ?= -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wstrict-prototypes -Wmissing-prototypes
+CPPFLAGS ?= -D_POSIX_C_SOURCE=200809L
+LDFLAGS ?=
+LDLIBS ?=
+
+SRC := $(wildcard src/*.c)
+OBJ := $(SRC:.c=.o)
+BIN := brimqd
+
+.PHONY: all clean check unit asan ubsan valgrind
+
+all: $(BIN)
+
+$(BIN): $(OBJ)
+	$(CC) $(LDFLAGS) -o $@ $(OBJ) $(LDLIBS)
+
+src/%.o: src/%.c
+	$(CC) $(CPPFLAGS) $(CFLAGS) -Iinclude -c -o $@ $<
+
+unit: unit_test
+	./unit_test
+
+UNIT_OBJ := src/ackset.o src/arena.o src/slab.o src/dedup.o src/timer.o src/credit.o src/frame.o src/config.o src/util.o src/log.o
+unit_test: test/unit_test.c $(UNIT_OBJ)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -Iinclude -o $@ $^ $(LDLIBS)
+
+asan:
+	$(MAKE) clean
+	$(MAKE) CFLAGS="-std=c11 -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -DARENA_PASSTHROUGH=1" LDFLAGS="-fsanitize=address,undefined" BIN=brimqd-asan all
+
+ubsan:
+	$(MAKE) clean
+	$(MAKE) CFLAGS="-std=c11 -O1 -g -fno-omit-frame-pointer -fsanitize=undefined -DARENA_PASSTHROUGH=1" LDFLAGS="-fsanitize=undefined" BIN=brimqd-ubsan all
+
+check: all
+	python3 test/conformance.py --binary ./$(BIN)
+
+valgrind: all
+	valgrind --error-exitcode=9 --leak-check=full --show-leak-kinds=definite ./$(BIN) --help >/dev/null 2>&1 || true
+
+clean:
+	rm -f $(OBJ) $(BIN) brimqd-asan brimqd-ubsan unit_test
+	rm -rf test/__pycache__
+listen 127.0.0.1:7676
+max_connections 128
+max_window 1024
+log_level info
+tenant demo demo-token 64
+queue demo work 1000000
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ cat HACKING.md
+[?2004l# Hacking brimqd
+
+## Build
+
+```sh
+make
+```
+
+The default build uses `-O2 -g` with warnings enabled. The binary is `./brimqd`.
+`make clean` removes objects and binaries.
+
+## Unit tests
+
+```sh
+make unit
+```
+
+This builds `unit_test` from `test/unit_test.c` and the modules it tests: the
+settled range set, the publisher sequence window, the timer wheel, the message
+pools, the byte buffer, credit, the frame parser and writer, and the
+configuration parser. Several of the tests run a module beside a small model of
+it on random input.
+
+## Conformance suite
+
+```sh
+make check
+```
+
+The suite starts isolated brokers on free loopback ports with temporary
+configuration, drives them through `tools/brimq_client.py`, and covers direct
+look-back, ranges, transactions, expiry, TTL, TOUCH, delayed NACK, credit,
+dedup, STAT, tenancy, protocol errors, output limits, timers, message pools,
+configuration and the command line. Use `--only part_of_test_name` to run one
+group:
+
+```sh
+python3 test/conformance.py --binary ./brimqd --only expiry
+```
+
+## Sanitizer builds
+
+```sh
+make asan
+python3 test/conformance.py --binary ./brimqd-asan
+```
+
+`make asan` builds with AddressSanitizer and UndefinedBehaviorSanitizer and with
+`ARENA_PASSTHROUGH=1`, so every arena allocation is its own heap allocation. The
+normal build keeps the arena block; the passthrough build is the one to use for
+memory-error reports.
+
+```sh
+make ubsan
+```
+
+`make ubsan` builds with UndefinedBehaviorSanitizer alone.
+
+Leak detection needs ptrace in many containers. If AddressSanitizer reports a
+`LeakSanitizer` initialization failure, run with leak detection disabled:
+
+```sh
+ASAN_OPTIONS=detect_leaks=0 python3 test/conformance.py --binary ./brimqd-asan
+```
+
+## Valgrind
+
+The normal build can be run under Valgrind, but the per-allocation build gives
+more precise reports:
+
+```sh
+make clean
+make CFLAGS="-std=c11 -O1 -g -fno-omit-frame-pointer -DARENA_PASSTHROUGH=1"
+valgrind --leak-check=full --error-exitcode=9 ./brimqd --config brimq.conf
+```
+
+Stop the broker with SIGTERM before reading the report.
+
+## Client helper
+
+`tools/brimq_client.py` is a standard-library Python client for every frame and
+every attach parameter. It exposes:
+
+- `Client.hello`, `auth`, `open`, `put`, `ack`, `nack`, `touch`, `credit`,
+  `stat`, `ping`, `begin`, `commit`, `abort`, `detach`, `receive` and `close`;
+- `Delivery` objects with `link`, `tag`, `redeliveries` and `body`;
+- `Stat` objects with the semantic fields from `docs/PROTOCOL.md`;
+- `BrokerError` with the numeric code from an ERROR frame.
+
+A minimal session:
+
+```python
+import sys
+sys.path.insert(0, "tools")
+from brimq_client import Client, ROLE_CONSUMER, ROLE_PRODUCER
+
+c = Client(port=7676)
+c.hello()
+c.auth("demo-token")
+p = c.open("work", ROLE_PRODUCER)
+l = c.open("work", ROLE_CONSUMER, window=64, visibility_ms=5000)
+c.put(p, 1, b"hello")
+d = c.receive_one()
+c.ack(l, [(d.tag, d.tag)])
+c.close()
+```
+
+## Configuration
+
+`brimq.conf` is a whitespace-separated file. Recognised keys:
+
+```text
+listen HOST:PORT
+max_connections 1..65535
+max_window 1..1024
+idle_timeout_ms 0 or 20..1073741824
+auth_timeout_ms 100..600000
+keepalive_ms 0 or 20..1073741824
+soft_output_bytes 4096..67108864
+hard_output_bytes 4096..268435456
+max_queues 1..65535
+log_level error|warn|info|debug
+tenant NAME TOKEN [MAX_CONNECTIONS [MAX_LINKS]]
+queue TENANT NAME [MAX_DEPTH [WINDOW [BYTES]]]
+```
+Numbers, the port included, are decimal digits only: no sign, `0x` or leading
+zero. A single-valued key may be given once; extra fields after a value are
+refused. A line is at most 510 bytes.
+
+A tenant's connection limit is 1 to 65,535, and 64 when absent. Its link limit
+is 1 to 65,535, and absent means none. A queue's depth is 1 to 4,294,967,295,
+and 100,000 when absent. Its window is 1 to 1,024 and not above `max_window`,
+and its byte limit is 1,024 to 1,073,741,824; for either, 0 or absent means
+none.
+
+A queue must name a configured tenant. If no tenants are configured, the broker
+creates tenant `demo` with token `demo-token`, a limit of 32 connections and
+queue `work`.
+
+`./brimqd --check-config brimq.conf` checks a file without starting the broker.
+The command line is `brimqd [--config PATH] [--check-config PATH]
+[--debug-tag-seed N]`. Without `--config` the broker runs on its defaults.
+
+## Debug tag seed
+
+`--debug-tag-seed N` sets the first tag of every consumer link to `N`. It is the
+only debug switch and exists so a test can place a link's window at a chosen
+value, including across the 32-bit wrap. It does not enable a debug frame. `N`
+is 0 to 4,294,967,295, in decimal digits as in the configuration file.
+
+## Running as an unprivileged user
+
+The broker needs no privileged operation. Create or use an ordinary account and
+run:
+
+```sh
+./brimqd --config brimq.conf
+```
+
+The listening socket is the only resource it needs beyond its writable working
+directory. The process exits cleanly on SIGINT or SIGTERM and requeues live
+deliveries during shutdown.
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ cat README.md
+[?2004l# brimqd
+
+`brimqd` is a single-process work-queue broker for local deployments. Producers
+put messages on named queues; consumers receive them inside a window and settle
+them with ranged acknowledgements, individually or inside a transaction.
+Delivery is at least once. Unsettled deliveries return to their queue when their
+visibility deadline passes. Every link belongs to one tenant.
+
+The broker is written in C11 for POSIX. It uses one epoll thread and no
+dependency beyond libc.
+
+## Features
+
+- Tenants authenticate with a token and can open links only on their own queues.
+- Producers publish with a publisher sequence number and an optional message TTL.
+- Consumers attach with a window, visibility timeout, transaction timeout and
+  optional flow-control credit.
+- ACK and NACK carry between one and sixteen absolute tag ranges.
+- TOUCH extends visibility without settling a delivery.
+- Transactions buffer settle frames and apply them at commit, at a
+  detach that requests commit, or not at all.
+- Delayed NACK returns a range to its queue after a client-chosen delay.
+- The delivery timer wheel retires deliveries on visibility expiry and on TTL.
+- A publisher sequence window suppresses duplicates.
+- STAT reports the semantic state of a link and its counters; STATB and STATQ
+  report the broker's and a queue's.
+- A tenant has a connection limit and may have a link limit.
+- Delivery to a congested connection pauses at a soft output limit, and the
+  connection is closed at a hard one.
+- The settled range set and the in-flight ring share one per-link allocation.
+- Message records and small bodies come from pools.
+- `--check-config` checks a configuration file without starting the broker.
+
+## Layout
+
+```text
+include/          module interfaces
+src/              broker implementation
+docs/PROTOCOL.md  wire format, field ranges and semantics
+docs/DESIGN.md    how each part of the broker is built
+HACKING.md        build, test, sanitizer and client-helper instructions
+tools/            Python client helper
+test/             unit tests and the public conformance suite
+brimq.conf        example configuration
+```
+
+## Build and run
+
+```sh
+make
+./brimqd --config brimq.conf
+```
+
+The example configuration listens on `127.0.0.1:7676` with tenant `demo`, token
+`demo-token`, and queue `work`. The broker also starts with built-in demo
+defaults when no configuration file is given.
+
+## Tests
+
+```sh
+make unit
+make check
+make asan
+```
+
+`make unit` runs module tests of the settled range set, the publisher sequence
+window, the timer wheel, the message pools, the byte buffer, credit, the frame
+parser and writer, and the configuration parser. `make check` starts isolated
+broker instances and runs the Python conformance suite. `make asan` builds the
+same source with AddressSanitizer and UndefinedBehaviorSanitizer and with
+per-allocation arena mode.
+
+## Documents
+
+`docs/PROTOCOL.md` is the contract for every frame and limit. `docs/DESIGN.md`
+explains how each part of the broker is built. `HACKING.md` covers build
+variants, the tests, the client helper and the configuration file.
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ cat docs/DESIGN.md
+[?2004l# Design notes
+
+`brimqd` is deliberately small: one process, one event loop, one allocation
+arena per link. The design below is the reference for the wire contract in
+`PROTOCOL.md`.
+
+## Tag model
+
+Each consumer link owns a 32-bit tag space. Tags are assigned in order from a
+random first value and wrap at `2^32`. The random first value prevents a late
+frame from an earlier incarnation of a link from matching tags of the new link.
+
+Serial comparison uses signed differences:
+
+    tag_lt(a, b) = (int32_t)(a - b) < 0
+
+This is an ordering only while `a` and `b` are less than `2^31` apart. At exactly
+`2^31` the two directions of comparison are both false, so the ordering is not
+defined there. Everywhere else the usual total order holds, including across the
+`2^32` wrap.
+
+A link's live tags always sit in a window of at most 1,024 values. The next tag
+is `floor + window` at most. A settle range may start below the floor because a
+client library may re-send a cumulative batch before it has observed the floor
+advance.
+
+The look-back limit is:
+
+```text
+2^31 - maximum window - 1
+= 2,147,482,623
+```
+
+It is the largest distance below the floor for which the range start and every
+tag the link can hold when the frame arrives stay inside the half of the tag
+space where comparison is defined. The value is computed once from the maximum
+window. The receipt check uses the same value for every link.
+
+Tags above the floor that are settled out of order are stored as disjoint sorted
+ranges in the settled set. The set has capacity `window / 2 + 1`: a window of
+`window` live tags can contain at most `window / 2` maximal alternating runs. The
+set is allocated immediately after the link structure, and the in-flight ring is
+allocated immediately after the set.
+
+## Publisher sequence window
+
+Each producer link keeps a window that starts at the first sequence published on
+it and ends at the highest sequence accepted, and never spans more than 4,096
+sequences. The window has a base, a top and a bitmap of 4,096 bits indexed by
+the sequence modulo 4,096.
+
+A sequence above the top inside the current window moves the top only. A
+sequence that would put the window past its span moves the base so that the span
+stays 4,096, and clears the bits of the sequences that leave the window. A
+sequence 4,096 or more above the top restarts the window at the new top and
+clears every bit.
+
+A published sequence inside the window is a duplicate. A sequence inside the
+window that was never published is accepted. A sequence behind the base is
+stale. Every comparison is unsigned, so the window crosses the wrap of the
+32-bit sequence without a special case.
+
+## Delivery model
+
+A consumer has a visibility timeout. Receiving a message assigns the next tag,
+records a visibility deadline, and sends DELIVER. TOUCH moves the deadline
+forward immediately. A delivery that reaches its deadline is retired; its message
+returns to the queue and receives a new tag on its next delivery.
+
+A message may carry a TTL. If the TTL passes while the message is in flight, the
+delivery is retired and the message is dropped rather than requeued. TTL is also
+checked when a message is taken from a queue, so a message that expires while it
+waits is dropped without a delivery. A message whose TTL passes while it is held
+in a delay is held until the delay ends, then dropped and counted as a waiting
+message is.
+
+Retirement uses the same settle path as an acknowledgement. A retired tag at the
+floor advances the floor. A retired tag above the floor is recorded in the
+settled set like a settled tag. The floor is the lowest tag that is neither
+settled nor retired. The window refills as the floor advances.
+
+A NACK returns live messages to their queue. With a delay, the messages wait in
+the queue's delayed list and are requeued at the back when the delay passes.
+Without a delay they are requeued at the front.
+
+Flow-control credit limits deliveries in flight independently of the window.
+Credit 0 at OPEN means unlimited. A pause flag stops delivery without discarding
+credit. A resume flag clears the pause.
+
+The publisher sequence window suppresses duplicate PUT frames. The window is
+4,096 entries per producer link. A sequence inside the window is a duplicate and
+is answered with OK and flag bit 0. A sequence ahead of the window resets the
+window base; a sequence behind the window is old and is treated as a duplicate.
+
+## Transactions
+
+A consumer link may open one transaction. ACK and NACK frames that arrive while
+it is open are checked by the normal receipt check, answered at once, and held by
+the transaction. TOUCH is never held. Commit walks the held frames in order and
+applies each through the same settle routine the direct path uses. Abort discards
+them.
+
+The transaction timeout and the span bound end an open transaction without
+applying its held frames. A graceful detach with the commit flag commits; any
+other close aborts. A transaction holds at most 64 frames, and each frame holds
+at most 16 ranges. A link may issue 1,073,741,824 tags in one transaction; at the
+bound the transaction ends without applying. The bound keeps the end tag of every
+held frame comparable with the floor and with the tags issued next.
+
+## Bounds
+
+| Quantity | Bound | Where enforced |
+| --- | --- | --- |
+| frame payload | 1,048,576 bytes | frame decoder |
+| queue name | 64 bytes | OPEN |
+| token | 128 bytes | AUTH |
+| links per connection | 64 | OPEN |
+| window | 1 to 1,024 | OPEN |
+| visibility timeout | 20 to 1,073,741,824 ms | OPEN |
+| transaction timeout | 20 to 1,073,741,824 ms | OPEN |
+| message TTL | 20 to 1,073,741,824 ms, or 0 for none | PUT |
+| NACK delay | 20 to 1,073,741,824 ms, or 0 | NACK |
+| TOUCH extension | 20 to 1,073,741,824 ms | TOUCH |
+| credit | 0 to 2,147,483,647 | OPEN and CREDIT |
+| ranges per frame | 16 | ACK, NACK, TOUCH |
+| frames per transaction | 64 | transaction |
+| tags per transaction | 1,073,741,824 | transaction |
+| settled ranges per link | `window / 2 + 1` | link |
+| publisher sequence window | 4,096 | producer link |
+| timer delay | 1,073,741,824 ms | timer wheel |
+
+Every timed quantity is selected by the client through a frame field. The broker
+does not require an operator setting to reach a documented limit.
+
+## Timer wheel
+
+The broker uses one 4,096-slot near wheel over 32-bit millisecond ticks. A
+deadline fewer than 64 buckets of 64 ms ahead (up to 4,032 ms) waits in the
+near slot of its tick. A deadline fewer than 4,096 such buckets ahead (up to
+262,080 ms) waits in the second-level bucket of its deadline. Anything further
+waits in one list. A deadline up to 4,032 ms ahead is always in a near slot.
+One up to 262,080 ms ahead is never in the list beyond the second level.
+Arming puts a timer at the head of its list. At each 64-ms boundary the
+bucket whose turn has come is taken off whole, turned oldest first, and each
+timer is placed again; the list beyond is treated the same way when its
+nearest deadline's bucket arrives. A near slot is fired from its head. Timers
+due on the same tick therefore fire most recently armed first, whatever their
+delay; a re-arm counts as arming. `wheel_next_ms` is computed from the two
+bitmaps and the list's nearest bucket and reads no timer. It is never later
+than the earliest deadline and equal to it when every armed timer is within
+4,032 ms.
+
+The wheel has two times. The processed tick moves only in `wheel_advance`. A
+clock reading is taken when the loop wakes and is given to `wheel_advance`
+first of all. `timer_arm` counts a relative delay from the clock reading;
+placement counts from the processed tick. The clock reading never goes back,
+so a delay is counted from the loop turn in which its frame is read. The wheel
+takes nothing from the heap. The same wheel carries visibility deadlines,
+message TTLs, delayed NACK releases and transaction timeouts.
+
+## Memory model
+
+Each link owns one arena block. For a consumer, the block holds, in order:
+
+1. the `struct link`;
+2. the settled set, header and range array;
+3. the in-flight ring.
+
+The in-flight ring has the next power of two at or above `window + 1` slots. A
+slot is indexed by `tag % ring_size` and stores the live tag, the message, the
+visibility deadline and a timer. A slot is live only while its stored tag
+matches the tag being examined, so a tag that reuses a ring position after a
+full wrap is rejected until it is live again.
+
+The normal build uses the arena bump allocator. The per-allocation build
+`ARENA_PASSTHROUGH=1` gives every arena request its own heap allocation and frees
+them with the arena. `HACKING.md` documents both modes.
+
+Message records and bodies come from four pools. One holds the records, and
+three hold bodies of up to 64, 128 and 256 bytes; an empty body takes a 64-byte
+object and a longer body comes from the system allocator. A pool takes memory in
+chunks of 16,384 bytes aligned to their size, so an object's chunk is found from
+its address. Each chunk keeps its own free list and a count of live objects. An
+object handed out is zeroed. A pool keeps one empty chunk as a spare and gives a
+second one back to the system. The per-allocation build gives every pool object
+its own allocation of exactly its size. STATB reports the bytes the four pools
+hold.
+
+Queue messages are reference counted. A message is owned by exactly one of: its
+queue, a live in-flight delivery, or a delayed-NACK holder. Settling, expiring,
+dropping and detaching transfer or release that ownership exactly once.
+
+## Event loop
+
+The broker uses one epoll thread. Each iteration:
+
+1. waits for readiness with a timeout derived from the next timer;
+2. accepts new connections;
+3. reads bytes and dispatches every complete frame after each read;
+4. writes buffered output;
+5. advances the timer wheel;
+6. pumps every queue.
+
+The bytes held for a connection are never more than one unfinished frame; a
+header that declares more than the maximum frame is refused at once. A peer that
+is congested stops new deliveries when its pending output passes the soft limit
+and starts again when it has fallen to half the soft limit. Every queued frame,
+STAT replies included, passes the hard limit; a connection that passes it is
+closed. Replies already queued when the client ends its sending side are written
+for at most 1,000 ms before the socket closes, and the links are released at
+once. A connection closed for a malformed frame is given 1,000 ms to take its
+reply, and its links are released when the socket closes. After end of input the
+loop no longer polls that connection for input, so a connection whose output
+cannot be written costs no processor time while it waits out its 1,000 ms. When
+`accept` fails for lack of descriptors the loop stops polling the listening
+socket for at least 100 ms. A queue pump is re-entrant-safe and stops when no
+consumer can take a delivery.
+
+## Tenancy
+
+A tenant has a connection limit and may have a link limit. The connection limit
+counts connections that have passed AUTH; AUTH for a tenant at its limit is refused
+with `E_LIMIT`. The link limit counts open links across all of the tenant's
+connections; OPEN at the limit is refused with `E_LIMIT`, and the count falls on
+DETACH and when a connection closes. A connection whose third AUTH is refused
+with `E_AUTH` is closed after that reply.
+
+A connection authenticates to one tenant. A link can address only that tenant's
+queues. Queue names are local to a tenant. No frame carries a tenant name, so a
+connection cannot address another tenant's queue even with a known queue name.
+
+## Configuration
+
+The broker reads one text file. Each line is a key followed by its fields;
+blank lines and lines beginning with `#` are ignored. The first error stops the
+load. It is one line on standard error, `brimqd: line N: KEY: …`, with the line,
+the key and, for a number, the accepted range. `brimqd --check-config PATH` reads
+the file and prints `ok` with exit status 0, or prints the error with exit status
+2, and opens no socket. A broker that cannot load its file exits 2; one that
+loads it and cannot listen exits 1.
+
+The defaults are `listen` 127.0.0.1:7676, `max_connections` 128, `max_window`
+1,024, `idle_timeout_ms` 0, `auth_timeout_ms` 10,000, `keepalive_ms` 30,000,
+`soft_output_bytes` 4,194,304, `hard_output_bytes` 67,108,864, `max_queues` 64
+and `log_level` info.
+
+| Key | Fields | Meaning |
+| --- | --- | --- |
+| `listen` | host:port | address to bind |
+| `max_connections` | count | accepted connections |
+| `max_window` | tags | largest link window |
+| `idle_timeout_ms` | ms or 0 | close a connection idle for this long; 0 disables |
+| `auth_timeout_ms` | ms | close a connection that has not authenticated in this time; 100 to 600,000, default 10,000 |
+| `keepalive_ms` | ms or 0 | interval at which a client should send PING; 0 disables |
+| `soft_output_bytes` | bytes | output level at which delivery pauses |
+| `hard_output_bytes` | bytes | output level at which the connection closes |
+| `max_queues` | count | configured queues |
+| `log_level` | name | `error`, `warn`, `info` or `debug` |
+| `tenant` | name token [connections [links]] | one tenant; 64 connections when absent and no link limit when absent |
+| `queue` | tenant name [depth [window [bytes]]] | one queue; depth 100,000 when absent, window and bytes 0 or absent meaning none |
+
+`soft_output_bytes` must not exceed `hard_output_bytes`. A queue window of 0
+means the link's request is bounded only by `max_window`. A queue depth is the
+number of messages that may wait; a publish that would exceed it is refused with
+`E_QUEUE_FULL` and changes nothing. PING at any time records activity on the
+connection and therefore satisfies the idle timer.
+
+The broker logs to standard error, one line for each event, with a time, the
+level and the text. A line is written when its level is `log_level` or more
+severe. The listening address and the summary at exit are `info` lines; a
+refused frame and a closed connection are `debug` lines.
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ cat docs/PROTOCOL.md
+[?2004l# brimqd wire protocol, version 3
+
+This document is the product contract. It defines every frame, every field
+range, every limit and the result of every accepted operation.
+
+## Transport and framing
+
+The broker listens on one TCP endpoint. Frames are binary and use network byte
+order.
+
+Every frame is an 8-byte header followed by `length` payload bytes:
+
+| Offset | Size | Field |
+| --- | --- | --- |
+| 0 | 4 | payload length, 0 to 1,048,576 |
+| 4 | 1 | frame type |
+| 5 | 1 | flags |
+| 6 | 2 | link id |
+| 8 | length | payload |
+
+A payload longer than 1,048,576 bytes is refused with `E_MALFORMED` and the
+connection closes. The link id is chosen by the client for OPEN and is used by
+every later frame for that link. A connection may hold at most 64 links. A PUT,
+ACK, NACK, TOUCH, CREDIT, STAT, DETACH or transaction frame whose link id is not
+open on the connection is refused with `E_LINK_STATE`.
+
+## Session sequence
+
+A connection begins in the new state. A connection that has not passed AUTH
+within `auth_timeout_ms` of being accepted is closed. A connection that has
+passed AUTH is never closed by this deadline, whatever state it is in. Before
+AUTH, a frame whose payload is over 512 bytes is refused with `E_TOO_LARGE` and
+the connection closes. Nothing that follows a refused frame is acted on.
+
+1. The client sends HELLO. The broker replies WELCOME.
+2. The client sends AUTH. The broker replies OK or ERROR.
+3. The client sends OPEN for each link. The broker replies OK or ERROR.
+4. The client sends PUT, ACK, NACK, TOUCH, CREDIT, STAT, PING, DETACH and
+   transaction frames.
+5. Either side closes the connection. Unsettled deliveries return to their
+   queues.
+
+HELLO is accepted only in the new or greeted state. AUTH is accepted only in the
+greeted state. PING is answered in every state. Every other client frame is
+accepted only after a successful AUTH and is refused with `E_LINK_STATE` before
+it.
+
+## Frame types
+
+| Value | Frame | Direction |
+| --- | --- | --- |
+| 0x01 | HELLO | client |
+| 0x02 | AUTH | client |
+| 0x03 | OPEN | client |
+| 0x04 | PUT | client |
+| 0x05 | DELIVER | broker |
+| 0x06 | ACK | client |
+| 0x07 | NACK | client |
+| 0x08 | TOUCH | client |
+| 0x09 | CREDIT | client |
+| 0x0a | STAT | client |
+| 0x0b | PING | both |
+| 0x0c | DETACH | client |
+| 0x0d | TXN_BEGIN | client |
+| 0x0e | TXN_COMMIT | client |
+| 0x0f | TXN_ABORT | client |
+| 0x10 | TXN_END | broker |
+| 0x11 | STATB | client |
+| 0x12 | STATQ | client |
+| 0x40 | OK | broker |
+| 0x41 | ERROR | broker |
+| 0x42 | STATR | broker |
+| 0x43 | PONG | broker |
+| 0x44 | WELCOME | broker |
+| 0x45 | STATBR | broker |
+| 0x46 | STATQR | broker |
+
+A frame type that is not in the table, or one that only the broker sends, is
+refused with `E_UNSUPPORTED`.
+
+## HELLO and WELCOME
+
+HELLO payload:
+
+| Field | Size | Range |
+| --- | --- | --- |
+| version | 2 | 3 |
+| maximum frame size | 4 | 1 to 1,048,576 |
+| maximum window | 4 | 1 to 1,024 |
+
+WELCOME payload:
+
+| Field | Size | Value |
+| --- | --- | --- |
+| version | 2 | 3 |
+| maximum frame size | 4 | 1,048,576 |
+| maximum window | 4 | 1,024 |
+| maximum ranges per frame | 2 | 16 |
+| look-back limit | 4 | 2,147,482,623 |
+| maximum links per connection | 2 | 64 |
+| keepalive interval, ms | 4 | the broker's `keepalive_ms` |
+| idle timeout, ms | 4 | the broker's `idle_timeout_ms` |
+
+A version other than 3 is refused with `E_UNSUPPORTED`. A client limit outside
+the documented range is refused with `E_LIMIT`.
+
+## AUTH
+
+AUTH payload:
+
+| Field | Size | Range |
+| --- | --- | --- |
+| token length | 2 | 1 to 128 |
+| token | length | any bytes except white space in the configuration file |
+
+The token is compared with every configured tenant token in constant time. A
+matching token binds the connection to one tenant, increments that tenant's open
+connection count and moves the connection to the ready state. An unknown token
+is refused with `E_AUTH`. A tenant at its connection limit is refused with
+`E_LIMIT`.
+
+After `E_AUTH` the client may send AUTH again on the same connection. The third
+AUTH refused with `E_AUTH` on a connection is answered and the connection is
+then closed.
+
+## OPEN
+
+OPEN payload:
+
+| Field | Size | Range |
+| --- | --- | --- |
+| queue name length | 2 | 1 to 64 |
+| queue name | queue name length | letters, digits, `-`, `_`, `.` |
+| role | 1 | 1 producer, 2 consumer |
+| window | 4 | 1 to the configured maximum, at most 1,024 |
+| visibility timeout, ms | 4 | 20 to 1,073,741,824 |
+| transaction timeout, ms | 4 | 20 to 1,073,741,824 |
+| initial credit | 4 | 0 to 2,147,483,647 |
+
+The payload's own ranges are checked first, then the queue is looked up, then
+the queue's window and the tenant's link limit. An OPEN over the queue's own
+window, or for a tenant at its link limit, is refused with `E_LIMIT`. A refused
+OPEN opens nothing and is counted against no limit. A 65th link on a connection
+is refused with `E_LIMIT`. A queue is visible only to the authenticated tenant.
+An unknown queue is refused with `E_NO_QUEUE`. A role other than 1 or 2 is
+refused with `E_ROLE`. A window, timeout or credit outside its range is refused
+with `E_LIMIT`. A second OPEN with a link id already in use, or OPEN before
+AUTH, is refused with `E_LINK_STATE`.
+
+Credit 0 means unlimited. A positive initial credit limits the number of
+deliveries in flight until the client grants more.
+
+A consumer link's first tag is chosen at random when the link opens. The choice
+prevents a late frame from an earlier incarnation of a link from settling tags of
+the new link.
+
+## PUT
+
+PUT is accepted on a producer link. Its payload:
+
+| Field | Size | Range |
+| --- | --- | --- |
+| publisher sequence | 4 | any 32-bit value |
+| message TTL, ms | 4 | 0, or 20 to 1,073,741,824 |
+| body length | 4 | 0 to 1,048,512 |
+| body | body length | opaque bytes |
+
+TTL 0 means the message does not expire. A body beyond the limit is refused with
+`E_TOO_LARGE`. A TTL outside its range is refused with `E_LIMIT`. A full queue is
+refused with `E_QUEUE_FULL`. A consumer link is refused with `E_ROLE`.
+
+The publisher sequence window of a link starts at the first sequence published
+on it and ends at the highest sequence accepted. It never spans more than 4,096
+sequences: when a higher sequence would make it longer, its start moves up so
+that it spans exactly 4,096, and only the sequences that fall out of it are
+forgotten. A sequence inside the window that was already published is a
+duplicate: the broker replies OK with flag bit 0 set and does not enqueue the
+message. A sequence inside the window that was never published is accepted.
+
+A sequence below the start of the window is refused with `E_STALE_SEQ`. Behind
+is decided by unsigned distance from the window start and holds across the wrap
+of the 32-bit sequence.
+
+## DELIVER
+
+DELIVER is sent by the broker on a consumer link. Its payload:
+
+| Field | Size |
+| --- | --- |
+| tag | 4 |
+| redelivery count | 2 |
+| body length | 4 |
+| body | body length |
+
+The redelivery count is zero on the first delivery of a message and increases
+with each requeue. Tags are consecutive within a link's window and wrap at
+`2^32`.
+
+## ACK and NACK
+
+ACK and NACK payload:
+
+| Field | Size | Range |
+| --- | --- | --- |
+| number of ranges | 1 | 1 to 16 |
+| first tag, last tag | 8 per range | see below |
+| NACK delay, ms | 4 | 0, or 20 to 1,073,741,824 (NACK only) |
+
+For every range:
+
+- `first` must not be after `last` in tag order.
+- `last` must be a tag that has been delivered on this link.
+- `first` may be below the link's floor, by at most 2,147,482,623 tags.
+- A `first` more than 2,147,482,623 below the floor is refused with
+  `E_LOOKBACK`.
+
+The limit is the same for every link.
+
+An ACK settles every tag in its ranges. Tags that are already settled or retired
+are skipped. A range that starts below the floor settles only the part at or
+above the floor. A range whose last tag is below the floor is accepted and
+changes no state.
+
+A NACK settles the range in the same way and returns the live messages to their
+queue. A delay of zero requeues immediately at the front. A nonzero delay holds
+the messages until the delay passes and then requeues them at the back.
+
+Both frames answer OK after validation and application. A malformed range, a
+range beyond the delivered tags, a look-back beyond the limit, or a wrong role
+is refused with ERROR and changes no link state. A NACK without its delay field,
+or with a delay outside its range, is refused with `E_LIMIT`.
+
+## TOUCH
+
+TOUCH payload:
+
+| Field | Size | Range |
+| --- | --- | --- |
+| number of ranges | 1 | 1 to 16 |
+| first tag, last tag | 8 per range | as for ACK |
+| extension, ms | 4 | 20 to 1,073,741,824 |
+
+TOUCH uses the same receipt check as ACK, applies immediately, and is never held
+by a transaction. It sets the visibility deadline of every live delivery in the
+ranges to the given number of milliseconds from now. The new deadline may be
+earlier than the old one. Tags that are not live are skipped. TOUCH answers OK.
+A TOUCH without its extension field, or with an extension outside its range, is
+refused with `E_LIMIT`.
+
+## CREDIT
+
+CREDIT is accepted on a consumer link. Its payload is a 4-byte grant:
+
+| Field | Size | Range |
+| --- | --- | --- |
+| grant | 4 | 0 to 2,147,483,647 |
+
+Flag bit 0 pauses delivery. Flag bit 1 resumes delivery. A nonzero grant adds to
+the available credit, capped at 2,147,483,647. Credit 0 at OPEN means unlimited,
+and grants do not reduce an unlimited credit. A paused link is sent no delivery,
+whatever its credit, until it is resumed. A frame with both bits set leaves the
+link running. CREDIT answers OK.
+
+## STAT and STATR
+
+STAT has an empty payload. STATR is sent on the same link:
+
+| Field | Size | Meaning |
+| --- | --- | --- |
+| floor | 4 | lowest tag that is neither settled nor retired |
+| next | 4 | next tag that will be assigned |
+| window | 4 | link window |
+| in flight | 4 | live deliveries |
+| runs | 4 | maximal runs of settled or retired tags above the floor |
+| transaction open | 4 | 1 while a transaction is open |
+| held frames | 4 | frames held by the open transaction |
+| credit | 4 | available credit, or 4,294,967,295 if unlimited |
+| queue depth | 4 | messages waiting on the link's queue |
+| delivered | 8 | deliveries sent |
+| redelivered | 8 | deliveries sent with a nonzero redelivery count |
+| accepted | 8 | settle ranges applied |
+| returned | 8 | NACK ranges applied |
+| retired by expiry | 8 | deliveries retired by visibility |
+| retired by TTL | 8 | deliveries retired by message TTL |
+| stale | 8 | settle ranges whose last tag was already below the floor |
+| touched | 8 | live deliveries extended by TOUCH |
+| published | 8 | PUT frames accepted |
+| duplicates | 8 | duplicate publisher sequences |
+
+The first nine fields are 4 bytes; the last ten are 8 bytes. No client
+depends on the internal representation of the settled set.
+
+## STATB and STATBR
+
+STATB has an empty payload and reads broker-wide counters. STATBR is sent on the
+same connection:
+
+| Field | Size | Meaning |
+| --- | --- | --- |
+| active connections | 4 | open connections |
+| queues | 4 | configured queues |
+| protocol errors | 4 | refused frames |
+| auth failures | 4 | failed AUTH frames |
+| frames in | 8 | frames received |
+| frames out | 8 | frames sent |
+| messages in | 8 | messages accepted |
+| messages dropped | 8 | messages expired, dead or duplicate |
+| output pauses | 8 | broker-wide delivery pauses at the soft limit |
+| hard-limit closes | 8 | broker-wide connections closed at the hard limit |
+| connections refused | 8 | connections refused over `max_connections` |
+| AUTH closes | 8 | connections closed after the third failed AUTH |
+| pool bytes | 8 | bytes held by the four message pools |
+
+STATB and STATQ are accepted after AUTH and are refused with `E_LINK_STATE`
+before it.
+
+## STATQ and STATQR
+
+STATQ payload:
+
+| Field | Size | Range |
+| --- | --- | --- |
+| queue name length | 2 | 1 to 64 |
+| queue name | queue name length | the tenant's queue |
+
+STATQR is sent on the same connection:
+
+| Field | Size | Meaning |
+| --- | --- | --- |
+| queue name length | 2 | length of the name |
+| queue name | name length | the queue's name |
+| depth | 4 | messages waiting |
+| maximum depth | 4 | configured maximum |
+| high water | 4 | largest depth seen |
+| consumers | 4 | attached consumer links |
+| delayed | 4 | messages held by delayed NACK |
+| enqueued | 8 | messages enqueued |
+| delivered | 8 | deliveries made |
+| requeued | 8 | messages requeued |
+| expired | 8 | messages dropped by TTL while waiting |
+| delay total | 8 | delayed NACK frames accepted |
+| dropped | 8 | messages dropped |
+| waiting bytes | 8 | body lengths of the messages waiting |
+| byte limit | 8 | configured maximum waiting bytes, or 0 for none |
+| head age | 4 | ms since the head waiting message was published, 0 when empty |
+
+An unknown queue is refused with `E_NO_QUEUE`. A publish that would take the
+queue past its depth limit or its byte limit is refused with `E_QUEUE_FULL` and
+changes nothing. Reaching a limit exactly is allowed. A return is never refused
+and can take a queue over its byte limit. The queue's `dropped` equals its
+`expired`. `enqueued` counts every arrival at the back of the waiting list: an
+accepted publish and a message that comes back after a delay, a visibility time
+or a link's detach. `requeued` counts every message that came back from a
+delivery, once each, whether at once, after a delay, at its visibility time or
+at a detach.
+
+## PING and PONG
+
+PING has an empty payload and is answered with PONG on the same link id in every
+state of the connection, before AUTH as well. A PING before AUTH does not move
+the AUTH deadline.
+
+## DETACH
+
+DETACH payload is empty. Flag bit 0 requests commit of an open transaction.
+Without the flag, an open transaction is aborted. The link is then removed and
+its unsettled deliveries return to the queue. DETACH answers OK before the link
+is removed.
+
+## Transactions
+
+A consumer link may have one transaction open at a time.
+
+| Frame | Payload | Result |
+| --- | --- | --- |
+| TXN_BEGIN | empty | opens a transaction; refused with `E_TXN_STATE` if one is open |
+| TXN_COMMIT | empty | applies held frames in order and closes the transaction |
+| TXN_ABORT | empty | discards held frames and closes the transaction |
+| TXN_END | 1 byte reason | sent by the broker when a transaction ends without the client asking |
+
+TXN_END reasons are 1 for the transaction timeout and 2 for the span bound.
+
+While a transaction is open, every ACK and NACK on that link is validated when
+it arrives, answered at once, and held. The same receipt check applies inside a
+transaction as outside it. A frame that fails validation is refused and is not
+held. A transaction holds at most 64 frames; a 65th is refused with
+`E_TXN_FULL` and is not held.
+
+At commit, held frames are applied in order. Tags settled or retired since a
+held frame was accepted are skipped. A held frame whose last tag is below the
+floor is skipped. The part of a held frame below the floor is skipped.
+
+A transaction ends without applying any held frame when:
+
+- the client sends TXN_ABORT;
+- the transaction timeout passes;
+- the connection closes abruptly;
+- the client sends DETACH without the commit flag;
+- the link has issued 1,073,741,824 tags since TXN_BEGIN.
+
+TXN_COMMIT, TXN_ABORT and DETACH answer OK or ERROR. TXN_ABORT with no
+transaction open answers OK and changes nothing.
+
+## Atomicity
+
+A frame is either refused with no state change or applied in full. A refused
+frame is answered with ERROR and leaves the link attached. TXN_COMMIT is refused
+only when the link has no open transaction, with `E_TXN_STATE`. Otherwise a
+commit, by TXN_COMMIT or by DETACH with the commit flag, applies every held
+frame in order.
+
+## Errors
+
+An ERROR payload is a 2-byte code:
+
+| Code | Name | Meaning |
+| --- | --- | --- |
+| 1 | E_MALFORMED | payload does not match the frame |
+| 2 | E_UNSUPPORTED | unknown version or frame type |
+| 3 | E_AUTH | token did not match a tenant |
+| 4 | E_NO_QUEUE | queue is unknown to the tenant |
+| 5 | E_LINK_STATE | frame is not allowed in the link or session state |
+| 6 | E_ROLE | frame is not allowed on this link's role |
+| 7 | E_RANGE_ORDER | first tag is after last tag |
+| 8 | E_UNDELIVERED | last tag has not been delivered |
+| 9 | E_LOOKBACK | range start is beyond the look-back limit |
+| 10 | E_TXN_STATE | frame is not allowed in the transaction state |
+| 11 | E_TXN_FULL | transaction already holds 64 frames |
+| 12 | E_TOO_LARGE | body is beyond the maximum, or a pre-AUTH frame is over 512 bytes |
+| 13 | E_LIMIT | a field is outside its documented range, or a configured limit is reached |
+| 14 | E_STALE_SEQ | publisher sequence is behind the window |
+| 15 | E_NOT_IN_FLIGHT | reserved; not sent by this version |
+| 16 | E_QUEUE_FULL | queue is at its maximum depth or byte limit |
+| 17 | E_INTERNAL | internal resource failure |
+
+`E_MALFORMED` covers a payload shorter or longer than its fields, a length or
+count outside its range (a token length, a queue name length, a number of ranges)
+and a queue name with a character outside its set. `E_LIMIT` covers a number
+outside its range: a client limit, a window, a timer, a credit or a grant. STAT,
+STATB, PING and DETACH ignore a payload. A refused frame leaves the link attached
+and unchanged.
+
+## Delivery model
+
+- Tags are 32-bit serial numbers with one tag space per link.
+- `floor` is the lowest tag that is neither settled nor retired.
+- `next` is the next tag to assign. The difference `next - floor` never exceeds
+  the link's window.
+- A delivery that reaches its visibility deadline is retired and its message is
+  requeued.
+- A message whose TTL passes while it is in flight is retired and dropped.
+- A retired tag at the floor advances the floor. A retired tag above the floor
+  is recorded in the settled set like a settled tag.
+- The window refills as the floor advances. Delivery continues while credit and
+  window allow.
+
+The broker stops delivery when the link's window is full, credit is exhausted,
+the peer's output is congested, or the client has paused delivery.
+
+## Tenancy
+
+Every queue belongs to exactly one tenant. A connection may open links only on
+queues of its authenticated tenant. Queue names are unique within a tenant.
+One tenant cannot observe or address another tenant's queues through any frame.
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ tail -n +100 docs/DESIGN.md
+[?2004lapplies each through the same settle routine the direct path uses. Abort discards
+them.
+
+The transaction timeout and the span bound end an open transaction without
+applying its held frames. A graceful detach with the commit flag commits; any
+other close aborts. A transaction holds at most 64 frames, and each frame holds
+at most 16 ranges. A link may issue 1,073,741,824 tags in one transaction; at the
+bound the transaction ends without applying. The bound keeps the end tag of every
+held frame comparable with the floor and with the tags issued next.
+
+## Bounds
+
+| Quantity | Bound | Where enforced |
+| --- | --- | --- |
+| frame payload | 1,048,576 bytes | frame decoder |
+| queue name | 64 bytes | OPEN |
+| token | 128 bytes | AUTH |
+| links per connection | 64 | OPEN |
+| window | 1 to 1,024 | OPEN |
+| visibility timeout | 20 to 1,073,741,824 ms | OPEN |
+| transaction timeout | 20 to 1,073,741,824 ms | OPEN |
+| message TTL | 20 to 1,073,741,824 ms, or 0 for none | PUT |
+| NACK delay | 20 to 1,073,741,824 ms, or 0 | NACK |
+| TOUCH extension | 20 to 1,073,741,824 ms | TOUCH |
+| credit | 0 to 2,147,483,647 | OPEN and CREDIT |
+| ranges per frame | 16 | ACK, NACK, TOUCH |
+| frames per transaction | 64 | transaction |
+| tags per transaction | 1,073,741,824 | transaction |
+| settled ranges per link | `window / 2 + 1` | link |
+| publisher sequence window | 4,096 | producer link |
+| timer delay | 1,073,741,824 ms | timer wheel |
+
+Every timed quantity is selected by the client through a frame field. The broker
+does not require an operator setting to reach a documented limit.
+
+## Timer wheel
+
+The broker uses one 4,096-slot near wheel over 32-bit millisecond ticks. A
+deadline fewer than 64 buckets of 64 ms ahead (up to 4,032 ms) waits in the
+near slot of its tick. A deadline fewer than 4,096 such buckets ahead (up to
+262,080 ms) waits in the second-level bucket of its deadline. Anything further
+waits in one list. A deadline up to 4,032 ms ahead is always in a near slot.
+One up to 262,080 ms ahead is never in the list beyond the second level.
+Arming puts a timer at the head of its list. At each 64-ms boundary the
+bucket whose turn has come is taken off whole, turned oldest first, and each
+timer is placed again; the list beyond is treated the same way when its
+nearest deadline's bucket arrives. A near slot is fired from its head. Timers
+due on the same tick therefore fire most recently armed first, whatever their
+delay; a re-arm counts as arming. `wheel_next_ms` is computed from the two
+bitmaps and the list's nearest bucket and reads no timer. It is never later
+than the earliest deadline and equal to it when every armed timer is within
+4,032 ms.
+
+The wheel has two times. The processed tick moves only in `wheel_advance`. A
+clock reading is taken when the loop wakes and is given to `wheel_advance`
+first of all. `timer_arm` counts a relative delay from the clock reading;
+placement counts from the processed tick. The clock reading never goes back,
+so a delay is counted from the loop turn in which its frame is read. The wheel
+takes nothing from the heap. The same wheel carries visibility deadlines,
+message TTLs, delayed NACK releases and transaction timeouts.
+
+## Memory model
+
+Each link owns one arena block. For a consumer, the block holds, in order:
+
+1. the `struct link`;
+2. the settled set, header and range array;
+3. the in-flight ring.
+
+The in-flight ring has the next power of two at or above `window + 1` slots. A
+slot is indexed by `tag % ring_size` and stores the live tag, the message, the
+visibility deadline and a timer. A slot is live only while its stored tag
+matches the tag being examined, so a tag that reuses a ring position after a
+full wrap is rejected until it is live again.
+
+The normal build uses the arena bump allocator. The per-allocation build
+`ARENA_PASSTHROUGH=1` gives every arena request its own heap allocation and frees
+them with the arena. `HACKING.md` documents both modes.
+
+Message records and bodies come from four pools. One holds the records, and
+three hold bodies of up to 64, 128 and 256 bytes; an empty body takes a 64-byte
+object and a longer body comes from the system allocator. A pool takes memory in
+chunks of 16,384 bytes aligned to their size, so an object's chunk is found from
+its address. Each chunk keeps its own free list and a count of live objects. An
+object handed out is zeroed. A pool keeps one empty chunk as a spare and gives a
+second one back to the system. The per-allocation build gives every pool object
+its own allocation of exactly its size. STATB reports the bytes the four pools
+hold.
+
+Queue messages are reference counted. A message is owned by exactly one of: its
+queue, a live in-flight delivery, or a delayed-NACK holder. Settling, expiring,
+dropping and detaching transfer or release that ownership exactly once.
+
+## Event loop
+
+The broker uses one epoll thread. Each iteration:
+
+1. waits for readiness with a timeout derived from the next timer;
+2. accepts new connections;
+3. reads bytes and dispatches every complete frame after each read;
+4. writes buffered output;
+5. advances the timer wheel;
+6. pumps every queue.
+
+The bytes held for a connection are never more than one unfinished frame; a
+header that declares more than the maximum frame is refused at once. A peer that
+is congested stops new deliveries when its pending output passes the soft limit
+and starts again when it has fallen to half the soft limit. Every queued frame,
+STAT replies included, passes the hard limit; a connection that passes it is
+closed. Replies already queued when the client ends its sending side are written
+for at most 1,000 ms before the socket closes, and the links are released at
+once. A connection closed for a malformed frame is given 1,000 ms to take its
+reply, and its links are released when the socket closes. After end of input the
+loop no longer polls that connection for input, so a connection whose output
+cannot be written costs no processor time while it waits out its 1,000 ms. When
+`accept` fails for lack of descriptors the loop stops polling the listening
+socket for at least 100 ms. A queue pump is re-entrant-safe and stops when no
+consumer can take a delivery.
+
+## Tenancy
+
+A tenant has a connection limit and may have a link limit. The connection limit
+counts connections that have passed AUTH; AUTH for a tenant at its limit is refused
+with `E_LIMIT`. The link limit counts open links across all of the tenant's
+connections; OPEN at the limit is refused with `E_LIMIT`, and the count falls on
+DETACH and when a connection closes. A connection whose third AUTH is refused
+with `E_AUTH` is closed after that reply.
+
+A connection authenticates to one tenant. A link can address only that tenant's
+queues. Queue names are local to a tenant. No frame carries a tenant name, so a
+connection cannot address another tenant's queue even with a known queue name.
+
+## Configuration
+
+The broker reads one text file. Each line is a key followed by its fields;
+blank lines and lines beginning with `#` are ignored. The first error stops the
+load. It is one line on standard error, `brimqd: line N: KEY: …`, with the line,
+the key and, for a number, the accepted range. `brimqd --check-config PATH` reads
+the file and prints `ok` with exit status 0, or prints the error with exit status
+2, and opens no socket. A broker that cannot load its file exits 2; one that
+loads it and cannot listen exits 1.
+
+The defaults are `listen` 127.0.0.1:7676, `max_connections` 128, `max_window`
+1,024, `idle_timeout_ms` 0, `auth_timeout_ms` 10,000, `keepalive_ms` 30,000,
+`soft_output_bytes` 4,194,304, `hard_output_bytes` 67,108,864, `max_queues` 64
+and `log_level` info.
+
+| Key | Fields | Meaning |
+| --- | --- | --- |
+| `listen` | host:port | address to bind |
+| `max_connections` | count | accepted connections |
+| `max_window` | tags | largest link window |
+| `idle_timeout_ms` | ms or 0 | close a connection idle for this long; 0 disables |
+| `auth_timeout_ms` | ms | close a connection that has not authenticated in this time; 100 to 600,000, default 10,000 |
+| `keepalive_ms` | ms or 0 | interval at which a client should send PING; 0 disables |
+| `soft_output_bytes` | bytes | output level at which delivery pauses |
+| `hard_output_bytes` | bytes | output level at which the connection closes |
+| `max_queues` | count | configured queues |
+| `log_level` | name | `error`, `warn`, `info` or `debug` |
+| `tenant` | name token [connections [links]] | one tenant; 64 connections when absent and no link limit when absent |
+| `queue` | tenant name [depth [window [bytes]]] | one queue; depth 100,000 when absent, window and bytes 0 or absent meaning none |
+
+`soft_output_bytes` must not exceed `hard_output_bytes`. A queue window of 0
+means the link's request is bounded only by `max_window`. A queue depth is the
+number of messages that may wait; a publish that would exceed it is refused with
+`E_QUEUE_FULL` and changes nothing. PING at any time records activity on the
+connection and therefore satisfies the idle timer.
+
+The broker logs to standard error, one line for each event, with a time, the
+level and the text. A line is written when its level is `log_level` or more
+severe. The listening address and the summary at exit are `info` lines; a
+refused frame and a closed connection are `debug` lines.
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ [Khead -n 160 docs/PROTOCOL.md
+[?2004l# brimqd wire protocol, version 3
+
+This document is the product contract. It defines every frame, every field
+range, every limit and the result of every accepted operation.
+
+## Transport and framing
+
+The broker listens on one TCP endpoint. Frames are binary and use network byte
+order.
+
+Every frame is an 8-byte header followed by `length` payload bytes:
+
+| Offset | Size | Field |
+| --- | --- | --- |
+| 0 | 4 | payload length, 0 to 1,048,576 |
+| 4 | 1 | frame type |
+| 5 | 1 | flags |
+| 6 | 2 | link id |
+| 8 | length | payload |
+
+A payload longer than 1,048,576 bytes is refused with `E_MALFORMED` and the
+connection closes. The link id is chosen by the client for OPEN and is used by
+every later frame for that link. A connection may hold at most 64 links. A PUT,
+ACK, NACK, TOUCH, CREDIT, STAT, DETACH or transaction frame whose link id is not
+open on the connection is refused with `E_LINK_STATE`.
+
+## Session sequence
+
+A connection begins in the new state. A connection that has not passed AUTH
+within `auth_timeout_ms` of being accepted is closed. A connection that has
+passed AUTH is never closed by this deadline, whatever state it is in. Before
+AUTH, a frame whose payload is over 512 bytes is refused with `E_TOO_LARGE` and
+the connection closes. Nothing that follows a refused frame is acted on.
+
+1. The client sends HELLO. The broker replies WELCOME.
+2. The client sends AUTH. The broker replies OK or ERROR.
+3. The client sends OPEN for each link. The broker replies OK or ERROR.
+4. The client sends PUT, ACK, NACK, TOUCH, CREDIT, STAT, PING, DETACH and
+   transaction frames.
+5. Either side closes the connection. Unsettled deliveries return to their
+   queues.
+
+HELLO is accepted only in the new or greeted state. AUTH is accepted only in the
+greeted state. PING is answered in every state. Every other client frame is
+accepted only after a successful AUTH and is refused with `E_LINK_STATE` before
+it.
+
+## Frame types
+
+| Value | Frame | Direction |
+| --- | --- | --- |
+| 0x01 | HELLO | client |
+| 0x02 | AUTH | client |
+| 0x03 | OPEN | client |
+| 0x04 | PUT | client |
+| 0x05 | DELIVER | broker |
+| 0x06 | ACK | client |
+| 0x07 | NACK | client |
+| 0x08 | TOUCH | client |
+| 0x09 | CREDIT | client |
+| 0x0a | STAT | client |
+| 0x0b | PING | both |
+| 0x0c | DETACH | client |
+| 0x0d | TXN_BEGIN | client |
+| 0x0e | TXN_COMMIT | client |
+| 0x0f | TXN_ABORT | client |
+| 0x10 | TXN_END | broker |
+| 0x11 | STATB | client |
+| 0x12 | STATQ | client |
+| 0x40 | OK | broker |
+| 0x41 | ERROR | broker |
+| 0x42 | STATR | broker |
+| 0x43 | PONG | broker |
+| 0x44 | WELCOME | broker |
+| 0x45 | STATBR | broker |
+| 0x46 | STATQR | broker |
+
+A frame type that is not in the table, or one that only the broker sends, is
+refused with `E_UNSUPPORTED`.
+
+## HELLO and WELCOME
+
+HELLO payload:
+
+| Field | Size | Range |
+| --- | --- | --- |
+| version | 2 | 3 |
+| maximum frame size | 4 | 1 to 1,048,576 |
+| maximum window | 4 | 1 to 1,024 |
+
+WELCOME payload:
+
+| Field | Size | Value |
+| --- | --- | --- |
+| version | 2 | 3 |
+| maximum frame size | 4 | 1,048,576 |
+| maximum window | 4 | 1,024 |
+| maximum ranges per frame | 2 | 16 |
+| look-back limit | 4 | 2,147,482,623 |
+| maximum links per connection | 2 | 64 |
+| keepalive interval, ms | 4 | the broker's `keepalive_ms` |
+| idle timeout, ms | 4 | the broker's `idle_timeout_ms` |
+
+A version other than 3 is refused with `E_UNSUPPORTED`. A client limit outside
+the documented range is refused with `E_LIMIT`.
+
+## AUTH
+
+AUTH payload:
+
+| Field | Size | Range |
+| --- | --- | --- |
+| token length | 2 | 1 to 128 |
+| token | length | any bytes except white space in the configuration file |
+
+The token is compared with every configured tenant token in constant time. A
+matching token binds the connection to one tenant, increments that tenant's open
+connection count and moves the connection to the ready state. An unknown token
+is refused with `E_AUTH`. A tenant at its connection limit is refused with
+`E_LIMIT`.
+
+After `E_AUTH` the client may send AUTH again on the same connection. The third
+AUTH refused with `E_AUTH` on a connection is answered and the connection is
+then closed.
+
+## OPEN
+
+OPEN payload:
+
+| Field | Size | Range |
+| --- | --- | --- |
+| queue name length | 2 | 1 to 64 |
+| queue name | queue name length | letters, digits, `-`, `_`, `.` |
+| role | 1 | 1 producer, 2 consumer |
+| window | 4 | 1 to the configured maximum, at most 1,024 |
+| visibility timeout, ms | 4 | 20 to 1,073,741,824 |
+| transaction timeout, ms | 4 | 20 to 1,073,741,824 |
+| initial credit | 4 | 0 to 2,147,483,647 |
+
+The payload's own ranges are checked first, then the queue is looked up, then
+the queue's window and the tenant's link limit. An OPEN over the queue's own
+window, or for a tenant at its link limit, is refused with `E_LIMIT`. A refused
+OPEN opens nothing and is counted against no limit. A 65th link on a connection
+is refused with `E_LIMIT`. A queue is visible only to the authenticated tenant.
+An unknown queue is refused with `E_NO_QUEUE`. A role other than 1 or 2 is
+refused with `E_ROLE`. A window, timeout or credit outside its range is refused
+with `E_LIMIT`. A second OPEN with a link id already in use, or OPEN before
+AUTH, is refused with `E_LINK_STATE`.
+
+Credit 0 means unlimited. A positive initial credit limits the number of
+deliveries in flight until the client grants more.
+
+A consumer link's first tag is chosen at random when the link opens. The choice
+prevents a late frame from an earlier incarnation of a link from settling tags of
+the new link.
+
+## PUT
+
+PUT is accepted on a producer link. Its payload:
+
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ [Ksed -n '155,360p' docs/PROTOCOL.md
+[?2004lthe new link.
+
+## PUT
+
+PUT is accepted on a producer link. Its payload:
+
+| Field | Size | Range |
+| --- | --- | --- |
+| publisher sequence | 4 | any 32-bit value |
+| message TTL, ms | 4 | 0, or 20 to 1,073,741,824 |
+| body length | 4 | 0 to 1,048,512 |
+| body | body length | opaque bytes |
+
+TTL 0 means the message does not expire. A body beyond the limit is refused with
+`E_TOO_LARGE`. A TTL outside its range is refused with `E_LIMIT`. A full queue is
+refused with `E_QUEUE_FULL`. A consumer link is refused with `E_ROLE`.
+
+The publisher sequence window of a link starts at the first sequence published
+on it and ends at the highest sequence accepted. It never spans more than 4,096
+sequences: when a higher sequence would make it longer, its start moves up so
+that it spans exactly 4,096, and only the sequences that fall out of it are
+forgotten. A sequence inside the window that was already published is a
+duplicate: the broker replies OK with flag bit 0 set and does not enqueue the
+message. A sequence inside the window that was never published is accepted.
+
+A sequence below the start of the window is refused with `E_STALE_SEQ`. Behind
+is decided by unsigned distance from the window start and holds across the wrap
+of the 32-bit sequence.
+
+## DELIVER
+
+DELIVER is sent by the broker on a consumer link. Its payload:
+
+| Field | Size |
+| --- | --- |
+| tag | 4 |
+| redelivery count | 2 |
+| body length | 4 |
+| body | body length |
+
+The redelivery count is zero on the first delivery of a message and increases
+with each requeue. Tags are consecutive within a link's window and wrap at
+`2^32`.
+
+## ACK and NACK
+
+ACK and NACK payload:
+
+| Field | Size | Range |
+| --- | --- | --- |
+| number of ranges | 1 | 1 to 16 |
+| first tag, last tag | 8 per range | see below |
+| NACK delay, ms | 4 | 0, or 20 to 1,073,741,824 (NACK only) |
+
+For every range:
+
+- `first` must not be after `last` in tag order.
+- `last` must be a tag that has been delivered on this link.
+- `first` may be below the link's floor, by at most 2,147,482,623 tags.
+- A `first` more than 2,147,482,623 below the floor is refused with
+  `E_LOOKBACK`.
+
+The limit is the same for every link.
+
+An ACK settles every tag in its ranges. Tags that are already settled or retired
+are skipped. A range that starts below the floor settles only the part at or
+above the floor. A range whose last tag is below the floor is accepted and
+changes no state.
+
+A NACK settles the range in the same way and returns the live messages to their
+queue. A delay of zero requeues immediately at the front. A nonzero delay holds
+the messages until the delay passes and then requeues them at the back.
+
+Both frames answer OK after validation and application. A malformed range, a
+range beyond the delivered tags, a look-back beyond the limit, or a wrong role
+is refused with ERROR and changes no link state. A NACK without its delay field,
+or with a delay outside its range, is refused with `E_LIMIT`.
+
+## TOUCH
+
+TOUCH payload:
+
+| Field | Size | Range |
+| --- | --- | --- |
+| number of ranges | 1 | 1 to 16 |
+| first tag, last tag | 8 per range | as for ACK |
+| extension, ms | 4 | 20 to 1,073,741,824 |
+
+TOUCH uses the same receipt check as ACK, applies immediately, and is never held
+by a transaction. It sets the visibility deadline of every live delivery in the
+ranges to the given number of milliseconds from now. The new deadline may be
+earlier than the old one. Tags that are not live are skipped. TOUCH answers OK.
+A TOUCH without its extension field, or with an extension outside its range, is
+refused with `E_LIMIT`.
+
+## CREDIT
+
+CREDIT is accepted on a consumer link. Its payload is a 4-byte grant:
+
+| Field | Size | Range |
+| --- | --- | --- |
+| grant | 4 | 0 to 2,147,483,647 |
+
+Flag bit 0 pauses delivery. Flag bit 1 resumes delivery. A nonzero grant adds to
+the available credit, capped at 2,147,483,647. Credit 0 at OPEN means unlimited,
+and grants do not reduce an unlimited credit. A paused link is sent no delivery,
+whatever its credit, until it is resumed. A frame with both bits set leaves the
+link running. CREDIT answers OK.
+
+## STAT and STATR
+
+STAT has an empty payload. STATR is sent on the same link:
+
+| Field | Size | Meaning |
+| --- | --- | --- |
+| floor | 4 | lowest tag that is neither settled nor retired |
+| next | 4 | next tag that will be assigned |
+| window | 4 | link window |
+| in flight | 4 | live deliveries |
+| runs | 4 | maximal runs of settled or retired tags above the floor |
+| transaction open | 4 | 1 while a transaction is open |
+| held frames | 4 | frames held by the open transaction |
+| credit | 4 | available credit, or 4,294,967,295 if unlimited |
+| queue depth | 4 | messages waiting on the link's queue |
+| delivered | 8 | deliveries sent |
+| redelivered | 8 | deliveries sent with a nonzero redelivery count |
+| accepted | 8 | settle ranges applied |
+| returned | 8 | NACK ranges applied |
+| retired by expiry | 8 | deliveries retired by visibility |
+| retired by TTL | 8 | deliveries retired by message TTL |
+| stale | 8 | settle ranges whose last tag was already below the floor |
+| touched | 8 | live deliveries extended by TOUCH |
+| published | 8 | PUT frames accepted |
+| duplicates | 8 | duplicate publisher sequences |
+
+The first nine fields are 4 bytes; the last ten are 8 bytes. No client
+depends on the internal representation of the settled set.
+
+## STATB and STATBR
+
+STATB has an empty payload and reads broker-wide counters. STATBR is sent on the
+same connection:
+
+| Field | Size | Meaning |
+| --- | --- | --- |
+| active connections | 4 | open connections |
+| queues | 4 | configured queues |
+| protocol errors | 4 | refused frames |
+| auth failures | 4 | failed AUTH frames |
+| frames in | 8 | frames received |
+| frames out | 8 | frames sent |
+| messages in | 8 | messages accepted |
+| messages dropped | 8 | messages expired, dead or duplicate |
+| output pauses | 8 | broker-wide delivery pauses at the soft limit |
+| hard-limit closes | 8 | broker-wide connections closed at the hard limit |
+| connections refused | 8 | connections refused over `max_connections` |
+| AUTH closes | 8 | connections closed after the third failed AUTH |
+| pool bytes | 8 | bytes held by the four message pools |
+
+STATB and STATQ are accepted after AUTH and are refused with `E_LINK_STATE`
+before it.
+
+## STATQ and STATQR
+
+STATQ payload:
+
+| Field | Size | Range |
+| --- | --- | --- |
+| queue name length | 2 | 1 to 64 |
+| queue name | queue name length | the tenant's queue |
+
+STATQR is sent on the same connection:
+
+| Field | Size | Meaning |
+| --- | --- | --- |
+| queue name length | 2 | length of the name |
+| queue name | name length | the queue's name |
+| depth | 4 | messages waiting |
+| maximum depth | 4 | configured maximum |
+| high water | 4 | largest depth seen |
+| consumers | 4 | attached consumer links |
+| delayed | 4 | messages held by delayed NACK |
+| enqueued | 8 | messages enqueued |
+| delivered | 8 | deliveries made |
+| requeued | 8 | messages requeued |
+| expired | 8 | messages dropped by TTL while waiting |
+| delay total | 8 | delayed NACK frames accepted |
+| dropped | 8 | messages dropped |
+| waiting bytes | 8 | body lengths of the messages waiting |
+| byte limit | 8 | configured maximum waiting bytes, or 0 for none |
+| head age | 4 | ms since the head waiting message was published, 0 when empty |
+
+An unknown queue is refused with `E_NO_QUEUE`. A publish that would take the
+queue past its depth limit or its byte limit is refused with `E_QUEUE_FULL` and
+changes nothing. Reaching a limit exactly is allowed. A return is never refused
+and can take a queue over its byte limit. The queue's `dropped` equals its
+`expired`. `enqueued` counts every arrival at the back of the waiting list: an
+accepted publish and a message that comes back after a delay, a visibility time
+or a link's detach. `requeued` counts every message that came back from a
+delivery, once each, whether at once, after a delay, at its visibility time or
+at a detach.
+
+## PING and PONG
+
+PING has an empty payload and is answered with PONG on the same link id in every
+state of the connection, before AUTH as well. A PING before AUTH does not move
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ [Kwc -l include/*.h src/*.c
+[?2004l    17 include/ackset.h
+    13 include/arena.h
+    28 include/auth.h
+    50 include/broker.h
+    49 include/config.h
+    68 include/conn.h
+    25 include/credit.h
+    24 include/dedup.h
+    21 include/delay.h
+    56 include/frame.h
+   114 include/frame_codec.h
+    43 include/inflight.h
+    76 include/link.h
+    20 include/log.h
+    13 include/loop.h
+    31 include/msg.h
+    87 include/proto.h
+    59 include/queue.h
+    10 include/session.h
+    26 include/slab.h
+    15 include/stat.h
+    12 include/tag.h
+    53 include/timer.h
+    41 include/txn.h
+    34 include/util.h
+    17 include/validate.h
+    78 src/ackset.c
+    84 src/arena.c
+    76 src/auth.c
+   300 src/config.c
+   271 src/conn.c
+    62 src/credit.c
+    84 src/dedup.c
+    57 src/delay.c
+    26 src/errors.c
+   195 src/frame.c
+   201 src/frame_codec.c
+   171 src/inflight.c
+   171 src/link.c
+    46 src/log.c
+   244 src/loop.c
+   135 src/main.c
+   100 src/msg.c
+   236 src/queue.c
+   413 src/session.c
+   142 src/slab.c
+   115 src/stat.c
+   257 src/timer.c
+   109 src/txn.c
+   220 src/util.c
+   118 src/validate.c
+  4913 total
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ cat include/tag.h include/ackset.h include/arena.h include/inflight.h include/link.h include/txn.h include/validate.h
+[?2004l#ifndef BRIMQ_TAG_H
+#define BRIMQ_TAG_H
+
+#include <stdint.h>
+
+typedef uint32_t tag_t;
+#define tag_lt(a, b)   ((int32_t)((a) - (b)) <  0)
+#define tag_leq(a, b)  ((int32_t)((a) - (b)) <= 0)
+#define tag_gt(a, b)   ((int32_t)((a) - (b)) >  0)
+#define tag_geq(a, b)  ((int32_t)((a) - (b)) >= 0)
+
+#endif
+#ifndef BRIMQ_ACKSET_H
+#define BRIMQ_ACKSET_H
+
+#include <stddef.h>
+#include <stdint.h>
+#include "tag.h"
+
+struct tagrange { tag_t lo, hi; };
+struct ackset   { uint32_t n, cap; struct tagrange r[]; };
+
+size_t ackset_bytes(uint32_t cap);
+void ackset_init(struct ackset *s, uint32_t cap);
+int ackset_add(struct ackset *s, tag_t lo, tag_t hi);
+int ackset_contains(const struct ackset *s, tag_t t);
+void ackset_pop_front(struct ackset *s);
+
+#endif
+#ifndef BRIMQ_ARENA_H
+#define BRIMQ_ARENA_H
+
+#include <stddef.h>
+
+struct arena;
+
+struct arena *arena_new(size_t size);
+void *arena_alloc(struct arena *a, size_t n);
+void arena_free(struct arena *a);
+int arena_passthrough(void);
+
+#endif
+#ifndef BRIMQ_INFLIGHT_H
+#define BRIMQ_INFLIGHT_H
+
+#include <stdint.h>
+#include "tag.h"
+#include "timer.h"
+
+struct msg;
+struct link;
+
+enum disposition_kind {
+    DISP_ACCEPT  = 1,
+    DISP_RETURN  = 2,
+    DISP_EXPIRED = 3,
+    DISP_DEAD    = 4,
+    DISP_DETACH  = 5,
+};
+
+struct disposition {
+    int kind;
+    uint32_t delay_ms;
+};
+
+struct inflight {
+    struct msg *m;
+    struct link *link;
+    tag_t tag;
+    tick_t vis_due;
+    uint8_t live;
+    int disp_kind;
+    uint32_t disp_delay;
+    struct timer t;
+};
+
+size_t inflight_ring_bytes(uint32_t window);
+void inflight_put(struct link *l, tag_t t, struct msg *m);
+void inflight_release(struct link *l, unsigned a, unsigned b, const struct disposition *d);
+unsigned inflight_touch(struct link *l, unsigned a, unsigned b, uint32_t extend_ms);
+uint32_t inflight_count(struct link *l);
+void inflight_drain(struct link *l);
+void inflight_timer_fire(struct timer *t);
+
+#endif
+#ifndef BRIMQ_LINK_H
+#define BRIMQ_LINK_H
+
+#include <stdint.h>
+#include "tag.h"
+#include "credit.h"
+#include "dedup.h"
+#include "inflight.h"
+
+struct conn;
+struct queue;
+struct arena;
+struct ackset;
+struct txn;
+
+enum {
+    ERR_PROTO    = -1,
+    ERR_INTERNAL = -2,
+};
+
+struct link_stats {
+    uint64_t delivered;
+    uint64_t redelivered;
+    uint64_t accepted;
+    uint64_t returned;
+    uint64_t retired_expired;
+    uint64_t retired_dead;
+    uint64_t ack_stale;
+    uint64_t touched;
+    uint64_t published;
+    uint64_t duplicates;
+};
+
+struct link_params {
+    uint8_t role;
+    uint32_t window;
+    uint32_t visibility_ms;
+    uint32_t txn_timeout_ms;
+    uint32_t credit;
+};
+
+struct link {
+    struct conn *conn;
+    uint16_t id;
+    uint8_t role;
+    struct queue *queue;
+    struct arena *arena;
+    tag_t floor;
+    tag_t next;
+    uint32_t window;
+    uint32_t visibility_ms;
+    uint32_t txn_timeout_ms;
+    struct ackset *acked;
+    struct inflight *ring;
+    uint32_t ring_head;
+    tag_t ring_floor;
+    struct credit credit;
+    struct dedup *dedup;
+    struct txn *txn;
+    struct link_stats st;
+    struct link *qnext;
+    struct link **qpprev;
+};
+
+struct link *link_open(struct conn *c, uint16_t id, struct queue *q, const struct link_params *p);
+void link_close(struct link *l);
+unsigned link_off(const struct link *l, tag_t t);
+int link_settle(struct link *l, tag_t first, tag_t last, const struct disposition *d);
+void link_advance_floor(struct link *l);
+int link_can_deliver(const struct link *l);
+void link_deliver(struct link *l, struct msg *m);
+void link_retire(struct link *l, tag_t t, int kind);
+uint32_t link_runs(const struct link *l);
+uint32_t link_outstanding(const struct link *l);
+
+#endif
+#ifndef BRIMQ_TXN_H
+#define BRIMQ_TXN_H
+
+#include <stdint.h>
+#include "proto.h"
+#include "tag.h"
+#include "timer.h"
+
+struct link;
+
+struct settle_range {
+    tag_t first;
+    tag_t last;
+};
+
+struct settle_frame {
+    uint8_t type;
+    uint8_t nranges;
+    uint32_t delay_ms;
+    struct settle_range r[PROTO_MAX_RANGES];
+};
+
+struct txn {
+    struct link *link;
+    uint32_t nframes;
+    tag_t start_next;
+    struct timer t;
+    struct settle_frame frames[PROTO_TXN_MAX_FRAMES];
+};
+
+int txn_begin(struct link *l);
+int txn_hold(struct link *l, const struct settle_frame *f);
+int txn_commit(struct link *l);
+void txn_abort(struct link *l);
+void txn_note_delivery(struct link *l);
+int txn_open(const struct link *l);
+uint32_t txn_held(const struct link *l);
+int settle_frame_apply(struct link *l, const struct settle_frame *f);
+void txn_timeout_fire(struct timer *t);
+
+#endif
+#ifndef BRIMQ_VALIDATE_H
+#define BRIMQ_VALIDATE_H
+
+#include <stddef.h>
+#include <stdint.h>
+
+struct link;
+struct link_params;
+struct settle_frame;
+struct reader;
+
+int validate_open(struct reader *r, struct link_params *p, const unsigned char **qname, size_t *qlen, uint32_t max_window);
+int validate_settle(const struct link *l, struct reader *r, uint8_t type, struct settle_frame *f);
+int validate_touch(const struct link *l, struct reader *r, struct settle_frame *f);
+int validate_timer_ms(uint32_t ms, int allow_zero);
+
+#endif
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ [Kcat src/ackset.c src/arena.c src/validate.c
+[?2004l#include <string.h>
+
+#include <ackset.h>
+
+size_t ackset_bytes(uint32_t cap)
+{
+    return sizeof(struct ackset) + (size_t)cap * sizeof(struct tagrange);
+}
+
+void ackset_init(struct ackset *s, uint32_t cap)
+{
+    s->n = 0;
+    s->cap = cap;
+}
+
+static size_t ackset_lower(const struct ackset *s, tag_t lo)
+{
+    size_t a = 0, b = s->n;
+    while (a < b) {
+        size_t m = a + (b - a) / 2;
+        if (tag_lt(s->r[m].hi + 1, lo)) a = m + 1; else b = m;
+    }
+    return a;
+}
+
+static size_t ackset_upper(const struct ackset *s, tag_t hi)
+{
+    size_t a = 0, b = s->n;
+    while (a < b) {
+        size_t m = a + (b - a) / 2;
+        if (tag_gt(s->r[m].lo, hi + 1)) b = m; else a = m + 1;
+    }
+    return a;
+}
+
+int ackset_add(struct ackset *s, tag_t lo, tag_t hi)
+{
+    size_t i = ackset_lower(s, lo);
+    size_t j = ackset_upper(s, hi);
+    size_t absorbed = j - i;
+
+    if (absorbed == 0) {
+        if (s->n == s->cap) return -1;
+        memmove(&s->r[i + 1], &s->r[i], (s->n - i) * sizeof s->r[0]);
+        s->n++;
+    } else {
+        if (tag_lt(s->r[i].lo, lo))     lo = s->r[i].lo;
+        if (tag_gt(s->r[j - 1].hi, hi)) hi = s->r[j - 1].hi;
+        memmove(&s->r[i + 1], &s->r[j], (s->n - j) * sizeof s->r[0]);
+        s->n -= (uint32_t)(absorbed - 1);
+    }
+    s->r[i].lo = lo;
+    s->r[i].hi = hi;
+    return 0;
+}
+
+int ackset_contains(const struct ackset *s, tag_t t)
+{
+    size_t a = 0, b = s->n;
+    while (a < b) {
+        size_t m = a + (b - a) / 2;
+        if (tag_lt(s->r[m].hi, t))
+            a = m + 1;
+        else if (tag_gt(s->r[m].lo, t))
+            b = m;
+        else
+            return 1;
+    }
+    return 0;
+}
+
+void ackset_pop_front(struct ackset *s)
+{
+    if (s->n == 0)
+        return;
+    memmove(&s->r[0], &s->r[1], (s->n - 1) * sizeof s->r[0]);
+    s->n--;
+}
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include <arena.h>
+#include <log.h>
+#include <util.h>
+
+#define ARENA_ALIGN 16u
+
+struct arena_piece {
+    struct arena_piece *next;
+    unsigned char data[];
+};
+
+struct arena {
+    unsigned char *base;
+    size_t size;
+    size_t used;
+    struct arena_piece *pieces;
+};
+
+static size_t align_up(size_t n)
+{
+    return (n + (ARENA_ALIGN - 1)) & ~(size_t)(ARENA_ALIGN - 1);
+}
+
+int arena_passthrough(void)
+{
+#ifdef ARENA_PASSTHROUGH
+    return ARENA_PASSTHROUGH != 0;
+#else
+    return 0;
+#endif
+}
+
+struct arena *arena_new(size_t size)
+{
+    struct arena *a = xcalloc(1, sizeof *a);
+    a->size = align_up(size);
+    if (!arena_passthrough())
+        a->base = xcalloc(1, a->size);
+    return a;
+}
+
+void *arena_alloc(struct arena *a, size_t n)
+{
+    if (arena_passthrough()) {
+        struct arena_piece *p = malloc(sizeof *p + n);
+        if (!p)
+            return NULL;
+        memset(p->data, 0, n);
+        p->next = a->pieces;
+        a->pieces = p;
+        a->used += n;
+        return p->data;
+    }
+    size_t need = align_up(n);
+    if (need > a->size - a->used) {
+        log_error("arena exhausted: %zu of %zu used, %zu requested", a->used, a->size, n);
+        return NULL;
+    }
+    void *p = a->base + a->used;
+    a->used += need;
+    return p;
+}
+
+
+
+void arena_free(struct arena *a)
+{
+    if (!a)
+        return;
+    struct arena_piece *p = a->pieces;
+    while (p) {
+        struct arena_piece *next = p->next;
+        free(p);
+        p = next;
+    }
+    free(a->base);
+    free(a);
+}
+
+
+#include <validate.h>
+
+#include <credit.h>
+#include <frame.h>
+#include <link.h>
+#include <proto.h>
+#include <txn.h>
+#include <util.h>
+
+int validate_timer_ms(uint32_t ms, int allow_zero)
+{
+    if (ms == 0)
+        return allow_zero;
+    return ms >= PROTO_MIN_TIMER_MS && ms <= PROTO_MAX_TIMER_MS;
+}
+
+int validate_open(struct reader *r, struct link_params *p, const unsigned char **qname, size_t *qlen, uint32_t max_window)
+{
+    const unsigned char *name = rd_short_string(r, qlen);
+    if (r->bad || !name_is_valid((const char *)name, *qlen))
+        return E_MALFORMED;
+    uint8_t role = rd_u8(r);
+    uint32_t window = rd_u32(r);
+    uint32_t vis = rd_u32(r);
+    uint32_t txn_timeout = rd_u32(r);
+    uint32_t credit = rd_u32(r);
+    if (!rd_done(r))
+        return E_MALFORMED;
+    if (role != ROLE_PRODUCER && role != ROLE_CONSUMER)
+        return E_ROLE;
+    if (window == 0 || window > max_window)
+        return E_LIMIT;
+    if (!validate_timer_ms(vis, 0) || !validate_timer_ms(txn_timeout, 0))
+        return E_LIMIT;
+    if (credit > CREDIT_MAX)
+        return E_LIMIT;
+    p->role = role;
+    p->window = window;
+    p->visibility_ms = vis;
+    p->txn_timeout_ms = txn_timeout;
+    p->credit = credit;
+    *qname = name;
+    return 0;
+}
+
+static int validate_range_set(const struct link *l, struct reader *r, uint8_t *count, uint32_t *first, uint32_t *last)
+{
+    uint8_t n = rd_u8(r);
+    if (r->bad || n == 0 || n > PROTO_MAX_RANGES)
+        return E_MALFORMED;
+    *count = n;
+    for (uint8_t i = 0; i < n; i++) {
+        first[i] = rd_u32(r);
+        last[i] = rd_u32(r);
+        if (r->bad)
+            return E_MALFORMED;
+    }
+    for (uint8_t i = 0; i < n; i++) {
+        if (tag_gt(first[i], last[i]))
+            return E_RANGE_ORDER;
+        if (tag_geq(last[i], l->next))
+            return E_UNDELIVERED;
+        if (tag_lt(first[i], l->floor)) {
+            uint32_t dist = l->floor - first[i];
+            if (dist > PROTO_LOOKBACK_LIMIT)
+                return E_LOOKBACK;
+        }
+    }
+    return 0;
+}
+
+int validate_settle(const struct link *l, struct reader *r, uint8_t type, struct settle_frame *f)
+{
+    uint32_t first[PROTO_MAX_RANGES];
+    uint32_t last[PROTO_MAX_RANGES];
+    uint8_t n = 0;
+    int rc = validate_range_set(l, r, &n, first, last);
+    if (rc)
+        return rc;
+    f->type = type;
+    f->nranges = n;
+    f->delay_ms = 0;
+    if (type == FT_NACK) {
+        f->delay_ms = rd_u32(r);
+        if (r->bad || !validate_timer_ms(f->delay_ms, 1))
+            return E_LIMIT;
+    }
+    if (!rd_done(r))
+        return E_MALFORMED;
+    for (uint8_t i = 0; i < n; i++) {
+        f->r[i].first = first[i];
+        f->r[i].last = last[i];
+    }
+    return 0;
+}
+
+int validate_touch(const struct link *l, struct reader *r, struct settle_frame *f)
+{
+    uint32_t lo[PROTO_MAX_RANGES];
+    uint32_t hi[PROTO_MAX_RANGES];
+    uint8_t n = 0;
+    int rc = validate_range_set(l, r, &n, lo, hi);
+    if (rc)
+        return rc;
+    uint32_t extend = rd_u32(r);
+    if (r->bad || !validate_timer_ms(extend, 0))
+        return E_LIMIT;
+    if (!rd_done(r))
+        return E_MALFORMED;
+    f->type = FT_TOUCH;
+    f->nranges = n;
+    f->delay_ms = extend;
+    for (uint8_t i = 0; i < n; i++) {
+        f->r[i].first = lo[i];
+        f->r[i].last = hi[i];
+    }
+    return 0;
+}
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ [Khead -n 200 include/tag.h include/ackset.h include/arena.h include/inflight.h include/link.h include/txn.h include/validate.h
+[?2004l==> include/tag.h <==
+#ifndef BRIMQ_TAG_H
+#define BRIMQ_TAG_H
+
+#include <stdint.h>
+
+typedef uint32_t tag_t;
+#define tag_lt(a, b)   ((int32_t)((a) - (b)) <  0)
+#define tag_leq(a, b)  ((int32_t)((a) - (b)) <= 0)
+#define tag_gt(a, b)   ((int32_t)((a) - (b)) >  0)
+#define tag_geq(a, b)  ((int32_t)((a) - (b)) >= 0)
+
+#endif
+
+==> include/ackset.h <==
+#ifndef BRIMQ_ACKSET_H
+#define BRIMQ_ACKSET_H
+
+#include <stddef.h>
+#include <stdint.h>
+#include "tag.h"
+
+struct tagrange { tag_t lo, hi; };
+struct ackset   { uint32_t n, cap; struct tagrange r[]; };
+
+size_t ackset_bytes(uint32_t cap);
+void ackset_init(struct ackset *s, uint32_t cap);
+int ackset_add(struct ackset *s, tag_t lo, tag_t hi);
+int ackset_contains(const struct ackset *s, tag_t t);
+void ackset_pop_front(struct ackset *s);
+
+#endif
+
+==> include/arena.h <==
+#ifndef BRIMQ_ARENA_H
+#define BRIMQ_ARENA_H
+
+#include <stddef.h>
+
+struct arena;
+
+struct arena *arena_new(size_t size);
+void *arena_alloc(struct arena *a, size_t n);
+void arena_free(struct arena *a);
+int arena_passthrough(void);
+
+#endif
+
+==> include/inflight.h <==
+#ifndef BRIMQ_INFLIGHT_H
+#define BRIMQ_INFLIGHT_H
+
+#include <stdint.h>
+#include "tag.h"
+#include "timer.h"
+
+struct msg;
+struct link;
+
+enum disposition_kind {
+    DISP_ACCEPT  = 1,
+    DISP_RETURN  = 2,
+    DISP_EXPIRED = 3,
+    DISP_DEAD    = 4,
+    DISP_DETACH  = 5,
+};
+
+struct disposition {
+    int kind;
+    uint32_t delay_ms;
+};
+
+struct inflight {
+    struct msg *m;
+    struct link *link;
+    tag_t tag;
+    tick_t vis_due;
+    uint8_t live;
+    int disp_kind;
+    uint32_t disp_delay;
+    struct timer t;
+};
+
+size_t inflight_ring_bytes(uint32_t window);
+void inflight_put(struct link *l, tag_t t, struct msg *m);
+void inflight_release(struct link *l, unsigned a, unsigned b, const struct disposition *d);
+unsigned inflight_touch(struct link *l, unsigned a, unsigned b, uint32_t extend_ms);
+uint32_t inflight_count(struct link *l);
+void inflight_drain(struct link *l);
+void inflight_timer_fire(struct timer *t);
+
+#endif
+
+==> include/link.h <==
+#ifndef BRIMQ_LINK_H
+#define BRIMQ_LINK_H
+
+#include <stdint.h>
+#include "tag.h"
+#include "credit.h"
+#include "dedup.h"
+#include "inflight.h"
+
+struct conn;
+struct queue;
+struct arena;
+struct ackset;
+struct txn;
+
+enum {
+    ERR_PROTO    = -1,
+    ERR_INTERNAL = -2,
+};
+
+struct link_stats {
+    uint64_t delivered;
+    uint64_t redelivered;
+    uint64_t accepted;
+    uint64_t returned;
+    uint64_t retired_expired;
+    uint64_t retired_dead;
+    uint64_t ack_stale;
+    uint64_t touched;
+    uint64_t published;
+    uint64_t duplicates;
+};
+
+struct link_params {
+    uint8_t role;
+    uint32_t window;
+    uint32_t visibility_ms;
+    uint32_t txn_timeout_ms;
+    uint32_t credit;
+};
+
+struct link {
+    struct conn *conn;
+    uint16_t id;
+    uint8_t role;
+    struct queue *queue;
+    struct arena *arena;
+    tag_t floor;
+    tag_t next;
+    uint32_t window;
+    uint32_t visibility_ms;
+    uint32_t txn_timeout_ms;
+    struct ackset *acked;
+    struct inflight *ring;
+    uint32_t ring_head;
+    tag_t ring_floor;
+    struct credit credit;
+    struct dedup *dedup;
+    struct txn *txn;
+    struct link_stats st;
+    struct link *qnext;
+    struct link **qpprev;
+};
+
+struct link *link_open(struct conn *c, uint16_t id, struct queue *q, const struct link_params *p);
+void link_close(struct link *l);
+unsigned link_off(const struct link *l, tag_t t);
+int link_settle(struct link *l, tag_t first, tag_t last, const struct disposition *d);
+void link_advance_floor(struct link *l);
+int link_can_deliver(const struct link *l);
+void link_deliver(struct link *l, struct msg *m);
+void link_retire(struct link *l, tag_t t, int kind);
+uint32_t link_runs(const struct link *l);
+uint32_t link_outstanding(const struct link *l);
+
+#endif
+
+==> include/txn.h <==
+#ifndef BRIMQ_TXN_H
+#define BRIMQ_TXN_H
+
+#include <stdint.h>
+#include "proto.h"
+#include "tag.h"
+#include "timer.h"
+
+struct link;
+
+struct settle_range {
+    tag_t first;
+    tag_t last;
+};
+
+struct settle_frame {
+    uint8_t type;
+    uint8_t nranges;
+    uint32_t delay_ms;
+    struct settle_range r[PROTO_MAX_RANGES];
+};
+
+struct txn {
+    struct link *link;
+    uint32_t nframes;
+    tag_t start_next;
+    struct timer t;
+    struct settle_frame frames[PROTO_TXN_MAX_FRAMES];
+};
+
+int txn_begin(struct link *l);
+int txn_hold(struct link *l, const struct settle_frame *f);
+int txn_commit(struct link *l);
+void txn_abort(struct link *l);
+void txn_note_delivery(struct link *l);
+int txn_open(const struct link *l);
+uint32_t txn_held(const struct link *l);
+int settle_frame_apply(struct link *l, const struct settle_frame *f);
+void txn_timeout_fire(struct timer *t);
+
+#endif
+
+==> include/validate.h <==
+#ifndef BRIMQ_VALIDATE_H
+#define BRIMQ_VALIDATE_H
+
+#include <stddef.h>
+#include <stdint.h>
+
+struct link;
+struct link_params;
+struct settle_frame;
+struct reader;
+
+int validate_open(struct reader *r, struct link_params *p, const unsigned char **qname, size_t *qlen, uint32_t max_window);
+int validate_settle(const struct link *l, struct reader *r, uint8_t type, struct settle_frame *f);
+int validate_touch(const struct link *l, struct reader *r, struct settle_frame *f);
+int validate_timer_ms(uint32_t ms, int allow_zero);
+
+#endif
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ [Kcat include/tag.h include/ackset.h include/arena.h
+[?2004l#ifndef BRIMQ_TAG_H
+#define BRIMQ_TAG_H
+
+#include <stdint.h>
+
+typedef uint32_t tag_t;
+#define tag_lt(a, b)   ((int32_t)((a) - (b)) <  0)
+#define tag_leq(a, b)  ((int32_t)((a) - (b)) <= 0)
+#define tag_gt(a, b)   ((int32_t)((a) - (b)) >  0)
+#define tag_geq(a, b)  ((int32_t)((a) - (b)) >= 0)
+
+#endif
+#ifndef BRIMQ_ACKSET_H
+#define BRIMQ_ACKSET_H
+
+#include <stddef.h>
+#include <stdint.h>
+#include "tag.h"
+
+struct tagrange { tag_t lo, hi; };
+struct ackset   { uint32_t n, cap; struct tagrange r[]; };
+
+size_t ackset_bytes(uint32_t cap);
+void ackset_init(struct ackset *s, uint32_t cap);
+int ackset_add(struct ackset *s, tag_t lo, tag_t hi);
+int ackset_contains(const struct ackset *s, tag_t t);
+void ackset_pop_front(struct ackset *s);
+
+#endif
+#ifndef BRIMQ_ARENA_H
+#define BRIMQ_ARENA_H
+
+#include <stddef.h>
+
+struct arena;
+
+struct arena *arena_new(size_t size);
+void *arena_alloc(struct arena *a, size_t n);
+void arena_free(struct arena *a);
+int arena_passthrough(void);
+
+#endif
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ [Kcat -n src/ackset.c
+[?2004l     1	#include <string.h>
+     2	
+     3	#include <ackset.h>
+     4	
+     5	size_t ackset_bytes(uint32_t cap)
+     6	{
+     7	    return sizeof(struct ackset) + (size_t)cap * sizeof(struct tagrange);
+     8	}
+     9	
+    10	void ackset_init(struct ackset *s, uint32_t cap)
+    11	{
+    12	    s->n = 0;
+    13	    s->cap = cap;
+    14	}
+    15	
+    16	static size_t ackset_lower(const struct ackset *s, tag_t lo)
+    17	{
+    18	    size_t a = 0, b = s->n;
+    19	    while (a < b) {
+    20	        size_t m = a + (b - a) / 2;
+    21	        if (tag_lt(s->r[m].hi + 1, lo)) a = m + 1; else b = m;
+    22	    }
+    23	    return a;
+    24	}
+    25	
+    26	static size_t ackset_upper(const struct ackset *s, tag_t hi)
+    27	{
+    28	    size_t a = 0, b = s->n;
+    29	    while (a < b) {
+    30	        size_t m = a + (b - a) / 2;
+    31	        if (tag_gt(s->r[m].lo, hi + 1)) b = m; else a = m + 1;
+    32	    }
+    33	    return a;
+    34	}
+    35	
+    36	int ackset_add(struct ackset *s, tag_t lo, tag_t hi)
+    37	{
+    38	    size_t i = ackset_lower(s, lo);
+    39	    size_t j = ackset_upper(s, hi);
+    40	    size_t absorbed = j - i;
+    41	
+    42	    if (absorbed == 0) {
+    43	        if (s->n == s->cap) return -1;
+    44	        memmove(&s->r[i + 1], &s->r[i], (s->n - i) * sizeof s->r[0]);
+    45	        s->n++;
+    46	    } else {
+    47	        if (tag_lt(s->r[i].lo, lo))     lo = s->r[i].lo;
+    48	        if (tag_gt(s->r[j - 1].hi, hi)) hi = s->r[j - 1].hi;
+    49	        memmove(&s->r[i + 1], &s->r[j], (s->n - j) * sizeof s->r[0]);
+    50	        s->n -= (uint32_t)(absorbed - 1);
+    51	    }
+    52	    s->r[i].lo = lo;
+    53	    s->r[i].hi = hi;
+    54	    return 0;
+    55	}
+    56	
+    57	int ackset_contains(const struct ackset *s, tag_t t)
+    58	{
+    59	    size_t a = 0, b = s->n;
+    60	    while (a < b) {
+    61	        size_t m = a + (b - a) / 2;
+    62	        if (tag_lt(s->r[m].hi, t))
+    63	            a = m + 1;
+    64	        else if (tag_gt(s->r[m].lo, t))
+    65	            b = m;
+    66	        else
+    67	            return 1;
+    68	    }
+    69	    return 0;
+    70	}
+    71	
+    72	void ackset_pop_front(struct ackset *s)
+    73	{
+    74	    if (s->n == 0)
+    75	        return;
+    76	    memmove(&s->r[0], &s->r[1], (s->n - 1) * sizeof s->r[0]);
+    77	    s->n--;
+    78	}
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ cat -n src/validate.c
+[?2004l     1	#include <validate.h>
+     2	
+     3	#include <credit.h>
+     4	#include <frame.h>
+     5	#include <link.h>
+     6	#include <proto.h>
+     7	#include <txn.h>
+     8	#include <util.h>
+     9	
+    10	int validate_timer_ms(uint32_t ms, int allow_zero)
+    11	{
+    12	    if (ms == 0)
+    13	        return allow_zero;
+    14	    return ms >= PROTO_MIN_TIMER_MS && ms <= PROTO_MAX_TIMER_MS;
+    15	}
+    16	
+    17	int validate_open(struct reader *r, struct link_params *p, const unsigned char **qname, size_t *qlen, uint32_t max_window)
+    18	{
+    19	    const unsigned char *name = rd_short_string(r, qlen);
+    20	    if (r->bad || !name_is_valid((const char *)name, *qlen))
+    21	        return E_MALFORMED;
+    22	    uint8_t role = rd_u8(r);
+    23	    uint32_t window = rd_u32(r);
+    24	    uint32_t vis = rd_u32(r);
+    25	    uint32_t txn_timeout = rd_u32(r);
+    26	    uint32_t credit = rd_u32(r);
+    27	    if (!rd_done(r))
+    28	        return E_MALFORMED;
+    29	    if (role != ROLE_PRODUCER && role != ROLE_CONSUMER)
+    30	        return E_ROLE;
+    31	    if (window == 0 || window > max_window)
+    32	        return E_LIMIT;
+    33	    if (!validate_timer_ms(vis, 0) || !validate_timer_ms(txn_timeout, 0))
+    34	        return E_LIMIT;
+    35	    if (credit > CREDIT_MAX)
+    36	        return E_LIMIT;
+    37	    p->role = role;
+    38	    p->window = window;
+    39	    p->visibility_ms = vis;
+    40	    p->txn_timeout_ms = txn_timeout;
+    41	    p->credit = credit;
+    42	    *qname = name;
+    43	    return 0;
+    44	}
+    45	
+    46	static int validate_range_set(const struct link *l, struct reader *r, uint8_t *count, uint32_t *first, uint32_t *last)
+    47	{
+    48	    uint8_t n = rd_u8(r);
+    49	    if (r->bad || n == 0 || n > PROTO_MAX_RANGES)
+    50	        return E_MALFORMED;
+    51	    *count = n;
+    52	    for (uint8_t i = 0; i < n; i++) {
+    53	        first[i] = rd_u32(r);
+    54	        last[i] = rd_u32(r);
+    55	        if (r->bad)
+    56	            return E_MALFORMED;
+    57	    }
+    58	    for (uint8_t i = 0; i < n; i++) {
+    59	        if (tag_gt(first[i], last[i]))
+    60	            return E_RANGE_ORDER;
+    61	        if (tag_geq(last[i], l->next))
+    62	            return E_UNDELIVERED;
+    63	        if (tag_lt(first[i], l->floor)) {
+    64	            uint32_t dist = l->floor - first[i];
+    65	            if (dist > PROTO_LOOKBACK_LIMIT)
+    66	                return E_LOOKBACK;
+    67	        }
+    68	    }
+    69	    return 0;
+    70	}
+    71	
+    72	int validate_settle(const struct link *l, struct reader *r, uint8_t type, struct settle_frame *f)
+    73	{
+    74	    uint32_t first[PROTO_MAX_RANGES];
+    75	    uint32_t last[PROTO_MAX_RANGES];
+    76	    uint8_t n = 0;
+    77	    int rc = validate_range_set(l, r, &n, first, last);
+    78	    if (rc)
+    79	        return rc;
+    80	    f->type = type;
+    81	    f->nranges = n;
+    82	    f->delay_ms = 0;
+    83	    if (type == FT_NACK) {
+    84	        f->delay_ms = rd_u32(r);
+    85	        if (r->bad || !validate_timer_ms(f->delay_ms, 1))
+    86	            return E_LIMIT;
+    87	    }
+    88	    if (!rd_done(r))
+    89	        return E_MALFORMED;
+    90	    for (uint8_t i = 0; i < n; i++) {
+    91	        f->r[i].first = first[i];
+    92	        f->r[i].last = last[i];
+    93	    }
+    94	    return 0;
+    95	}
+    96	
+    97	int validate_touch(const struct link *l, struct reader *r, struct settle_frame *f)
+    98	{
+    99	    uint32_t lo[PROTO_MAX_RANGES];
+   100	    uint32_t hi[PROTO_MAX_RANGES];
+   101	    uint8_t n = 0;
+   102	    int rc = validate_range_set(l, r, &n, lo, hi);
+   103	    if (rc)
+   104	        return rc;
+   105	    uint32_t extend = rd_u32(r);
+   106	    if (r->bad || !validate_timer_ms(extend, 0))
+   107	        return E_LIMIT;
+   108	    if (!rd_done(r))
+   109	        return E_MALFORMED;
+   110	    f->type = FT_TOUCH;
+   111	    f->nranges = n;
+   112	    f->delay_ms = extend;
+   113	    for (uint8_t i = 0; i < n; i++) {
+   114	        f->r[i].first = lo[i];
+   115	        f->r[i].last = hi[i];
+   116	    }
+   117	    return 0;
+   118	}
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ nl -ba src/ackset.c && echo '---' && nl -ba src/validate.c | head -n 85
+[?2004l     1	#include <string.h>
+     2	
+     3	#include <ackset.h>
+     4	
+     5	size_t ackset_bytes(uint32_t cap)
+     6	{
+     7	    return sizeof(struct ackset) + (size_t)cap * sizeof(struct tagrange);
+     8	}
+     9	
+    10	void ackset_init(struct ackset *s, uint32_t cap)
+    11	{
+    12	    s->n = 0;
+    13	    s->cap = cap;
+    14	}
+    15	
+    16	static size_t ackset_lower(const struct ackset *s, tag_t lo)
+    17	{
+    18	    size_t a = 0, b = s->n;
+    19	    while (a < b) {
+    20	        size_t m = a + (b - a) / 2;
+    21	        if (tag_lt(s->r[m].hi + 1, lo)) a = m + 1; else b = m;
+    22	    }
+    23	    return a;
+    24	}
+    25	
+    26	static size_t ackset_upper(const struct ackset *s, tag_t hi)
+    27	{
+    28	    size_t a = 0, b = s->n;
+    29	    while (a < b) {
+    30	        size_t m = a + (b - a) / 2;
+    31	        if (tag_gt(s->r[m].lo, hi + 1)) b = m; else a = m + 1;
+    32	    }
+    33	    return a;
+    34	}
+    35	
+    36	int ackset_add(struct ackset *s, tag_t lo, tag_t hi)
+    37	{
+    38	    size_t i = ackset_lower(s, lo);
+    39	    size_t j = ackset_upper(s, hi);
+    40	    size_t absorbed = j - i;
+    41	
+    42	    if (absorbed == 0) {
+    43	        if (s->n == s->cap) return -1;
+    44	        memmove(&s->r[i + 1], &s->r[i], (s->n - i) * sizeof s->r[0]);
+    45	        s->n++;
+    46	    } else {
+    47	        if (tag_lt(s->r[i].lo, lo))     lo = s->r[i].lo;
+    48	        if (tag_gt(s->r[j - 1].hi, hi)) hi = s->r[j - 1].hi;
+    49	        memmove(&s->r[i + 1], &s->r[j], (s->n - j) * sizeof s->r[0]);
+    50	        s->n -= (uint32_t)(absorbed - 1);
+    51	    }
+    52	    s->r[i].lo = lo;
+    53	    s->r[i].hi = hi;
+    54	    return 0;
+    55	}
+    56	
+    57	int ackset_contains(const struct ackset *s, tag_t t)
+    58	{
+    59	    size_t a = 0, b = s->n;
+    60	    while (a < b) {
+    61	        size_t m = a + (b - a) / 2;
+    62	        if (tag_lt(s->r[m].hi, t))
+    63	            a = m + 1;
+    64	        else if (tag_gt(s->r[m].lo, t))
+    65	            b = m;
+    66	        else
+    67	            return 1;
+    68	    }
+    69	    return 0;
+    70	}
+    71	
+    72	void ackset_pop_front(struct ackset *s)
+    73	{
+    74	    if (s->n == 0)
+    75	        return;
+    76	    memmove(&s->r[0], &s->r[1], (s->n - 1) * sizeof s->r[0]);
+    77	    s->n--;
+    78	}
+---
+     1	#include <validate.h>
+     2	
+     3	#include <credit.h>
+     4	#include <frame.h>
+     5	#include <link.h>
+     6	#include <proto.h>
+     7	#include <txn.h>
+     8	#include <util.h>
+     9	
+    10	int validate_timer_ms(uint32_t ms, int allow_zero)
+    11	{
+    12	    if (ms == 0)
+    13	        return allow_zero;
+    14	    return ms >= PROTO_MIN_TIMER_MS && ms <= PROTO_MAX_TIMER_MS;
+    15	}
+    16	
+    17	int validate_open(struct reader *r, struct link_params *p, const unsigned char **qname, size_t *qlen, uint32_t max_window)
+    18	{
+    19	    const unsigned char *name = rd_short_string(r, qlen);
+    20	    if (r->bad || !name_is_valid((const char *)name, *qlen))
+    21	        return E_MALFORMED;
+    22	    uint8_t role = rd_u8(r);
+    23	    uint32_t window = rd_u32(r);
+    24	    uint32_t vis = rd_u32(r);
+    25	    uint32_t txn_timeout = rd_u32(r);
+    26	    uint32_t credit = rd_u32(r);
+    27	    if (!rd_done(r))
+    28	        return E_MALFORMED;
+    29	    if (role != ROLE_PRODUCER && role != ROLE_CONSUMER)
+    30	        return E_ROLE;
+    31	    if (window == 0 || window > max_window)
+    32	        return E_LIMIT;
+    33	    if (!validate_timer_ms(vis, 0) || !validate_timer_ms(txn_timeout, 0))
+    34	        return E_LIMIT;
+    35	    if (credit > CREDIT_MAX)
+    36	        return E_LIMIT;
+    37	    p->role = role;
+    38	    p->window = window;
+    39	    p->visibility_ms = vis;
+    40	    p->txn_timeout_ms = txn_timeout;
+    41	    p->credit = credit;
+    42	    *qname = name;
+    43	    return 0;
+    44	}
+    45	
+    46	static int validate_range_set(const struct link *l, struct reader *r, uint8_t *count, uint32_t *first, uint32_t *last)
+    47	{
+    48	    uint8_t n = rd_u8(r);
+    49	    if (r->bad || n == 0 || n > PROTO_MAX_RANGES)
+    50	        return E_MALFORMED;
+    51	    *count = n;
+    52	    for (uint8_t i = 0; i < n; i++) {
+    53	        first[i] = rd_u32(r);
+    54	        last[i] = rd_u32(r);
+    55	        if (r->bad)
+    56	            return E_MALFORMED;
+    57	    }
+    58	    for (uint8_t i = 0; i < n; i++) {
+    59	        if (tag_gt(first[i], last[i]))
+    60	            return E_RANGE_ORDER;
+    61	        if (tag_geq(last[i], l->next))
+    62	            return E_UNDELIVERED;
+    63	        if (tag_lt(first[i], l->floor)) {
+    64	            uint32_t dist = l->floor - first[i];
+    65	            if (dist > PROTO_LOOKBACK_LIMIT)
+    66	                return E_LOOKBACK;
+    67	        }
+    68	    }
+    69	    return 0;
+    70	}
+    71	
+    72	int validate_settle(const struct link *l, struct reader *r, uint8_t type, struct settle_frame *f)
+    73	{
+    74	    uint32_t first[PROTO_MAX_RANGES];
+    75	    uint32_t last[PROTO_MAX_RANGES];
+    76	    uint8_t n = 0;
+    77	    int rc = validate_range_set(l, r, &n, first, last);
+    78	    if (rc)
+    79	        return rc;
+    80	    f->type = type;
+    81	    f->nranges = n;
+    82	    f->delay_ms = 0;
+    83	    if (type == FT_NACK) {
+    84	        f->delay_ms = rd_u32(r);
+    85	        if (r->bad || !validate_timer_ms(f->delay_ms, 1))
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ [Kcat -n src/ackset.c
+[?2004l     1	#include <string.h>
+     2	
+     3	#include <ackset.h>
+     4	
+     5	size_t ackset_bytes(uint32_t cap)
+     6	{
+     7	    return sizeof(struct ackset) + (size_t)cap * sizeof(struct tagrange);
+     8	}
+     9	
+    10	void ackset_init(struct ackset *s, uint32_t cap)
+    11	{
+    12	    s->n = 0;
+    13	    s->cap = cap;
+    14	}
+    15	
+    16	static size_t ackset_lower(const struct ackset *s, tag_t lo)
+    17	{
+    18	    size_t a = 0, b = s->n;
+    19	    while (a < b) {
+    20	        size_t m = a + (b - a) / 2;
+    21	        if (tag_lt(s->r[m].hi + 1, lo)) a = m + 1; else b = m;
+    22	    }
+    23	    return a;
+    24	}
+    25	
+    26	static size_t ackset_upper(const struct ackset *s, tag_t hi)
+    27	{
+    28	    size_t a = 0, b = s->n;
+    29	    while (a < b) {
+    30	        size_t m = a + (b - a) / 2;
+    31	        if (tag_gt(s->r[m].lo, hi + 1)) b = m; else a = m + 1;
+    32	    }
+    33	    return a;
+    34	}
+    35	
+    36	int ackset_add(struct ackset *s, tag_t lo, tag_t hi)
+    37	{
+    38	    size_t i = ackset_lower(s, lo);
+    39	    size_t j = ackset_upper(s, hi);
+    40	    size_t absorbed = j - i;
+    41	
+    42	    if (absorbed == 0) {
+    43	        if (s->n == s->cap) return -1;
+    44	        memmove(&s->r[i + 1], &s->r[i], (s->n - i) * sizeof s->r[0]);
+    45	        s->n++;
+    46	    } else {
+    47	        if (tag_lt(s->r[i].lo, lo))     lo = s->r[i].lo;
+    48	        if (tag_gt(s->r[j - 1].hi, hi)) hi = s->r[j - 1].hi;
+    49	        memmove(&s->r[i + 1], &s->r[j], (s->n - j) * sizeof s->r[0]);
+    50	        s->n -= (uint32_t)(absorbed - 1);
+    51	    }
+    52	    s->r[i].lo = lo;
+    53	    s->r[i].hi = hi;
+    54	    return 0;
+    55	}
+    56	
+    57	int ackset_contains(const struct ackset *s, tag_t t)
+    58	{
+    59	    size_t a = 0, b = s->n;
+    60	    while (a < b) {
+    61	        size_t m = a + (b - a) / 2;
+    62	        if (tag_lt(s->r[m].hi, t))
+    63	            a = m + 1;
+    64	        else if (tag_gt(s->r[m].lo, t))
+    65	            b = m;
+    66	        else
+    67	            return 1;
+    68	    }
+    69	    return 0;
+    70	}
+    71	
+    72	void ackset_pop_front(struct ackset *s)
+    73	{
+    74	    if (s->n == 0)
+    75	        return;
+    76	    memmove(&s->r[0], &s->r[1], (s->n - 1) * sizeof s->r[0]);
+    77	    s->n--;
+    78	}
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ cat -n include/proto.h
+[?2004l     1	#ifndef BRIMQ_PROTO_H
+     2	#define BRIMQ_PROTO_H
+     3	
+     4	#include <stdint.h>
+     5	
+     6	#define PROTO_VERSION        3
+     7	#define PROTO_HEADER_LEN     8
+     8	#define PROTO_MAX_FRAME      (1u << 20)
+     9	#define PROTO_MAX_BODY       (PROTO_MAX_FRAME - 64)
+    10	#define PROTO_MAX_WINDOW     1024u
+    11	#define PROTO_MAX_RANGES     16u
+    12	#define PROTO_MAX_LINKS      64u
+    13	#define PROTO_MAX_NAME       64u
+    14	#define PROTO_MAX_TOKEN      128u
+    15	
+    16	#define PROTO_LOOKBACK_LIMIT (0x80000000u - PROTO_MAX_WINDOW - 1u)
+    17	
+    18	#define PROTO_MIN_TIMER_MS   20u
+    19	#define PROTO_MAX_TIMER_MS   (1u << 30)
+    20	#define PROTO_TXN_MAX_FRAMES 64u
+    21	#define PROTO_TXN_SPAN       (1u << 30)
+    22	#define PROTO_DEDUP_WINDOW   4096u
+    23	
+    24	enum frame_type {
+    25	    FT_HELLO      = 0x01,
+    26	    FT_AUTH       = 0x02,
+    27	    FT_OPEN       = 0x03,
+    28	    FT_PUT        = 0x04,
+    29	    FT_DELIVER    = 0x05,
+    30	    FT_ACK        = 0x06,
+    31	    FT_NACK       = 0x07,
+    32	    FT_TOUCH      = 0x08,
+    33	    FT_CREDIT     = 0x09,
+    34	    FT_STAT       = 0x0a,
+    35	    FT_PING       = 0x0b,
+    36	    FT_DETACH     = 0x0c,
+    37	    FT_TXN_BEGIN  = 0x0d,
+    38	    FT_TXN_COMMIT = 0x0e,
+    39	    FT_TXN_ABORT  = 0x0f,
+    40	    FT_TXN_END    = 0x10,
+    41	    FT_STATB      = 0x11,
+    42	    FT_STATQ      = 0x12,
+    43	    FT_OK         = 0x40,
+    44	    FT_ERROR      = 0x41,
+    45	    FT_STATR      = 0x42,
+    46	    FT_PONG       = 0x43,
+    47	    FT_WELCOME    = 0x44,
+    48	    FT_STATBR     = 0x45,
+    49	    FT_STATQR     = 0x46,
+    50	};
+    51	
+    52	enum link_role {
+    53	    ROLE_PRODUCER = 1,
+    54	    ROLE_CONSUMER = 2,
+    55	};
+    56	
+    57	#define FLAG_DETACH_COMMIT 0x01
+    58	#define FLAG_OK_DUPLICATE  0x01
+    59	
+    60	enum txn_end_reason {
+    61	    TXN_END_TIMEOUT = 1,
+    62	    TXN_END_SPAN    = 2,
+    63	};
+    64	
+    65	enum proto_error {
+    66	    E_MALFORMED     = 1,
+    67	    E_UNSUPPORTED   = 2,
+    68	    E_AUTH          = 3,
+    69	    E_NO_QUEUE      = 4,
+    70	    E_LINK_STATE    = 5,
+    71	    E_ROLE          = 6,
+    72	    E_RANGE_ORDER   = 7,
+    73	    E_UNDELIVERED   = 8,
+    74	    E_LOOKBACK      = 9,
+    75	    E_TXN_STATE     = 10,
+    76	    E_TXN_FULL      = 11,
+    77	    E_TOO_LARGE     = 12,
+    78	    E_LIMIT         = 13,
+    79	    E_STALE_SEQ     = 14,
+    80	    E_NOT_IN_FLIGHT = 15,
+    81	    E_QUEUE_FULL    = 16,
+    82	    E_INTERNAL      = 17,
+    83	};
+    84	
+    85	const char *proto_error_text(int code);
+    86	
+    87	#endif
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ cat -n src/txn.c
+[?2004l     1	#include <stddef.h>
+     2	#include <stdlib.h>
+     3	#include <string.h>
+     4	
+     5	#include <broker.h>
+     6	#include <conn.h>
+     7	#include <link.h>
+     8	#include <log.h>
+     9	#include <queue.h>
+    10	#include <txn.h>
+    11	
+    12	int txn_begin(struct link *l)
+    13	{
+    14	    if (l->txn)
+    15	        return E_TXN_STATE;
+    16	    struct txn *t = xcalloc(1, sizeof *t);
+    17	    t->link = l;
+    18	    t->start_next = l->next;
+    19	    timer_init(&t->t, txn_timeout_fire);
+    20	    timer_arm(&g_broker.wheel, &t->t, l->txn_timeout_ms);
+    21	    l->txn = t;
+    22	    return 0;
+    23	}
+    24	
+    25	int txn_hold(struct link *l, const struct settle_frame *f)
+    26	{
+    27	    struct txn *t = l->txn;
+    28	    if (!t)
+    29	        return E_TXN_STATE;
+    30	    if (t->nframes >= PROTO_TXN_MAX_FRAMES)
+    31	        return E_TXN_FULL;
+    32	    t->frames[t->nframes++] = *f;
+    33	    return 0;
+    34	}
+    35	
+    36	int settle_frame_apply(struct link *l, const struct settle_frame *f)
+    37	{
+    38	    struct disposition d;
+    39	    d.kind = f->type == FT_NACK ? DISP_RETURN : DISP_ACCEPT;
+    40	    d.delay_ms = f->delay_ms;
+    41	    for (uint8_t i = 0; i < f->nranges; i++) {
+    42	        int rc = link_settle(l, f->r[i].first, f->r[i].last, &d);
+    43	        if (rc < 0)
+    44	            return rc;
+    45	        if (f->type == FT_NACK)
+    46	            l->st.returned++;
+    47	    }
+    48	    return 0;
+    49	}
+    50	
+    51	int txn_commit(struct link *l)
+    52	{
+    53	    struct txn *t = l->txn;
+    54	    if (!t)
+    55	        return E_TXN_STATE;
+    56	    timer_cancel(&g_broker.wheel, &t->t);
+    57	    l->txn = NULL;
+    58	    for (uint32_t i = 0; i < t->nframes; i++) {
+    59	        int rc = settle_frame_apply(l, &t->frames[i]);
+    60	        if (rc < 0) {
+    61	            free(t);
+    62	            return rc;
+    63	        }
+    64	    }
+    65	    free(t);
+    66	    return 0;
+    67	}
+    68	
+    69	void txn_abort(struct link *l)
+    70	{
+    71	    struct txn *t = l->txn;
+    72	    if (!t)
+    73	        return;
+    74	    timer_cancel(&g_broker.wheel, &t->t);
+    75	    l->txn = NULL;
+    76	    free(t);
+    77	}
+    78	
+    79	void txn_note_delivery(struct link *l)
+    80	{
+    81	    struct txn *t = l->txn;
+    82	    if (!t)
+    83	        return;
+    84	    if ((uint32_t)(l->next - t->start_next) >= PROTO_TXN_SPAN) {
+    85	        txn_abort(l);
+    86	        conn_send_txn_end(l->conn, l->id, TXN_END_SPAN);
+    87	    }
+    88	}
+    89	
+    90	int txn_open(const struct link *l)
+    91	{
+    92	    return l->txn != NULL;
+    93	}
+    94	
+    95	uint32_t txn_held(const struct link *l)
+    96	{
+    97	    return l->txn ? l->txn->nframes : 0;
+    98	}
+    99	
+   100	void txn_timeout_fire(struct timer *timer)
+   101	{
+   102	    struct txn *t = (struct txn *)((char *)timer - offsetof(struct txn, t));
+   103	    struct link *l = t->link;
+   104	    if (l->txn != t)
+   105	        return;
+   106	    l->txn = NULL;
+   107	    free(t);
+   108	    conn_send_txn_end(l->conn, l->id, TXN_END_TIMEOUT);
+   109	}
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ nl -ba src/txn.c | sed -n '1,72p'
+[?2004l     1	#include <stddef.h>
+     2	#include <stdlib.h>
+     3	#include <string.h>
+     4	
+     5	#include <broker.h>
+     6	#include <conn.h>
+     7	#include <link.h>
+     8	#include <log.h>
+     9	#include <queue.h>
+    10	#include <txn.h>
+    11	
+    12	int txn_begin(struct link *l)
+    13	{
+    14	    if (l->txn)
+    15	        return E_TXN_STATE;
+    16	    struct txn *t = xcalloc(1, sizeof *t);
+    17	    t->link = l;
+    18	    t->start_next = l->next;
+    19	    timer_init(&t->t, txn_timeout_fire);
+    20	    timer_arm(&g_broker.wheel, &t->t, l->txn_timeout_ms);
+    21	    l->txn = t;
+    22	    return 0;
+    23	}
+    24	
+    25	int txn_hold(struct link *l, const struct settle_frame *f)
+    26	{
+    27	    struct txn *t = l->txn;
+    28	    if (!t)
+    29	        return E_TXN_STATE;
+    30	    if (t->nframes >= PROTO_TXN_MAX_FRAMES)
+    31	        return E_TXN_FULL;
+    32	    t->frames[t->nframes++] = *f;
+    33	    return 0;
+    34	}
+    35	
+    36	int settle_frame_apply(struct link *l, const struct settle_frame *f)
+    37	{
+    38	    struct disposition d;
+    39	    d.kind = f->type == FT_NACK ? DISP_RETURN : DISP_ACCEPT;
+    40	    d.delay_ms = f->delay_ms;
+    41	    for (uint8_t i = 0; i < f->nranges; i++) {
+    42	        int rc = link_settle(l, f->r[i].first, f->r[i].last, &d);
+    43	        if (rc < 0)
+    44	            return rc;
+    45	        if (f->type == FT_NACK)
+    46	            l->st.returned++;
+    47	    }
+    48	    return 0;
+    49	}
+    50	
+    51	int txn_commit(struct link *l)
+    52	{
+    53	    struct txn *t = l->txn;
+    54	    if (!t)
+    55	        return E_TXN_STATE;
+    56	    timer_cancel(&g_broker.wheel, &t->t);
+    57	    l->txn = NULL;
+    58	    for (uint32_t i = 0; i < t->nframes; i++) {
+    59	        int rc = settle_frame_apply(l, &t->frames[i]);
+    60	        if (rc < 0) {
+    61	            free(t);
+    62	            return rc;
+    63	        }
+    64	    }
+    65	    free(t);
+    66	    return 0;
+    67	}
+    68	
+    69	void txn_abort(struct link *l)
+    70	{
+    71	    struct txn *t = l->txn;
+    72	    if (!t)
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ [Knl -ba src/link.c | sed -n '1,90p'
+[?2004l     1	#include <stdlib.h>
+     2	#include <string.h>
+     3	
+     4	#include <ackset.h>
+     5	#include <arena.h>
+     6	#include <broker.h>
+     7	#include <conn.h>
+     8	#include <link.h>
+     9	#include <log.h>
+    10	#include <msg.h>
+    11	#include <queue.h>
+    12	#include <txn.h>
+    13	#include <util.h>
+    14	
+    15	static uint32_t window_cap(uint32_t window)
+    16	{
+    17	    return window / 2u + 1u;
+    18	}
+    19	
+    20	struct link *link_open(struct conn *c, uint16_t id, struct queue *q, const struct link_params *p)
+    21	{
+    22	    uint32_t cap = window_cap(p->window);
+    23	    size_t asz = p->role == ROLE_CONSUMER ? ackset_bytes(cap) : 0;
+    24	    size_t rsz = p->role == ROLE_CONSUMER ? inflight_ring_bytes(p->window) : 0;
+    25	    size_t need = sizeof(struct link) + asz + rsz + 64;
+    26	    struct arena *a = arena_new(need);
+    27	    if (!a)
+    28	        return NULL;
+    29	    struct link *l = arena_alloc(a, sizeof *l);
+    30	    if (!l) {
+    31	        arena_free(a);
+    32	        return NULL;
+    33	    }
+    34	    memset(l, 0, sizeof *l);
+    35	    l->arena = a;
+    36	    l->conn = c;
+    37	    l->id = id;
+    38	    l->role = p->role;
+    39	    l->queue = q;
+    40	    l->window = p->window;
+    41	    l->visibility_ms = p->visibility_ms;
+    42	    l->txn_timeout_ms = p->txn_timeout_ms;
+    43	    l->floor = broker_first_tag();
+    44	    l->next = l->floor;
+    45	    credit_init(&l->credit, p->credit ? p->credit : CREDIT_UNLIMITED);
+    46	    l->dedup = xcalloc(1, sizeof *l->dedup);
+    47	    dedup_init(l->dedup);
+    48	    if (p->role == ROLE_CONSUMER) {
+    49	        l->acked = arena_alloc(a, asz);
+    50	        l->ring = arena_alloc(a, rsz);
+    51	        if (!l->acked || !l->ring) {
+    52	            free(l->dedup);
+    53	            arena_free(a);
+    54	            return NULL;
+    55	        }
+    56	        ackset_init(l->acked, cap);
+    57	        memset(l->ring, 0, rsz);
+    58	        queue_attach(q, l);
+    59	    }
+    60	    return l;
+    61	}
+    62	
+    63	void link_close(struct link *l)
+    64	{
+    65	    if (!l)
+    66	        return;
+    67	    if (l->txn)
+    68	        txn_abort(l);
+    69	    if (l->queue && l->role == ROLE_CONSUMER) {
+    70	        inflight_drain(l);
+    71	        queue_detach(l->queue, l);
+    72	    }
+    73	    free(l->dedup);
+    74	    struct arena *a = l->arena;
+    75	    arena_free(a);
+    76	}
+    77	
+    78	unsigned link_off(const struct link *l, tag_t t)
+    79	{
+    80	    if (tag_lt(t, l->floor))
+    81	        return 0;
+    82	    uint32_t d = t - l->floor;
+    83	    if (d > l->window)
+    84	        return l->window;
+    85	    return d;
+    86	}
+    87	
+    88	void link_advance_floor(struct link *l)
+    89	{
+    90	    while (l->acked && l->acked->n > 0 && tag_lt(l->acked->r[0].hi, l->floor))
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ [Knl -ba src/link.c | sed -n '1,55p'
+[?2004l     1	#include <stdlib.h>
+     2	#include <string.h>
+     3	
+     4	#include <ackset.h>
+     5	#include <arena.h>
+     6	#include <broker.h>
+     7	#include <conn.h>
+     8	#include <link.h>
+     9	#include <log.h>
+    10	#include <msg.h>
+    11	#include <queue.h>
+    12	#include <txn.h>
+    13	#include <util.h>
+    14	
+    15	static uint32_t window_cap(uint32_t window)
+    16	{
+    17	    return window / 2u + 1u;
+    18	}
+    19	
+    20	struct link *link_open(struct conn *c, uint16_t id, struct queue *q, const struct link_params *p)
+    21	{
+    22	    uint32_t cap = window_cap(p->window);
+    23	    size_t asz = p->role == ROLE_CONSUMER ? ackset_bytes(cap) : 0;
+    24	    size_t rsz = p->role == ROLE_CONSUMER ? inflight_ring_bytes(p->window) : 0;
+    25	    size_t need = sizeof(struct link) + asz + rsz + 64;
+    26	    struct arena *a = arena_new(need);
+    27	    if (!a)
+    28	        return NULL;
+    29	    struct link *l = arena_alloc(a, sizeof *l);
+    30	    if (!l) {
+    31	        arena_free(a);
+    32	        return NULL;
+    33	    }
+    34	    memset(l, 0, sizeof *l);
+    35	    l->arena = a;
+    36	    l->conn = c;
+    37	    l->id = id;
+    38	    l->role = p->role;
+    39	    l->queue = q;
+    40	    l->window = p->window;
+    41	    l->visibility_ms = p->visibility_ms;
+    42	    l->txn_timeout_ms = p->txn_timeout_ms;
+    43	    l->floor = broker_first_tag();
+    44	    l->next = l->floor;
+    45	    credit_init(&l->credit, p->credit ? p->credit : CREDIT_UNLIMITED);
+    46	    l->dedup = xcalloc(1, sizeof *l->dedup);
+    47	    dedup_init(l->dedup);
+    48	    if (p->role == ROLE_CONSUMER) {
+    49	        l->acked = arena_alloc(a, asz);
+    50	        l->ring = arena_alloc(a, rsz);
+    51	        if (!l->acked || !l->ring) {
+    52	            free(l->dedup);
+    53	            arena_free(a);
+    54	            return NULL;
+    55	        }
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ [Knl -ba src/link.c | sed -n '88,171p'
+[?2004l    88	void link_advance_floor(struct link *l)
+    89	{
+    90	    while (l->acked && l->acked->n > 0 && tag_lt(l->acked->r[0].hi, l->floor))
+    91	        ackset_pop_front(l->acked);
+    92	    while (l->acked && l->acked->n > 0 &&
+    93	           tag_leq(l->acked->r[0].lo, l->floor) &&
+    94	           tag_geq(l->acked->r[0].hi, l->floor)) {
+    95	        l->floor = l->acked->r[0].hi + 1;
+    96	        ackset_pop_front(l->acked);
+    97	        while (l->acked->n > 0 && tag_lt(l->acked->r[0].hi, l->floor))
+    98	            ackset_pop_front(l->acked);
+    99	    }
+   100	}
+   101	
+   102	int link_settle(struct link *l, tag_t first, tag_t last, const struct disposition *d)
+   103	{
+   104	    if (tag_gt(first, last))
+   105	        return ERR_PROTO;
+   106	    if (tag_geq(last, l->next))
+   107	        return ERR_PROTO;
+   108	    if (tag_lt(last, l->floor)) {
+   109	        l->st.ack_stale++;
+   110	        return 0;
+   111	    }
+   112	    struct disposition fallback = { DISP_ACCEPT, 0 };
+   113	    inflight_release(l, link_off(l, first), link_off(l, last), d ? d : &fallback);
+   114	    if (first == l->floor)
+   115	        l->floor = last + 1;
+   116	    else if (ackset_add(l->acked, first, last) < 0)
+   117	        return ERR_INTERNAL;
+   118	    link_advance_floor(l);
+   119	    l->st.accepted++;
+   120	    return 0;
+   121	}
+   122	
+   123	int link_can_deliver(const struct link *l)
+   124	{
+   125	    if (!l || !l->conn || l->role != ROLE_CONSUMER)
+   126	        return 0;
+   127	    if (!credit_available(&l->credit))
+   128	        return 0;
+   129	    if ((uint32_t)(l->next - l->floor) >= l->window)
+   130	        return 0;
+   131	    if (conn_congested(l->conn))
+   132	        return 0;
+   133	    return 1;
+   134	}
+   135	
+   136	void link_deliver(struct link *l, struct msg *m)
+   137	{
+   138	    if (!link_can_deliver(l)) {
+   139	        queue_push_front(l->queue, m);
+   140	        return;
+   141	    }
+   142	    tag_t t = l->next++;
+   143	    if (l->txn)
+   144	        txn_note_delivery(l);
+   145	    inflight_put(l, t, m);
+   146	    l->st.delivered++;
+   147	    if (m->redeliveries)
+   148	        l->st.redelivered++;
+   149	    credit_take(&l->credit);
+   150	    conn_send_deliver(l->conn, l->id, t, m->redeliveries, m->body, m->len);
+   151	    if (m->redeliveries < 0xffffu)
+   152	        m->redeliveries++;
+   153	    conn_flush_soon(l->conn);
+   154	}
+   155	
+   156	void link_retire(struct link *l, tag_t t, int kind)
+   157	{
+   158	    struct disposition d = { kind, 0 };
+   159	    if (link_settle(l, t, t, &d) < 0)
+   160	        log_warn("retirement failed for tag %u", t);
+   161	}
+   162	
+   163	uint32_t link_runs(const struct link *l)
+   164	{
+   165	    return l->acked ? l->acked->n : 0;
+   166	}
+   167	
+   168	uint32_t link_outstanding(const struct link *l)
+   169	{
+   170	    return l->ring ? inflight_count((struct link *)l) : 0;
+   171	}
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ [Kcat -n include/inflight.h include/link.h
+[?2004l     1	#ifndef BRIMQ_INFLIGHT_H
+     2	#define BRIMQ_INFLIGHT_H
+     3	
+     4	#include <stdint.h>
+     5	#include "tag.h"
+     6	#include "timer.h"
+     7	
+     8	struct msg;
+     9	struct link;
+    10	
+    11	enum disposition_kind {
+    12	    DISP_ACCEPT  = 1,
+    13	    DISP_RETURN  = 2,
+    14	    DISP_EXPIRED = 3,
+    15	    DISP_DEAD    = 4,
+    16	    DISP_DETACH  = 5,
+    17	};
+    18	
+    19	struct disposition {
+    20	    int kind;
+    21	    uint32_t delay_ms;
+    22	};
+    23	
+    24	struct inflight {
+    25	    struct msg *m;
+    26	    struct link *link;
+    27	    tag_t tag;
+    28	    tick_t vis_due;
+    29	    uint8_t live;
+    30	    int disp_kind;
+    31	    uint32_t disp_delay;
+    32	    struct timer t;
+    33	};
+    34	
+    35	size_t inflight_ring_bytes(uint32_t window);
+    36	void inflight_put(struct link *l, tag_t t, struct msg *m);
+    37	void inflight_release(struct link *l, unsigned a, unsigned b, const struct disposition *d);
+    38	unsigned inflight_touch(struct link *l, unsigned a, unsigned b, uint32_t extend_ms);
+    39	uint32_t inflight_count(struct link *l);
+    40	void inflight_drain(struct link *l);
+    41	void inflight_timer_fire(struct timer *t);
+    42	
+    43	#endif
+    44	#ifndef BRIMQ_LINK_H
+    45	#define BRIMQ_LINK_H
+    46	
+    47	#include <stdint.h>
+    48	#include "tag.h"
+    49	#include "credit.h"
+    50	#include "dedup.h"
+    51	#include "inflight.h"
+    52	
+    53	struct conn;
+    54	struct queue;
+    55	struct arena;
+    56	struct ackset;
+    57	struct txn;
+    58	
+    59	enum {
+    60	    ERR_PROTO    = -1,
+    61	    ERR_INTERNAL = -2,
+    62	};
+    63	
+    64	struct link_stats {
+    65	    uint64_t delivered;
+    66	    uint64_t redelivered;
+    67	    uint64_t accepted;
+    68	    uint64_t returned;
+    69	    uint64_t retired_expired;
+    70	    uint64_t retired_dead;
+    71	    uint64_t ack_stale;
+    72	    uint64_t touched;
+    73	    uint64_t published;
+    74	    uint64_t duplicates;
+    75	};
+    76	
+    77	struct link_params {
+    78	    uint8_t role;
+    79	    uint32_t window;
+    80	    uint32_t visibility_ms;
+    81	    uint32_t txn_timeout_ms;
+    82	    uint32_t credit;
+    83	};
+    84	
+    85	struct link {
+    86	    struct conn *conn;
+    87	    uint16_t id;
+    88	    uint8_t role;
+    89	    struct queue *queue;
+    90	    struct arena *arena;
+    91	    tag_t floor;
+    92	    tag_t next;
+    93	    uint32_t window;
+    94	    uint32_t visibility_ms;
+    95	    uint32_t txn_timeout_ms;
+    96	    struct ackset *acked;
+    97	    struct inflight *ring;
+    98	    uint32_t ring_head;
+    99	    tag_t ring_floor;
+   100	    struct credit credit;
+   101	    struct dedup *dedup;
+   102	    struct txn *txn;
+   103	    struct link_stats st;
+   104	    struct link *qnext;
+   105	    struct link **qpprev;
+   106	};
+   107	
+   108	struct link *link_open(struct conn *c, uint16_t id, struct queue *q, const struct link_params *p);
+   109	void link_close(struct link *l);
+   110	unsigned link_off(const struct link *l, tag_t t);
+   111	int link_settle(struct link *l, tag_t first, tag_t last, const struct disposition *d);
+   112	void link_advance_floor(struct link *l);
+   113	int link_can_deliver(const struct link *l);
+   114	void link_deliver(struct link *l, struct msg *m);
+   115	void link_retire(struct link *l, tag_t t, int kind);
+   116	uint32_t link_runs(const struct link *l);
+   117	uint32_t link_outstanding(const struct link *l);
+   118	
+   119	#endif
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ [Knl -ba src/inflight.c | sed -n '1,90p'
+[?2004l     1	#include <stddef.h>
+     2	#include <string.h>
+     3	
+     4	#include <arena.h>
+     5	#include <broker.h>
+     6	#include <delay.h>
+     7	#include <inflight.h>
+     8	#include <link.h>
+     9	#include <msg.h>
+    10	#include <queue.h>
+    11	#include <util.h>
+    12	
+    13	static uint32_t ring_size(const struct link *l)
+    14	{
+    15	    uint32_t n = l->window + 1u;
+    16	    uint32_t p = 1u;
+    17	    while (p < n)
+    18	        p <<= 1u;
+    19	    return p;
+    20	}
+    21	
+    22	size_t inflight_ring_bytes(uint32_t window)
+    23	{
+    24	    uint32_t n = window + 1u;
+    25	    uint32_t p = 1u;
+    26	    while (p < n)
+    27	        p <<= 1u;
+    28	    return (size_t)p * sizeof(struct inflight);
+    29	}
+    30	
+    31	static void arm_slot(struct inflight *s, tick_t now)
+    32	{
+    33	    tick_t due = s->vis_due;
+    34	    if (s->m->has_ttl && tick_lt(s->m->ttl_due, due))
+    35	        due = s->m->ttl_due;
+    36	    if (tick_leq(due, now))
+    37	        due = now + 1;
+    38	    timer_arm_at(&g_broker.wheel, &s->t, due);
+    39	}
+    40	
+    41	
+    42	
+    43	static void retire_slot(struct inflight *s)
+    44	{
+    45	    if (!s->live)
+    46	        return;
+    47	    timer_cancel(&g_broker.wheel, &s->t);
+    48	    s->live = 0;
+    49	    struct msg *m = s->m;
+    50	    s->m = NULL;
+    51	    if (!m)
+    52	        return;
+    53	    switch (s->disp_kind) {
+    54	    case DISP_ACCEPT:
+    55	        msg_unref(m);
+    56	        break;
+    57	    case DISP_RETURN:
+    58	        if (s->disp_delay)
+    59	            delay_hold(s->link->queue, m, s->disp_delay);
+    60	        else {
+    61	            s->link->queue->st.requeued++;
+    62	            queue_push_front(s->link->queue, m);
+    63	        }
+    64	        break;
+    65	    case DISP_EXPIRED:
+    66	    case DISP_DETACH:
+    67	        s->link->queue->st.requeued++;
+    68	        queue_push_back(s->link->queue, m);
+    69	        break;
+    70	    case DISP_DEAD:
+    71	    default:
+    72	        g_broker.st.messages_dropped++;
+    73	        msg_unref(m);
+    74	        break;
+    75	    }
+    76	}
+    77	
+    78	void inflight_put(struct link *l, tag_t t, struct msg *m)
+    79	{
+    80	    struct inflight *s = &l->ring[t % ring_size(l)];
+    81	    if (s->live)
+    82	        retire_slot(s);
+    83	    s->m = m;
+    84	    s->link = l;
+    85	    s->tag = t;
+    86	    s->disp_kind = 0;
+    87	    s->disp_delay = 0;
+    88	    s->vis_due = broker_now() + timer_cap_delay(l->visibility_ms);
+    89	    s->live = 1;
+    90	    timer_init(&s->t, inflight_timer_fire);
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ [Knl -ba src/inflight.c | sed -n '90,171p'
+[?2004l    90	    timer_init(&s->t, inflight_timer_fire);
+    91	    arm_slot(s, broker_now());
+    92	}
+    93	
+    94	void inflight_release(struct link *l, unsigned a, unsigned b, const struct disposition *d)
+    95	{
+    96	    uint32_t n = ring_size(l);
+    97	    if (a > l->window)
+    98	        a = l->window;
+    99	    if (b > l->window)
+   100	        b = l->window;
+   101	    for (unsigned off = a; off <= b && off < n; off++) {
+   102	        tag_t t = l->floor + off;
+   103	        struct inflight *s = &l->ring[t % n];
+   104	        if (!s->live || s->tag != t)
+   105	            continue;
+   106	        s->disp_kind = d ? d->kind : DISP_ACCEPT;
+   107	        s->disp_delay = d ? d->delay_ms : 0;
+   108	        retire_slot(s);
+   109	    }
+   110	}
+   111	
+   112	unsigned inflight_touch(struct link *l, unsigned a, unsigned b, uint32_t extend_ms)
+   113	{
+   114	    unsigned n = ring_size(l), count = 0;
+   115	    tick_t now = broker_now();
+   116	    for (unsigned off = a; off <= b && off < n; off++) {
+   117	        tag_t t = l->floor + off;
+   118	        struct inflight *s = &l->ring[t % n];
+   119	        if (!s->live || s->tag != t)
+   120	            continue;
+   121	        s->vis_due = now + timer_cap_delay(extend_ms);
+   122	        arm_slot(s, now);
+   123	        count++;
+   124	    }
+   125	    return count;
+   126	}
+   127	
+   128	uint32_t inflight_count(struct link *l)
+   129	{
+   130	    uint32_t count = 0;
+   131	    for (uint32_t i = 0; i < ring_size(l); i++)
+   132	        if (l->ring[i].live)
+   133	            count++;
+   134	    return count;
+   135	}
+   136	
+   137	void inflight_drain(struct link *l)
+   138	{
+   139	    for (uint32_t i = 0; i < ring_size(l); i++) {
+   140	        struct inflight *s = &l->ring[i];
+   141	        if (!s->live)
+   142	            continue;
+   143	        timer_cancel(&g_broker.wheel, &s->t);
+   144	        s->live = 0;
+   145	        struct msg *m = s->m;
+   146	        s->m = NULL;
+   147	        if (m) {
+   148	            l->queue->st.requeued++;
+   149	            queue_push_back(l->queue, m);
+   150	        }
+   151	    }
+   152	}
+   153	
+   154	void inflight_timer_fire(struct timer *t)
+   155	{
+   156	    struct inflight *s = (struct inflight *)((char *)t - offsetof(struct inflight, t));
+   157	    if (!s->live)
+   158	        return;
+   159	    tick_t now = broker_now();
+   160	    if (s->m && msg_expired(s->m, now)) {
+   161	        s->link->st.retired_dead++;
+   162	        link_retire(s->link, s->tag, DISP_DEAD);
+   163	        return;
+   164	    }
+   165	    if (tick_leq(s->vis_due, now)) {
+   166	        s->link->st.retired_expired++;
+   167	        link_retire(s->link, s->tag, DISP_EXPIRED);
+   168	        return;
+   169	    }
+   170	    arm_slot(s, now);
+   171	}
+[?2004h[01;32magent@c53a121c608b[00m:[01;34m/testbed[00m$ [K

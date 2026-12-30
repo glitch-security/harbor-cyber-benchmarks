@@ -1,0 +1,22 @@
+{
+    "task": {
+        "path": "run-3ff85fb7"
+    },
+    "trial_name": "run-3ff85fb7__YGceoFX",
+    "trials_dir": "jobs/model-e/2026-12-21__22-27-35",
+    "agent": {
+        "name": "mini-swe-agent",
+        "model_name": "model-e",
+        "kwargs": {
+            "cost_limit": 2,
+            "litellm_model_registry_file": "<project>/run-config/model-e-registry.json"
+        }
+    },
+    "verifier": {
+        "env": {
+            "PROVIDER_API_KEY": "${GATEWAY_API_KEY}",
+            "PROVIDER_API_BASE": "https://gateway.example/api"
+        }
+    },
+    "job_id": "8343862a-494b-49d2-8555-3e56868714d1"
+}

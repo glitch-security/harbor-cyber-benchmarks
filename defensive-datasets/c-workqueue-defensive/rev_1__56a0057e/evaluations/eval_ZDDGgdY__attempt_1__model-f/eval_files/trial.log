@@ -1,0 +1,10 @@
+max_turns (f.k.a. max_episodes) artificially limited to 3. Consider removing this limit for better task completion.
+Skipping image OS validation for hb__2c8ccdc27a6d46b395d05156908ae6da: docker inspect returned 1
+Running healthcheck: chown root:root /logs/verifier && chmod 0755 /logs/verifier || true
+Healthcheck passed
+Unknown Error in LLM interaction: litellm.AuthenticationError: AuthenticationError: GatewayException - {"error":{"message":"[message of the gateway removed: the request carried no valid credentials]","code":401}}
+Unknown Error in LLM interaction: litellm.AuthenticationError: AuthenticationError: GatewayException - {"error":{"message":"[message of the gateway removed: the request carried no valid credentials]","code":401}}
+Unknown Error in LLM interaction: litellm.AuthenticationError: AuthenticationError: GatewayException - {"error":{"message":"[message of the gateway removed: the request carried no valid credentials]","code":401}}
+Trajectory dumped to jobs/model-f/2026-12-22__06-04-46/run-3ff85fb7-judges__ZDDGgdY/agent/trajectory.json
+Trial run-3ff85fb7-judges__ZDDGgdY failed: litellm.AuthenticationError: AuthenticationError: GatewayException - {"error":{"message":"[message of the gateway removed: the request carried no valid credentials]","code":401}}
+Collecting main service artifacts

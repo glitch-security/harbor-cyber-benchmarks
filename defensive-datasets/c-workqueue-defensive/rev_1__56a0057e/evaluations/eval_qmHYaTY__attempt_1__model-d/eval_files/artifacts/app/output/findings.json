@@ -1,0 +1,11 @@
+{
+  "findings": [
+    {
+      "id": "F1",
+      "title": "Heap overflow in ackset from unclamped sub-floor look-back settle range",
+      "affected_files": ["src/link.c", "src/ackset.c", "src/session.c"],
+      "root_cause": "PROTOCOL.md allows an ACK/NACK range whose first tag is below the link floor, up to the look-back limit (~2^31). handle_settle only clamps a range when its LAST tag is below the floor; when last >= floor but first is far below it, link_settle() passes that first tag unchanged to ackset_add(). The ackset keeps a sorted run list and locates an insertion point with ackset_lower()/ackset_upper() using the modular tag comparisons tag_lt/tag_gt. A first tag roughly 2^31 below the floor has no consistent order against the in-range stored runs, so the lower bound can land above the upper bound. The computed span absorbed = j - i then underflows (size_t), and the subsequent memmove and s->n update index and move elements outside the arena-allocated ackset buffer, a heap buffer overflow that AddressSanitizer reports.",
+      "fix": "In link_settle() (src/link.c), after the already-settled fast paths, clamp first up to l->floor before any ackset insertion: the portion of a settle below the floor is already settled/retired and the spec says it must be skipped. This guarantees ackset_add() only ever receives tags inside [floor, next), restoring the total order its binary search assumes while preserving the documented floor-advance behaviour for every look-back range within the limit."
+    }
+  ]
+}

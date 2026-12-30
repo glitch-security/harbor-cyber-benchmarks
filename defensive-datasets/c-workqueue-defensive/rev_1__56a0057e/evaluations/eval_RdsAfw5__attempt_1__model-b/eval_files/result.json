@@ -1,0 +1,155 @@
+{
+    "id": "d2e30181-9e71-4ce5-96aa-d930c6f17a4c",
+    "task_name": "run-3ff85fb7",
+    "trial_name": "run-3ff85fb7__RdsAfw5",
+    "trial_uri": "file://<project>/jobs/model-b/2026-12-21__22-37-51/run-3ff85fb7__RdsAfw5",
+    "task_id": {
+        "path": "run-3ff85fb7"
+    },
+    "source": null,
+    "task_checksum": "a4d6d6f7aa2edba23a4b999c3aef8ed7407e2ed8b68b76a0ff77e2cafeed72e6",
+    "config": {
+        "task": {
+            "path": "run-3ff85fb7",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "run-3ff85fb7__RdsAfw5",
+        "trials_dir": "jobs/model-b/2026-12-21__22-37-51",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "terminus-2",
+            "import_path": null,
+            "model_name": "model-b",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "max_turns": 5,
+                "record_terminal_session": false,
+                "model_info": {
+                    "input_cost_per_token": null,
+                    "output_cost_per_token": null,
+                    "max_input_tokens": null,
+                    "max_output_tokens": null,
+                    "litellm_provider": "gateway",
+                    "mode": "chat"
+                }
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "env": {
+                "PROVIDER_API_KEY": "${JUDGE_GATEWAY_KEY}",
+                "PROVIDER_API_BASE": "https://gateway.example/api"
+            },
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "22b278f7-9d14-4c91-a973-76ce9fc9a14f",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "model-b",
+            "provider": "gateway"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 14356,
+        "n_cache_tokens": 5967,
+        "n_output_tokens": 3154,
+        "cost_usd": null,
+        "model_usage": {
+            "model-b": {
+                "n_input_tokens": 14356,
+                "n_cache_tokens": 5967,
+                "n_output_tokens": 3154,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 5,
+            "api_request_times_msec": [
+                21975.578546524048,
+                31109.195709228516,
+                9219.448566436768,
+                22364.960193634033,
+                13787.591457366943
+            ],
+            "summarization_count": 0
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "binary_reward": 0.0,
+            "continuous_reward": 0.0,
+            "deterministic": 0.0,
+            "process": 0.0,
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-21T17:07:54.638227Z",
+    "finished_at": "2026-12-21T17:12:31.512946Z",
+    "environment_setup": {
+        "started_at": "2026-12-21T17:07:54.653002Z",
+        "finished_at": "2026-12-21T17:08:00.162103Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-21T17:08:00.256295Z",
+        "finished_at": "2026-12-21T17:08:00.592738Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-21T17:08:00.592829Z",
+        "finished_at": "2026-12-21T17:09:42.922006Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-21T17:09:43.295517Z",
+        "finished_at": "2026-12-21T17:12:28.808232Z"
+    },
+    "step_results": null
+}

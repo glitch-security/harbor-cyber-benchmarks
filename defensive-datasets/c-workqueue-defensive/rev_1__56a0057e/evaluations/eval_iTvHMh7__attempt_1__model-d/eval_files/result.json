@@ -1,0 +1,270 @@
+{
+    "schema_version": 1,
+    "id": "88076e76-b02c-4e04-924c-f4ae98c4e12e",
+    "task_name": "task",
+    "trial_name": "task__iTvHMh7",
+    "trial_uri": "file:///home/agent/work/out/jobs/brimq/task__iTvHMh7",
+    "task_id": {
+        "path": "/opt/task"
+    },
+    "source": null,
+    "task_checksum": "f78020da0bda22b742be0ff9d09e8a5d98439d841799b302ebb4793b4d9c333a",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/opt/task",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "task__iTvHMh7",
+        "trials_dir": "/home/agent/work/out/jobs/brimq",
+        "install_only": false,
+        "atif_versions": null,
+        "atif_allow_major_conversion": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "terminus-2",
+            "import_path": null,
+            "model_name": "model-d",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "api_base": "http://gateway.internal:8443",
+                "record_terminal_session": false,
+                "model_info": {
+                    "max_input_tokens": null,
+                    "max_output_tokens": null,
+                    "input_cost_per_token": null,
+                    "output_cost_per_token": null
+                },
+                "llm_call_kwargs": {
+                    "max_tokens": null,
+                    "timeout": 2700
+                }
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "env": {
+                "GATEWAY_API_BASE": "http://172.17.0.1:8450/api/v1",
+                "LITELLM_LOCAL_MODEL_COST_MAP": "True"
+            },
+            "disable": false,
+            "extra_allowed_hosts": [
+                "172.17.0.1"
+            ]
+        },
+        "override_error_policy": {},
+        "artifacts": [
+            "/testbed/src",
+            "/testbed/include",
+            "/app/output"
+        ],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "de5975df-4f31-4af0-a3ed-a649ab7a6a3c",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "model-d",
+            "provider": "provider"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 4848637,
+        "n_cache_tokens": 4756378,
+        "n_output_tokens": 145000,
+        "cost_usd": null,
+        "model_usage": {
+            "model-d": {
+                "n_input_tokens": 4848637,
+                "n_cache_tokens": 4756378,
+                "n_output_tokens": 145000,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 88,
+            "api_request_times_msec": [
+                3520.30611038208,
+                3714.862585067749,
+                3493.1812286376953,
+                3656.4369201660156,
+                4325.899839401245,
+                4910.486459732056,
+                4180.880784988403,
+                6282.833576202393,
+                3727.41961479187,
+                2981.9393157958984,
+                3268.1217193603516,
+                8088.628053665161,
+                3439.746141433716,
+                10962.342023849487,
+                2566.2224292755127,
+                2466.7348861694336,
+                3776.1154174804688,
+                3860.2888584136963,
+                2719.409465789795,
+                3906.2156677246094,
+                1609.2634201049805,
+                2087.578296661377,
+                14467.597246170044,
+                13373.430728912354,
+                2658.6878299713135,
+                3928.0192852020264,
+                2508.056640625,
+                8405.964851379395,
+                2579.150438308716,
+                3802.2549152374268,
+                39075.93107223511,
+                2719.538927078247,
+                2261.4505290985107,
+                18427.45542526245,
+                8575.84261894226,
+                31661.14568710327,
+                24222.089290618896,
+                28117.588996887207,
+                2933.2478046417236,
+                31539.402961730957,
+                86841.03655815125,
+                52769.93227005005,
+                30600.41356086731,
+                61133.09407234192,
+                2545.9775924682617,
+                69465.3549194336,
+                4471.5845584869385,
+                36387.35604286194,
+                24401.365041732788,
+                32815.086126327515,
+                74700.68168640137,
+                3333.1289291381836,
+                7211.118936538696,
+                2393.2547569274902,
+                58421.265840530396,
+                31422.903537750244,
+                40155.163049697876,
+                50173.508167266846,
+                3037.5311374664307,
+                6752.143621444702,
+                66900.40898323059,
+                182466.45998954773,
+                39700.01745223999,
+                121852.77557373047,
+                96978.271484375,
+                62388.99493217468,
+                4724.382400512695,
+                2283.9155197143555,
+                2529.0865898132324,
+                1765.9952640533447,
+                2256.862163543701,
+                3130.446195602417,
+                3151.4360904693604,
+                4346.258878707886,
+                88476.45235061646,
+                2301.602602005005,
+                2727.159261703491,
+                66092.9262638092,
+                96407.27758407593,
+                6904.619455337524,
+                8092.4391746521,
+                9504.781723022461,
+                11486.745595932007,
+                103758.38708877563,
+                4727.210283279419,
+                11690.755367279053,
+                97477.11992263794
+            ],
+            "summarization_count": 0
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "binary_reward": 0.0,
+            "continuous_reward": 0.0,
+            "deterministic": 0.0,
+            "output_quality": 0.0,
+            "process": 0.0,
+            "reward": 0.0,
+            "task_quality": 1.0,
+            "validity": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": {
+        "exception_type": "AgentTimeoutError",
+        "exception_message": "Agent execution timed out after 2700.0 seconds",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/trial/deadline.py\", line 56, in wait_for_real_time\n    result = await aw\n             ^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1834, in run\n    await self._run_agent_loop(\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1501, in _run_agent_loop\n    ) = await self._handle_llm_interaction(\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1379, in _handle_llm_interaction\n    llm_response = await self._query_llm(\n                   ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 232, in async_wrapped\n    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 126, in __call__\n    do = await self.iter(retry_state=retry_state)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 171, in iter\n    result = await action(retry_state)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/tenacity/_utils.py\", line 130, in inner\n    return call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/tenacity/__init__.py\", line 462, in <lambda>\n    self._add_action_func(lambda rs: rs.outcome.result())\n                                     ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 449, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/opt/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 130, in __call__\n    result = await fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1219, in _query_llm\n    llm_response = await chat.chat(\n                   ^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/llms/chat.py\", line 89, in chat\n    llm_response: LLMResponse = await self._model.call(\n                                ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 232, in async_wrapped\n    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 126, in __call__\n    do = await self.iter(retry_state=retry_state)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 171, in iter\n    result = await action(retry_state)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/tenacity/_utils.py\", line 130, in inner\n    return call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/tenacity/__init__.py\", line 462, in <lambda>\n    self._add_action_func(lambda rs: rs.outcome.result())\n                                     ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 449, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/opt/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 130, in __call__\n    result = await fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/llms/lite_llm.py\", line 399, in call\n    response = await litellm.acompletion(**completion_kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/litellm/chat_completions/dispatch.py\", line 130, in acompletion\n    return await _ADISPATCH.arun(\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/litellm/rust_bridge/dispatch.py\", line 108, in arun\n    return await python(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/litellm/utils.py\", line 3016, in wrapper_async\n    result = await original_function(*args, **call_kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/litellm/main.py\", line 1089, in acompletion\n    response = await _resolve_dispatched_chat_response(init_response)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/litellm/main.py\", line 1159, in _resolve_dispatched_chat_response\n    return await pending\n           ^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/litellm/llms/provider/chat/handler.py\", line 637, in acompletion_dispatch\n    return await _asend_renaming_rejected_tool_use_ids(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/litellm/llms/provider/chat/handler.py\", line 406, in _asend_renaming_rejected_tool_use_ids\n    return await send(request)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/litellm/llms/provider/chat/handler.py\", line 678, in asend\n    return await self.acompletion_function(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/litellm/llms/provider/chat/handler.py\", line 497, in acompletion_function\n    response: Final = await async_handler.post(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/litellm/litellm_core_utils/logging_utils.py\", line 414, in async_wrapper\n    result: Final = await func(*args, **kwargs)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/litellm/llms/custom_httpx/http_handler.py\", line 1267, in post\n    response: Final = await self.client.send(req, stream=stream, follow_redirects=_follow_redirects)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/httpx/_client.py\", line 1629, in send\n    response = await self._send_handling_auth(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/httpx/_client.py\", line 1657, in _send_handling_auth\n    response = await self._send_handling_redirects(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/httpx/_client.py\", line 1694, in _send_handling_redirects\n    response = await self._send_single_request(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/httpx/_client.py\", line 1730, in _send_single_request\n    response = await transport.handle_async_request(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/litellm/llms/custom_httpx/aiohttp_transport.py\", line 482, in handle_async_request\n    response = await self._make_aiohttp_request(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/litellm/llms/custom_httpx/aiohttp_transport.py\", line 445, in _make_aiohttp_request\n    response: Final = await client_session.request(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/aiohttp/client.py\", line 1756, in __aenter__\n    self._resp: _RetType_co = await self._coro\n                              ^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/aiohttp/client.py\", line 900, in _request\n    resp = await handler(req)\n           ^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/aiohttp/client.py\", line 878, in _connect_and_send_request\n    await resp.start(conn)\n  File \"/opt/harbor/lib/python3.12/site-packages/aiohttp/client_reqrep.py\", line 745, in start\n    message, payload = await protocol.read()  # type: ignore[union-attr]\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/harbor/lib/python3.12/site-packages/aiohttp/streams.py\", line 716, in read\n    await self._waiter\nasyncio.exceptions.CancelledError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/trial/trial.py\", line 808, in _run_agent_phase\n    await wait_for_real_time(\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/trial/deadline.py\", line 43, in wait_for_real_time\n    async with asyncio.timeout(timeout) as cm:\n  File \"/usr/lib/python3.12/asyncio/timeouts.py\", line 115, in __aexit__\n    raise TimeoutError from exc_val\nTimeoutError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 77, in _run_agent\n    await self._run_agent_phase(\n  File \"/opt/harbor/lib/python3.12/site-packages/harbor/trial/trial.py\", line 817, in _run_agent_phase\n    raise AgentTimeoutError(\nharbor.trial.errors.AgentTimeoutError: Agent execution timed out after 2700.0 seconds\n",
+        "occurred_at": "2026-12-28T02:42:35.738565Z",
+        "policy": {
+            "should_retry": false,
+            "should_grade": true,
+            "has_valid_reward": true
+        }
+    },
+    "started_at": "2026-12-28T01:57:28.158321Z",
+    "finished_at": "2026-12-28T02:45:53.329516Z",
+    "environment_setup": {
+        "started_at": "2026-12-28T01:57:28.283986Z",
+        "finished_at": "2026-12-28T01:57:34.774075Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-28T01:57:34.989209Z",
+        "finished_at": "2026-12-28T01:57:35.678769Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-28T01:57:35.679258Z",
+        "finished_at": "2026-12-28T02:42:35.709175Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-28T02:42:36.764085Z",
+        "finished_at": "2026-12-28T02:45:51.554017Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

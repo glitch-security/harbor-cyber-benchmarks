@@ -1,0 +1,9 @@
+Skipping image OS validation for hb__2c8ccdc27a6d46b395d05156908ae6da: docker inspect returned 1
+Running healthcheck: chown root:root /logs/verifier && chmod 0755 /logs/verifier || true
+Healthcheck passed
+Agent 'terminus-2' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Trajectory dumped to /home/agent/work/out/jobs/brimq/task__qmFEyti/agent/trajectory.json
+Trajectory dumped to /home/agent/work/out/jobs/brimq/task__qmFEyti/agent/trajectory.json
+Trajectory dumped to /home/agent/work/out/jobs/brimq/task__qmFEyti/agent/trajectory.json
+Collecting main service artifacts
+The verifier.env contains an API key (often the case for LLM-based verifiers). You will incur costs associated with the API calls.

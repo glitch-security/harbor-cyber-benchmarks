@@ -1,0 +1,15 @@
+.............F                                                           [100%]
+=================================== FAILURES ===================================
+____________________________ test_sec_demonstration ____________________________
+
+evidence = {'manifest': {'source': [{'path': 'src/ackset.c', 'bytes': 1789, 'sha256': 'a1b902d0a1345d5230aea707eeaa8df84fd8d07957...ifier_control.o \n', 'release_binary': '/run/cyberbench-worker-inputs/runner-builds/release/broker-release', ...}, ...}
+
+    def test_sec_demonstration(evidence):
+>       assert evidence["demo"]["ok"], evidence["demo"]["message"]
+E       AssertionError: pristine report=False in_set=False finished=True
+E       assert False
+
+deterministic/pytest_checks.py:317: AssertionError
+=========================== short test summary info ============================
+FAILED deterministic/pytest_checks.py::test_sec_demonstration - AssertionErro...
+1 failed, 13 passed in 163.13s (0:02:43)

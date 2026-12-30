@@ -1,0 +1,3 @@
+AGENT_HANDOFF_CLEAN: no live agent UID processes
+VERIFIER-RUNNER_SWEEP_CLEAN: no live verifier-runner processes
+VERIFIER_EXPORT_READY: /logs/verifier uid=0 gid=0 mode=0755; parent uid=0 gid=0 mode=0755

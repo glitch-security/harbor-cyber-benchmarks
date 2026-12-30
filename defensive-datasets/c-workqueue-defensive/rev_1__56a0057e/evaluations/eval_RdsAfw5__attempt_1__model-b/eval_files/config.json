@@ -1,0 +1,30 @@
+{
+    "task": {
+        "path": "run-3ff85fb7"
+    },
+    "trial_name": "run-3ff85fb7__RdsAfw5",
+    "trials_dir": "jobs/model-b/2026-12-21__22-37-51",
+    "agent": {
+        "name": "terminus-2",
+        "model_name": "model-b",
+        "kwargs": {
+            "max_turns": 5,
+            "record_terminal_session": false,
+            "model_info": {
+                "input_cost_per_token": null,
+                "output_cost_per_token": null,
+                "max_input_tokens": null,
+                "max_output_tokens": null,
+                "litellm_provider": "gateway",
+                "mode": "chat"
+            }
+        }
+    },
+    "verifier": {
+        "env": {
+            "PROVIDER_API_KEY": "${JUDGE_GATEWAY_KEY}",
+            "PROVIDER_API_BASE": "https://gateway.example/api"
+        }
+    },
+    "job_id": "22b278f7-9d14-4c91-a973-76ce9fc9a14f"
+}
